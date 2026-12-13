@@ -1,0 +1,200 @@
+"""install.sh and orch_doctor.py: machine install, migration, repo health, build-tool detection."""
+import os
+import re
+import shutil
+
+import pytest
+
+from conftest import DOCTOR, INSTALL, SKILLS, py, run, write
+
+AGENTS = ["orch-implementer", "orch-verifier", "orch-analyst", "orch-curator"]
+N_SKILLS = len([d for d in os.listdir(SKILLS) if os.path.isfile(os.path.join(SKILLS, d, "SKILL.md"))])
+TEMPLATES = os.path.join(SKILLS, "orch-setup-repo", "templates")
+
+
+@pytest.fixture
+def cursor_home(tmp_path):
+    return tmp_path / "home" / ".cursor"
+
+
+def install(cursor_home, *args):
+    return run(["bash", INSTALL, *args], env={"CURSOR_HOME": str(cursor_home), "HOME": str(cursor_home.parent)})
+
+
+# --- installer --------------------------------------------------------------------------------
+
+def test_install_puts_skills_and_agents(cursor_home):
+    code, out = install(cursor_home)
+    assert code == 0, out
+    dest = cursor_home / "skills" / "ai-orchestrator"
+    assert len([d for d in dest.iterdir() if (d / "SKILL.md").is_file()]) == N_SKILLS
+    assert (dest / "_shared" / "scripts" / "orch_check.py").is_file()
+    assert (dest / "VERSION").is_file()
+    for a in AGENTS:
+        assert (cursor_home / "agents" / f"{a}.md").is_file()
+    assert os.access(dest / "_shared" / "scripts" / "orch_check.py", os.X_OK)
+
+
+def test_dry_run_changes_nothing(cursor_home):
+    code, out = install(cursor_home, "--dry-run")
+    assert code == 0 and "would:" in out, out
+    assert not cursor_home.exists()
+
+
+def test_rerun_replaces_managed_folder(cursor_home):
+    install(cursor_home)
+    stray = cursor_home / "skills" / "ai-orchestrator" / "old-skill" / "SKILL.md"
+    write(stray, "---\nname: old-skill\n---\n")
+    code, _ = install(cursor_home)
+    assert code == 0 and not stray.exists()
+
+
+def test_migrates_old_tdd_layout(cursor_home):
+    write(cursor_home / "skills" / "tdd" / "tdd-run-ticket" / "SKILL.md", "---\nname: tdd-run-ticket\n---\n")
+    for a in ("tdd-implementer", "tdd-verifier", "tdd-analyst", "tdd-curator"):
+        write(cursor_home / "agents" / f"{a}.md", "---\nname: x\n---\nTDD subagent\n")
+    write(cursor_home / "agents" / "my-own-agent.md", "---\nname: mine\n---\n")
+    code, out = install(cursor_home)
+    assert code == 0, out
+    assert not (cursor_home / "skills" / "tdd").exists()
+    assert not (cursor_home / "agents" / "tdd-implementer.md").exists()
+    assert (cursor_home / "agents" / "my-own-agent.md").exists(), "never touch other agents"
+
+
+def test_leaves_unrelated_tdd_folder(cursor_home):
+    other = write(cursor_home / "skills" / "tdd" / "README.md", "someone else's tdd folder\n")
+    install(cursor_home)
+    assert other.exists()
+
+
+def test_uninstall(cursor_home):
+    install(cursor_home)
+    code, out = install(cursor_home, "--uninstall", "--yes")
+    assert code == 0, out
+    assert not (cursor_home / "skills" / "ai-orchestrator").exists()
+    assert not any((cursor_home / "agents" / f"{a}.md").exists() for a in AGENTS)
+
+
+def test_to_harness(tmp_path, cursor_home):
+    harness = tmp_path / "harness"
+    harness.mkdir()
+    code, out = install(cursor_home, "--to-harness", str(harness))
+    assert code == 0, out
+    assert (harness / "skills" / "ai-orchestrator" / "orch-help" / "SKILL.md").is_file()
+    assert (harness / "agents" / "orch-curator.md").is_file()
+    assert not cursor_home.exists()
+
+
+def test_to_harness_needs_existing_folder(tmp_path, cursor_home):
+    code, out = install(cursor_home, "--to-harness", str(tmp_path / "missing"))
+    assert code == 2
+
+
+def test_unknown_option(cursor_home):
+    code, _ = install(cursor_home, "--frobnicate")
+    assert code == 2
+
+
+def test_shellcheck_clean():
+    if not shutil.which("shellcheck"):
+        pytest.skip("shellcheck not installed")
+    code, out = run(["shellcheck", "-S", "warning", INSTALL])
+    assert code == 0, out
+
+
+# --- doctor -----------------------------------------------------------------------------------
+
+def gradle_repo(repo):
+    write(repo / "build.gradle", """
+        plugins { id 'java'; id 'info.solidsoft.pitest' version '1.15.0' }
+        test { useJUnitPlatform() }
+        tasks.register('qualityGate') { dependsOn 'check' }
+    """)
+    write(repo / "gradlew", "#!/bin/sh\n")
+    write(repo / "src/main/java/com/acme/Invoice.java", "package com.acme;\n@Entity\npublic class Invoice {}\n")
+    write(repo / "src/test/java/com/acme/InvoiceTest.java", "package com.acme;\nclass InvoiceTest {}\n")
+    return repo
+
+
+def set_up(repo):
+    """What /orch-setup-repo writes after every yes."""
+    rules = repo / ".cursor" / "rules"
+    rules.mkdir(parents=True, exist_ok=True)
+    shutil.copy(os.path.join(TEMPLATES, "rules", "orch-guardrails.mdc"), rules)
+    shutil.copy(os.path.join(TEMPLATES, "rules", "naming-conventions.mdc"), rules)
+    section = open(os.path.join(TEMPLATES, "AGENTS.section.md")).read()
+    section = re.sub(r"<!--.*?-->", "", section, flags=re.S)
+    section = re.sub(r"\s*<TODO:[^>]*(<[^>]*>[^>]*)*>", "", section)
+    write(repo / "AGENTS.md", "# Agents\n\n" + section)
+    write(repo / "CONCEPTS.md", "# Concepts\n\n**Invoice** — a bill.\n")
+    (repo / "docs" / "solutions").mkdir(parents=True, exist_ok=True)
+
+
+def doctor(repo, cursor_home):
+    return py(DOCTOR, str(repo), env={"CURSOR_HOME": str(cursor_home), "HOME": str(cursor_home.parent)})
+
+
+def test_doctor_fresh_repo_fails_with_fixes(git_repo, cursor_home):
+    install(cursor_home)
+    code, out = doctor(gradle_repo(git_repo), cursor_home)
+    assert code == 1
+    assert "orch-guardrails.mdc missing" in out and "'## AI orchestrator'" in out
+
+
+def test_doctor_after_setup_is_clean(git_repo, cursor_home):
+    install(cursor_home)
+    set_up(gradle_repo(git_repo))
+    code, out = doctor(git_repo, cursor_home)
+    assert code == 0, out
+    assert re.search(r"0 fail, \d+ warn", out)
+    assert "WARN" not in out.replace("gh CLI not found", ""), out
+
+
+def test_doctor_without_install_fails(git_repo, cursor_home):
+    set_up(gradle_repo(git_repo))
+    code, out = doctor(git_repo, cursor_home)
+    assert code == 1 and "subagent(s) missing" in out and "not where Cursor looks" in out
+
+
+def test_doctor_flags_old_setup(git_repo, cursor_home):
+    install(cursor_home)
+    gradle_repo(git_repo)
+    write(git_repo / "AGENTS.md", "## TDD workflow\n\n| Compile | x |\n")
+    write(git_repo / ".cursor/rules/tdd-guardrails.mdc", "old\n")
+    write(cursor_home / "skills" / "tdd" / "tdd-run-ticket" / "SKILL.md", "---\nname: tdd-run-ticket\n---\n")
+    code, out = doctor(git_repo, cursor_home)
+    assert "old '## TDD workflow' section" in out
+    assert "tdd-guardrails.mdc is the old rule" in out
+    assert "old set at" in out
+    assert "installed 2 times" in out
+
+
+def test_doctor_flags_outdated_rule(git_repo, cursor_home):
+    install(cursor_home)
+    set_up(gradle_repo(git_repo))
+    (git_repo / ".cursor/rules/orch-guardrails.mdc").write_text("---\nalwaysApply: true\n---\nolder text\n")
+    code, out = doctor(git_repo, cursor_home)
+    assert "differs from this set's version" in out
+
+
+@pytest.mark.parametrize("files,expect", [
+    ({"pom.xml": "<project><build>pitest</build></project>", "mvnw": ""}, ["Maven project", "./mvnw -q test-compile", "pitest-maven"]),
+    ({"package.json": '{"devDependencies":{"vitest":"1"}}', "tsconfig.json": "{}"}, ["Node project", "npx tsc --noEmit", "npx vitest run"]),
+    ({"pyproject.toml": "[tool.ruff]\n[tool.mypy]\n"}, ["Python project", "ruff check . && mypy . && pytest -q"]),
+    ({"go.mod": "module x\n"}, ["Go module", "go test ./...", "go test -race"]),
+    ({"README.md": "nothing"}, ["no build file found"]),
+])
+def test_doctor_detects_build_tools(git_repo, cursor_home, files, expect):
+    for name, body in files.items():
+        write(git_repo / name, body)
+    _, out = doctor(git_repo, cursor_home)
+    for e in expect:
+        assert e in out, out
+
+
+def test_doctor_reads_template_concepts_as_unfilled(git_repo, cursor_home):
+    install(cursor_home)
+    set_up(gradle_repo(git_repo))
+    shutil.copy(os.path.join(TEMPLATES, "CONCEPTS.template.md"), git_repo / "CONCEPTS.md")
+    _, out = doctor(git_repo, cursor_home)
+    assert "still the template" in out

@@ -1,0 +1,207 @@
+"""Cross-file consistency: the set must agree with itself.
+
+Queues in each flow's SKILL.md == the FLOWS table in orch_check.py; every subagent row has a
+roles.md section and every section has a row; flowData fields the checker reads are declared;
+links resolve; names match folders; old names are gone; the always-on files stay small.
+"""
+import glob
+import importlib.util
+import os
+import re
+
+import pytest
+
+from conftest import ORCH_CHECK, SET, SKILLS
+
+spec = importlib.util.spec_from_file_location("orch_check", ORCH_CHECK)
+orch_check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(orch_check)
+FLOWS = orch_check.FLOWS
+FLOW_SKILL = {"refactor": "refactor-code", "spike": "spike-explore", "review": "review-pr", "incident": "incident-respond"}
+AGENTS = ["orch-implementer", "orch-verifier", "orch-analyst", "orch-curator"]
+
+
+def read(*parts):
+    with open(os.path.join(*parts), encoding="utf-8") as f:
+        return f.read()
+
+
+def skill_dirs():
+    return sorted(d for d in os.listdir(SKILLS) if os.path.isfile(os.path.join(SKILLS, d, "SKILL.md")))
+
+
+def frontmatter(text):
+    m = re.match(r"^---\n(.*?)\n---\n", text, flags=re.S)
+    assert m, "no frontmatter"
+    return dict(re.findall(r"^([a-z-]+):\s*(.*)$", m.group(1), flags=re.M))
+
+
+def queue_rows(skill_md):
+    """(todo, gate, runs_in) from the first Queue table in a flow SKILL.md."""
+    rows = []
+    for line in skill_md.splitlines():
+        m = re.match(r"^\s*\|\s*\d+\s*\|\s*([a-z0-9-]+)\s*\|\s*(★?)\s*\|\s*([^|]+)\|\s*pending\s*\|", line)
+        if m:
+            rows.append((m.group(1), m.group(2) == "★", m.group(3).strip()))
+    return rows
+
+
+# --- skills -----------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("d", skill_dirs())
+def test_skill_frontmatter(d):
+    fm = frontmatter(read(SKILLS, d, "SKILL.md"))
+    assert fm.get("name") == d, f"name: {fm.get('name')} but folder {d}"
+    desc = fm.get("description", "")
+    assert 120 <= len(desc) <= 1024, f"{d}: description length {len(desc)}"
+    assert "Use when" in desc or "Use only when" in desc, f"{d}: description should say when to use it"
+
+
+def test_skill_count_matches_docs():
+    n = len(skill_dirs())
+    for doc in ("README.md", "INSTALL.md"):
+        claims = set(re.findall(r"(\d+) skills", read(SET, doc)))
+        assert claims == {str(n)}, f"{doc} says {claims} skills, the set has {n}"
+
+
+def test_relative_links_resolve():
+    broken = []
+    for f in glob.glob(os.path.join(SET, "**", "*.md"), recursive=True):
+        if "/original/" in f or "/tests/" in f:
+            continue
+        for m in re.finditer(r"\]\(([^)#\s]+)(#[^)]*)?\)", read(f)):
+            t = m.group(1)
+            if t.startswith(("http", "mailto")):
+                continue
+            if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f), t))):
+                broken.append(f"{os.path.relpath(f, SET)} → {t}")
+    assert not broken, broken
+
+
+def test_slash_commands_exist():
+    names = set(skill_dirs())
+    missing = set()
+    for f in glob.glob(os.path.join(SET, "**", "*.md"), recursive=True) + glob.glob(os.path.join(SET, "**", "*.mdc"), recursive=True):
+        if "/original/" in f or "CHANGELOG" in f:
+            continue
+        for cmd in re.findall(r"(?<![\w/.>])/((?:tdd|orch|refactor|spike|review|incident)-[a-z-]+)", read(f)):
+            if cmd not in names:
+                missing.add(f"{os.path.relpath(f, SET)}: /{cmd}")
+    assert not missing, sorted(missing)
+
+
+OLD = r"tdd-(implementer|verifier|analyst|curator|help|setup-repo|handoff-session|recall-learnings|capture-learning|refresh-learnings)\b|tdd_doctor|tdd_learning_check|Desktop/skill"
+MIGRATION_FILES = {"install.sh", "CHANGELOG.md", "orch_doctor.py", "orch-setup-repo/SKILL.md", "INSTALL.md"}
+
+
+def test_old_names_only_in_migration_code():
+    hits = []
+    for f in glob.glob(os.path.join(SET, "**", "*"), recursive=True):
+        rel = os.path.relpath(f, SET)
+        if not os.path.isfile(f) or rel.startswith(("original/", "tests/", ".git/")) or "__pycache__" in rel \
+                or any(rel.endswith(m) for m in MIGRATION_FILES):
+            continue
+        try:
+            text = read(f)
+        except UnicodeDecodeError:
+            continue
+        if re.search(OLD, text):
+            hits.append(rel)
+    assert not hits, hits
+
+
+# --- agents -----------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("a", AGENTS)
+def test_agent_files(a):
+    text = read(SET, "agents", f"{a}.md")
+    fm = frontmatter(text)
+    assert fm["name"] == a
+    assert fm["readonly"] == ("true" if a == "orch-analyst" else "false")
+    if a != "orch-curator":
+        assert "# Other flows" in text and "# TDD todos" in text, f"{a} must cover TDD and the other flows"
+        assert "RESULT <todo>" in text.split("# Other flows")[1]
+
+
+def test_no_extra_agents():
+    assert sorted(os.path.splitext(f)[0] for f in os.listdir(os.path.join(SET, "agents"))) == sorted(AGENTS)
+
+
+# --- flows ------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("flow", FLOWS)
+def test_queue_matches_checker(flow):
+    rows = queue_rows(read(SKILLS, FLOW_SKILL[flow], "SKILL.md"))
+    assert [(t, g) for t, g, _ in rows] == [(t, g) for t, (_, g) in FLOWS[flow]["todos"].items()], \
+        f"{flow}: SKILL.md queue and orch_check.py FLOWS differ"
+
+
+@pytest.mark.parametrize("flow", FLOWS)
+def test_every_subagent_row_has_a_roles_section(flow):
+    skill = FLOW_SKILL[flow]
+    roles = read(SKILLS, skill, "references", "roles.md")
+    sections = set(re.findall(r"^## (orch-[a-z]+): (\S+)", roles, flags=re.M))
+    for todo, _, runs in queue_rows(read(SKILLS, skill, "SKILL.md")):
+        for agent in ("orch-implementer", "orch-verifier", "orch-analyst"):
+            if agent in runs:
+                assert (agent, todo) in sections, f"{skill}: {todo} runs in {agent} but roles.md has no '## {agent}: {todo}'"
+    if FLOWS[flow]["variable_after"]:
+        assert ("orch-implementer", "<prefix>-NN-<slug>") in sections, f"{skill}: numbered steps need an implementer section"
+
+
+@pytest.mark.parametrize("flow", FLOWS)
+def test_no_orphan_roles_sections(flow):
+    skill = FLOW_SKILL[flow]
+    todos = {t for t, _, _ in queue_rows(read(SKILLS, skill, "SKILL.md"))} | {"<prefix>-NN-<slug>"}
+    roles = read(SKILLS, skill, "references", "roles.md")
+    for agent, todo in re.findall(r"^## (orch-[a-z]+): (\S+)", roles, flags=re.M):
+        assert todo in todos, f"{skill}/roles.md has a section for {todo}, which is not in the queue"
+
+
+@pytest.mark.parametrize("flow", FLOWS)
+def test_artifacts_are_described(flow):
+    skill = FLOW_SKILL[flow]
+    docs = read(SKILLS, skill, "SKILL.md") + "".join(
+        read(SKILLS, skill, "references", f) for f in os.listdir(os.path.join(SKILLS, skill, "references")))
+    for todo, (art, _) in FLOWS[flow]["todos"].items():
+        if art:
+            assert art in docs, f"{skill}: {todo} needs {art} but no file of the skill mentions it"
+
+
+CHECKED_FIELDS = {
+    "refactor": ["netTests", "netGreen", "behaviorChanges"],
+    "spike": ["timeboxExperiments", "merged", "disposed"],
+    "review": ["posted", "worktree"],
+    "incident": ["severity", "stabilizedAt"],
+}
+
+
+@pytest.mark.parametrize("flow", FLOWS)
+def test_checker_fields_are_declared(flow):
+    text = read(SKILLS, FLOW_SKILL[flow], "SKILL.md")
+    block = re.search(r"flowData:\n(.*?)```", text, flags=re.S)
+    assert block, f"{flow}: SKILL.md has no flowData block"
+    for field in CHECKED_FIELDS[flow]:
+        assert re.search(rf"^\s+{field}:", block.group(1), flags=re.M), f"{flow}: orch_check reads flowData.{field} but SKILL.md does not declare it"
+
+
+@pytest.mark.parametrize("flow", FLOWS)
+def test_flow_names_its_engine(flow):
+    text = read(SKILLS, FLOW_SKILL[flow], "SKILL.md")
+    assert "../_shared/references/flow-engine.md" in text and "references/roles.md" in text
+    assert f"docs/{flow}/<ID>" in text, f"{flow}: work folder must be docs/{flow}/<ID>"
+
+
+# --- always-on files stay small ---------------------------------------------------------------
+
+def test_guardrails_rule_is_small_and_covers_every_flow():
+    text = read(SKILLS, "orch-setup-repo", "templates", "rules", "orch-guardrails.mdc")
+    body = text.split("---", 2)[2]
+    assert len(body.split()) <= 120, f"guardrails rule has {len(body.split())} words; it is in every chat"
+    for flow in list(FLOWS) + ["tdd"]:
+        assert flow in body
+
+
+def test_agents_section_is_small():
+    text = read(SKILLS, "orch-setup-repo", "templates", "AGENTS.section.md")
+    assert len(re.sub(r"<!--.*?-->", "", text, flags=re.S).split()) <= 220

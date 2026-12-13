@@ -65,6 +65,7 @@ def skill_dirs(project):
 
 
 def find_skills(root, max_depth=4):
+    """{skill name: [folders]} under root; a name can appear more than once."""
     found = {}
     root_depth = root.rstrip(os.sep).count(os.sep)
     for dirpath, dirnames, filenames in os.walk(root):
@@ -75,7 +76,7 @@ def find_skills(root, max_depth=4):
             text = read(os.path.join(dirpath, "SKILL.md")) or ""
             m = re.search(r"^name:\s*(\S+)", text, flags=re.M)
             name = m.group(1).strip("\"'") if m else os.path.basename(dirpath)
-            found[name] = dirpath
+            found.setdefault(name, []).append(dirpath)
     return found
 
 
@@ -92,7 +93,7 @@ def main(argv):
     if not os.path.isdir(project):
         print(f"FAIL: not a folder: {project}")
         return 1
-    version = (read(os.path.join(SET_DIR, "VERSION")) or "dev").strip()
+    version = (read(os.path.join(SET_DIR, "VERSION")) or read(os.path.join(os.path.dirname(SET_DIR), "VERSION")) or "dev").strip()
     print(f"ai-orchestrator doctor {version} — {project}\n")
 
     # git
@@ -314,8 +315,8 @@ def main(argv):
     # skills: ours, and conflicts
     all_found = {}
     for d in skill_dirs(project):
-        for name, path in find_skills(d).items():
-            all_found.setdefault(name, []).append(path)
+        for name, paths in find_skills(d).items():
+            all_found.setdefault(name, []).extend(paths)
     expected = set_skills()
     missing = [s for s in expected if s not in all_found]
     if missing:

@@ -44,14 +44,13 @@ say "Target: $BASE  (ai-orchestrator $VERSION)"
 
 # Old layout (the earlier "tdd" set): skills/tdd and tdd-*.md subagents
 old_layout() {
-  local found=0
   if [[ -f "$BASE/skills/tdd/tdd-run-ticket/SKILL.md" ]]; then
-    found=1; say "• old set found: $BASE/skills/tdd → removing (replaced by skills/ai-orchestrator)"
+    say "• old set found: $BASE/skills/tdd → removing (replaced by skills/ai-orchestrator)"
     run rm -rf "$BASE/skills/tdd"
   fi
   for a in "${OLD_AGENTS[@]}"; do
     if [[ -f "$AGENTS_DEST/$a.md" ]] && grep -q "TDD" "$AGENTS_DEST/$a.md"; then
-      found=1; say "• old subagent $a.md → removing (replaced by orch-*)"
+      say "• old subagent $a.md → removing (replaced by orch-*)"
       run rm -f "$AGENTS_DEST/$a.md"
     fi
   done
