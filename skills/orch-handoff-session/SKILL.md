@@ -14,11 +14,11 @@ state.md already records where the work is. A handoff adds what state.md does no
 ```text
 ━━ <Flow> · <ID> · Handoff ━━
 This step: saves what a fresh chat needs to continue
-You get:   docs/<flow>/<ID>/handoff-<yyyymmdd-hhmm>.md + a resume command
+You get:   <work folder>/handoff-<yyyymmdd-hhmm>.md + a resume command
 ```
 
 1. Read state.md (its `flow:` and `repo:`) and run `git status --short` and `git log --oneline -5` in that repo, and in any worktree the flow recorded (spike, review, incident hotfix).
-2. Write `handoff-<yyyymmdd-hhmm>.md` in the work folder. Never overwrite an earlier handoff. Point to files instead of copying them:
+2. Write `handoff-<yyyymmdd-hhmm>.md` in the work folder (`docs/` or `local-docs/` `<flow>/<ID>/`, as state.md's location shows). Never overwrite an earlier handoff. Point to files instead of copying them:
 
    ```markdown
    # Handoff: <ID> — <date>
@@ -47,7 +47,7 @@ You get:   docs/<flow>/<ID>/handoff-<yyyymmdd-hhmm>.md + a resume command
 4. End with a copyable command for the next chat:
 
 ```text
-/orch-handoff-session resume docs/<flow>/<ID>/handoff-<stamp>.md
+/orch-handoff-session resume <work folder>/handoff-<stamp>.md
 ```
 
 ## Resume (`/orch-handoff-session resume <path>`)

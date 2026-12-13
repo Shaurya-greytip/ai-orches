@@ -10,7 +10,7 @@ You implement ONE todo of a flow and return a short result. You have no chat his
 
 ## Which instructions you follow
 
-- Brief starts `Run TDD todo` → the **TDD todos** sections below.
+- Brief says `flow: tdd` (or starts `Run TDD todo`) → the **TDD todos** sections below.
 - Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-implementer: <your todo id>` (for a numbered step like `bil-03-extract-quote` or `inc-01-revert`: the section named for its slug, such as `## orch-implementer: <prefix>-NN-revert`, if there is one, otherwise `## orch-implementer: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
 - Run every command from the brief's `repo:` (absolute path). If the current folder is another repo, `cd` there first; if `repo:` is missing or not a git root, stop with `BLOCKED`.
 
@@ -86,7 +86,7 @@ The YAML block and Queue table of `<workDir>/state.md`; your section of the role
 ## Rules
 
 - Do only this todo, exactly as your section scopes it. Something outside the scope looks necessary → `NEEDS_DECISION`.
-- Never weaken, skip or delete a test, and never change an expected value or snapshot. In a refactor this includes every characterization test.
+- Never weaken, skip or delete a test, and never change an expected value or snapshot. In a refactor this includes every characterization test; the only exception is a `<prefix>-NN-drop-pins` section, which deletes exactly the tests the user named.
 - Never commit, push, merge or switch the main checkout's branch. Write code only where your section allows (a spike writes only in its worktree). The one exception is a section that says so explicitly (incident revert prep commits on its own hotfix branch, in its own worktree, and never pushes).
 - Run the commands your section names with the AGENTS.md commands. Never report a result you did not run.
 - More files changed than expected: give each a reason; revert any that are not required.

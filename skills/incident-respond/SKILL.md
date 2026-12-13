@@ -35,7 +35,7 @@ Already started (`docs/incident/<ID>/state.md` exists, or the user says `next` o
      mitigation: none        # what was done, by whom
      bugTicket: none         # the /tdd-fix-bug folder, set at i06
      deployedSha: none       # the commit running in production, from the user
-     hotfixBranch: none      # hotfix/<ID>-revert, set by a revert prep row
+     hotfixBranch: none      # hotfix/<ID>-revert-<NN>, set by a revert prep row
      worktree: none          # its worktree path; removed at i99
    ```
 
@@ -65,7 +65,7 @@ Ask for what exists: error messages, stack traces, log excerpts, dashboards (scr
 
 **i02-evidence (orch-analyst + orch-curator recall, in parallel).** Brief the analyst with `scope:` the evidence files and the suspect change window; the curator with `mode: recall` and `work:` the symptoms and modules. Write `02-evidence.md`: ranked hypotheses, each with evidence for and against, and the next piece of evidence that would confirm or kill it. Add new evidence and timeline lines as the user brings them; re-brief the analyst when it changes the picture. Stop.
 
-**i03-mitigate ★ (this chat).** Write `03-mitigation.md`: the options (from artifacts.md: roll back, flag off, config revert, scale, fail over, shed load, disable a job, block a bad input) with, for each, what it fixes, its risk, how to undo it, and who can do it. Recommend one. Stop for the user's decision ("approved: <option>"). **The user or their on-call runs it.** If the choice needs a code revert, fill `Deployed:` and `Revert:` in 03-mitigation.md (no deployed sha → ask; never guess), then add a row `inc-NN-revert` (orch-implementer prepares the revert on `hotfix/<ID>-revert` from the deployed commit, in its own worktree, compiles and runs the scoped tests; it does not push or deploy). Record `hotfixBranch` and `worktree`. Record what was done, by whom, and `mitigatedAt`. Set `status: mitigating`.
+**i03-mitigate ★ (this chat).** Write `03-mitigation.md`: the options (from artifacts.md: roll back, flag off, config revert, scale, fail over, shed load, disable a job, block a bad input) with, for each, what it fixes, its risk, how to undo it, and who can do it. Recommend one. Stop for the user's decision ("approved: <option>"). **The user or their on-call runs it.** If the choice needs a code revert, fill `Deployed:` and `Revert:` in 03-mitigation.md (no deployed sha → ask; never guess), then add a row `inc-NN-revert` (orch-implementer prepares the revert on `hotfix/<ID>-revert-<NN>` from the deployed commit, in its own worktree, compiles and runs the scoped tests; it does not push or deploy). Record `hotfixBranch` and `worktree`. Record what was done, by whom, and `mitigatedAt`. Set `status: mitigating`.
 
 **i04-stabilized (this chat).** Ask the user to confirm recovery from their metrics (error rate, latency, the symptom itself) and how long it has been steady. Record `stabilizedAt`, `status: monitoring`, a timeline line, and offer an update. Not recovered → back to i02 with what was learned: set i02, i03 and i04 back to `pending`, mark finished prep rows `skipped: superseded`, keep the history and the earlier options in 03-mitigation.md.
 

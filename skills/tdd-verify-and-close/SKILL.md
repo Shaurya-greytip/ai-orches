@@ -1,6 +1,6 @@
 ---
 name: tdd-verify-and-close
-description: TDD stage 10 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when tdd-run-ticket hands off p17 or p18.
+description: TDD stage 10 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (the AGENTS.md quality-gate command, e.g. ./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when tdd-run-ticket hands off p17 or p18.
 ---
 
 # TDD Stage 10: Verify and close

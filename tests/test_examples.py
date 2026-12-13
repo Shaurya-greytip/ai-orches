@@ -44,3 +44,19 @@ def test_tdd_examples_are_clean(repo, item):
 def test_example_learnings_validate(repo):
     code, out = py(LEARNING_CHECK, str(repo / "docs" / "solutions"), "--root", str(repo))
     assert "0 error(s)" in out, out
+
+
+def test_tdd_gate_enforced_from_plan_position_even_if_stage_was_never_set(tmp_path):
+    """Review (verification) major: stages after 'planning' are rarely set; gates must still be enforced."""
+    r = tmp_path / "billing"
+    shutil.copytree(os.path.join(EX, "tdd", "PROJ-42"), r / "docs" / "tdd" / "PROJ-42")
+    run(["git", "init", "-q", str(r)])
+    p = r / "docs" / "tdd" / "PROJ-42" / "state.md"
+    text = p.read_text().replace(SANDBOX, str(r))
+    text = text.replace("stage: done", "stage: planning").replace("nextTodo: none", "nextTodo: lf-03-fee-periods")
+    text = text.replace("  p11: approved 2026-12-13", "  p11: pending").replace("  p17: approved 2026-12-13", "  p17: pending")
+    text = text.replace("qualityGate: pass", "qualityGate: pending").replace("openapi: deferred", "openapi: pending ")
+    p.write_text(text)
+    code, out = py(TDD_CHECK, str(p.parent))
+    assert code == 1 and "gate p11 is not approved" in out, out
+    assert "gate p17" not in out, out

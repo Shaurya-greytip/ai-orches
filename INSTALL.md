@@ -67,7 +67,7 @@ It tells you which flow fits. Each flow's first reply says what it is about to d
 
 ## 7. Updating
 
-Pull the new set, `./install.sh`, restart Cursor, then `/orch-setup-repo` in each repo: it updates the guardrails rule when the set's version changed.
+Pull the new set, `./install.sh`, restart Cursor, then `/orch-setup-repo` in each repo: it updates the guardrails rule when the set's version changed. Read `CHANGELOG.md` for state changes in open work (1.1.0: TDD tickets need a `gates:` block).
 
 ## 8. Troubleshooting
 

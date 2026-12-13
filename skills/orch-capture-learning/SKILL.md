@@ -44,6 +44,8 @@ skillsDir: <absolute path of the ai-orchestrator skills folder>
 lesson: <work folder>/lessons/<NN-slug>.md
 ```
 
+In a review (flow: review) every capture brief carries `write: report-only`: a review never writes to the reviewer's checkout.
+
 Post the curator's RESULT. Add the written paths to state.md `compound.captured`. A check it wrote is code: include it in the next commit and the quality gate.
 
 ## The learnings todo (sweep: TDD p16, r95, s95, v95, i95)

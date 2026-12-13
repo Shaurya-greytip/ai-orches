@@ -239,14 +239,30 @@ def main(argv):
 
     # --- gate approvals (★): a stage may start only after the gates before it were approved ---
     needs = [("locked", ["p05", "p06"]), ("scaffolding", ["p08"]), ("implementing", ["p10", "p11"]), ("done", ["p17"])]
-    if not any(k.startswith("gates.") for k in state):
-        warn("state.md has no gates: block (older ticket) — gate approvals cannot be checked; add it from the state template")
+    has_gates = any(k.startswith("gates.") for k in state)
+    if not has_gates:
+        if stage_idx > STAGES.index("test-design"):
+            err("state.md has no gates: block but the ticket is past test design — add it from the state template and record each approval")
+        else:
+            warn("state.md has no gates: block (older ticket) — add it from the state template")
     else:
+        required = set()
         for from_stage, gates in needs:
             if stage_idx >= STAGES.index(from_stage):
-                for g in gates:
-                    if not state.get(f"gates.{g}", "").lower().startswith("approved"):
-                        err(f"stage is '{stage}' but gate {g} is not approved (gates.{g}: {state.get(f'gates.{g}', 'missing')}) — no work past a gate without an explicit approval")
+                required.update(gates)
+        # also from the queue: every gate todo before nextTodo must be approved (does not depend on stage being set)
+        plan_todos = [t for t, _ in yaml_todos(read(os.path.join(tdir, "05-plan.md")) or "")]
+        nxt = state.get("nextTodo", "")
+        if nxt in plan_todos:
+            for t in plan_todos[:plan_todos.index(nxt)]:
+                g = t.split("-")[0]
+                if g in ("p05", "p06", "p08", "p10", "p11", "p17"):
+                    required.add(g)
+        elif nxt == "none" and plan_todos:
+            required.update(("p05", "p06", "p08", "p10", "p11", "p17"))
+        for g in sorted(required):
+            if not state.get(f"gates.{g}", "").lower().startswith("approved"):
+                err(f"gate {g} is not approved (gates.{g}: {state.get(f'gates.{g}', 'missing')}) but later work started (stage '{stage}', nextTodo '{nxt}') — no work past a gate without an explicit approval")
 
     # --- artifacts per stage ---
     for name, needed_at in REQUIRED:

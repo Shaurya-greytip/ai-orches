@@ -39,7 +39,7 @@ All test cases (reviewed and locked), the whole slice plan, the complete test su
 | --- | --- | --- | --- | --- |
 | 1 | Contract | `p01-contract` | tdd-define-contract | this chat |
 | 2 | Codebase scan | `p02-recon` | tdd-scan-codebase | orch-analyst |
-| 3 | Test cases | `p03-test-strategy`, `p04-test-cases`, `p05-tc-review-gate` ★, `p06-tc-lock` ★ | tdd-design-test-cases | this chat |
+| 3 | Test cases | `p03-test-strategy`, `p04-test-cases`, `p05-tc-review-gate` ★, `p06-tc-lock` ★ | tdd-design-test-cases | this chat; p04 orch-implementer, p05 orch-analyst |
 | 4 | Slice plan | `p07-impl-plan` (Plan mode), `p08-plan-review-gate` ★ | tdd-plan-slices | this chat |
 | 5 | Test suite and RED | `<px>-00-preflight`, scaffold todos, `p09-test-suite`, `p10-tc-mapping` ★, `p11-red-baseline` ★ | tdd-write-test-suite | orch-verifier / orch-implementer |
 | 6 | Slices | one `<px>-NN-<behavior>` per slice | tdd-implement-slice | orch-implementer |
@@ -61,6 +61,8 @@ All test cases (reviewed and locked), the whole slice plan, the complete test su
 3. Emit the full todo queue as the Cursor plan per [references/todo-queue.md](references/todo-queue.md). Slice ids may be drafts.
 4. Tell the user: "Review the plan, switch to **Agent** mode, reply `next`. Do not click Build: it would run everything in this chat."
 5. In Agent mode: create `<tdd-docs>/<TICKET>/`, copy [references/state-template.md](references/state-template.md) to `state.md`, fill ticket, title, slicePrefix and `repo:` (the absolute git root of the repo this ticket changes). Hand off to tdd-define-contract.
+
+**Stage.** After each todo this chat sets `stage:` from the table above (contract, recon, test-design, locked, planning, scaffolding, test-suite, red-baseline, implementing, openapi, review, quality-gate, done). The checker also enforces gates from the plan order, so a stale stage cannot hide a skipped gate.
 
 ## Resume (`next`, `status`, `proceed to <id>`)
 

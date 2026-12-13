@@ -20,7 +20,7 @@ A spike buys knowledge, not code. It starts from a question whose answer changes
 Already started (`docs/spike/<ID>/state.md` exists, or the user says `next` or `status`)? Resume per the flow engine instead. Otherwise:
 
 1. Agree an `<ID>` (ticket or slug like `SP-cache-choice`) and a `prefix` (e.g. `cache`).
-2. Create `docs/spike/<ID>/` and `state.md` from [../_shared/references/state-template.md](../_shared/references/state-template.md): `flow: spike`, `repo:` the absolute git root, the Queue below, and:
+2. Create the work folder `docs/spike/<ID>/` (or `local-docs/spike/<ID>/` when AGENTS.md keeps spike local) and `state.md` from [../_shared/references/state-template.md](../_shared/references/state-template.md): `flow: spike`, `repo:` the absolute git root, the Queue below, and:
 
    ```yaml
    flowData:

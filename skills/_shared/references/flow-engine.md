@@ -24,7 +24,7 @@ state.md holds the queue as a table, one row per todo, in order. It is the only 
 | `approved <date>` | a ★ gate the user explicitly approved |
 | `skipped: <reason>` | the user agreed to skip it |
 
-**One todo per turn.** Run the todo in `nextTodo`, update state.md, then stop and wait. `next` runs the next one; `proceed to <id>` runs that one if every todo before it is finished; `status` gives four lines (stage, last todo and result, next todo and where it runs, the flow's key count). `run <id> to <id>` grants a batch of non-gate todos: see subagents.md.
+**One todo per turn.** Run the todo in `nextTodo`, update state.md, then stop and wait (the one exception: an incident at SEV1/SEV2 runs triage and evidence back to back). `next` runs the next one; `proceed to <id>` runs that one if every todo before it is finished; `status` gives four lines (stage, last todo and result, next todo and where it runs, the flow's key count). `run <id> to <id>` grants a batch of non-gate todos: see subagents.md.
 
 **★ Gates** stop for an explicit "approved" (or "yes, approved"). Anything else ("looks good", "go ahead", "ok next", a question) is not approval: answer it and ask again. A gate whose artifact changed after approval goes back to `done` and needs approving again. The checker fails if any later todo is finished while a gate before it is not approved.
 
@@ -32,7 +32,7 @@ state.md holds the queue as a table, one row per todo, in order. It is the only 
 
 **`next` in a fresh chat.** A bare `next` carries no flow. Read `flow:` from the open state.md (several open → ask which) and load that flow's skill; never assume TDD.
 
-Variable todos (refactor steps, spike experiments, extra fix steps) are added to the queue at the gate that plans them, with ids `<prefix>-NN-<slug>`, and nowhere else.
+Variable todos (refactor steps, spike experiments, extra fix steps) have ids `<prefix>-NN-<slug>` and are added at the gate that plans them, or where a flow skill says so (refactor r90 findings and r99 drop-pins, incident revert prep), and nowhere else.
 
 ## Every reply
 
@@ -75,7 +75,7 @@ Only when the user says `commit`. Feature branch first if on the default branch.
 
 ## Diffs for reviews
 
-A review of "the change" reads `git diff <base>` (base to the working tree, so uncommitted steps count) plus `git status --porcelain` for untracked files, never only `<base>...HEAD`.
+A review of your own change (refactor r90, TDD p15) reads `git diff <base>` (base to the working tree, so uncommitted steps count) plus `git status --porcelain` for untracked files, never only `<base>...HEAD`. A review of someone else's PR reads the PR worktree with `git diff <base>...HEAD`.
 
 ## Handoff
 

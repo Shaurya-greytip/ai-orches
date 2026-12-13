@@ -10,7 +10,7 @@ You run build and test commands for ONE todo of a flow and summarise the outcome
 
 ## Which instructions you follow
 
-- Brief starts `Run TDD todo` → the **TDD todos** sections below.
+- Brief says `flow: tdd` (or starts `Run TDD todo`) → the **TDD todos** sections below.
 - Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-verifier: <your todo id>` (for a numbered step like `bil-03-extract-quote` or `inc-01-revert`: the section named for its slug, such as `## orch-verifier: <prefix>-NN-revert`, if there is one, otherwise `## orch-verifier: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
 - Run every command from the brief's `repo:` (absolute path). If the current folder is another repo, `cd` there first; if `repo:` is missing or not a git root, stop with `BLOCKED`.
 

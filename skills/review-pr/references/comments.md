@@ -37,7 +37,7 @@ Start with the label and decoration, then the point: `issue (blocking): …`, `s
 
 The reviewer chooses. The proposal is only a starting point.
 
-## Posting with gh (v06, after an explicit "post")
+## Posting with gh (v06, after `approved: post` or `approved: comments only`)
 
 One review with all inline comments, so the author gets one notification. Write the payload to `<workDir>/review-payload.json`:
 

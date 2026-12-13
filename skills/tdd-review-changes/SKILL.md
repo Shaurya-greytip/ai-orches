@@ -1,6 +1,6 @@
 ---
 name: tdd-review-changes
-description: TDD stage 8 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a two-pass hostile review from a fresh, read-only context. Use when tdd-run-ticket hands off any of these todos.
+description: TDD stage 8 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when tdd-run-ticket hands off any of these todos.
 ---
 
 # TDD Stage 8: Review the changes
@@ -23,6 +23,6 @@ Brief for `p14-traceability`. It returns one line per business rule (`BR → TCs
 
 First a orch-curator recall (orch-recall-learnings) with `work:` the files and modules the diff changed; add the paths to `compound.recalled`. Then the brief for `p15-adversarial` with `base: <base branch>` and `known: <recalled paths>`. It returns Pass 1 spec compliance, Pass 2 code quality (checklist: [references/adversarial-checklist.md](references/adversarial-checklist.md)), written-rule findings (CODING_STANDARDS.md and the naming rule, changed lines only), known patterns the diff repeats, and simplification proposals, each finding on one line with severity and whether it needs the change process.
 
-Post the findings. A finding that exposed a real defect is a lesson: write the analyst's `lesson:` draft to `<ticketDir>/lessons/` (it cannot write) and capture it per policy. A known pattern the diff repeated means that learning did not stop the repeat: say so, so the capture escalates it. Ask which findings to fix. Each accepted fix becomes an extra orch-implementer slice (`<px>-fix-NN`); a fix that changes behavior goes through tdd-handle-change first.
+Post the findings. A finding that exposed a real defect is a lesson: write the analyst's `lesson:` draft to `<ticketDir>/lessons/` (it cannot write) and capture it per policy. A known pattern the diff repeated means that learning did not stop the repeat: say so, so the capture escalates it. Ask which findings to fix. Each accepted fix becomes an extra orch-implementer slice (`<px>-NN-fix-<slug>`, added to 05-plan.md first: tdd-run-ticket "Extra slices"); a fix that changes behavior goes through tdd-handle-change first.
 
 With Compound Engineering enabled, `/ce-code-review` (report-only) can add a second opinion on Pass 2 and `/ce-simplify-code` on the simplifications. Locked tests and safety checks are never simplified away. STOP.

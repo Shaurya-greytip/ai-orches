@@ -246,3 +246,11 @@ def test_stage_mismatch_warns(git_repo):
 def test_unknown_stage_name_is_an_error(git_repo, flow):
     code, out = check(git_repo, flow, flow_state(flow, [("x-01-a", False, "pending")], "x-01-a", "invented-stage"))
     assert code == 1 and "invented-stage" in out
+
+
+def test_incident_after_tdd_fix_bug_hands_back(git_repo):
+    """b4 of /tdd-fix-bug marks i06 done and moves the incident on to the postmortem."""
+    rows = progress(IN, 7)
+    code, out = check(git_repo, "incident", flow_state("incident", rows, "i07-postmortem", "postmortem",
+                      {"severity": "SEV2", "stabilizedAt": "2026-12-13T10:55Z", "bugTicket": "docs/tdd/INC-1-fix"}, prefix="inc"), IN_ART)
+    assert code == 0 and "0 warning(s)" in out, out

@@ -15,7 +15,7 @@ Start every reply with `━━ TDD · <BUG-ID> · Bugfix <n>/4 · <b1-repro | b2
 
 ## Start
 
-Create `<tdd-docs>/<BUG-ID>/state.md` from the tdd-run-ticket template with `type: bugfix`, `repo:` the absolute git root, `stage: bug-repro`, `nextTodo: b1-repro`, and `bug.md` with sections Report, Reproduction, Root cause, Fix, Regression. Fill Report: expected vs actual, trigger, issue link. Started from `/incident-respond`: link the incident folder in Report and copy its root cause into bug.md, so b2 starts from that evidence. Check `docs/solutions/` for a matching note.
+Create `<tdd-docs>/<BUG-ID>/state.md` from the tdd-run-ticket template with `type: bugfix`, `repo:` the absolute git root, `stage: bug-repro`, `nextTodo: b1-repro`, and `bug.md` with sections Report, Reproduction, Root cause, Fix, Regression. Fill Report: expected vs actual, trigger, issue link. Started from `/incident-respond`: link the incident folder in Report, copy its root cause into bug.md so b2 starts from that evidence, and branch `fix/<BUG-ID>` from the base the incident chose (the deployed commit for a hotfix, or the default branch). Check `docs/solutions/` for a matching note.
 
 ## b1-repro (orch-implementer)
 
@@ -31,4 +31,4 @@ Brief `todo: b3-fix`, `answer:` the agreed fix and scope. It makes the smallest 
 
 ## b4-close (orch-verifier)
 
-Brief `todo: b4-close`: full suite and quality gate. Write bug.md "Regression", set `stage: done`. Started from an incident: set the incident's i06 to `done` and its `flowData.bugTicket` to this folder. Capture every draft in `compound.lessons` (orch-capture-learning); a bug is almost always a corrected belief. Ask "Commit and close?". A PR only on request.
+Brief `todo: b4-close`: full suite and quality gate. Write bug.md "Regression", set `stage: done`. Started from an incident: in the incident's state.md set i06 to `done`, `flowData.bugTicket` to this folder, `nextTodo: i07-postmortem`, `stage: postmortem`, and add a History line; then run orch_check on it. Capture every draft in `compound.lessons` (orch-capture-learning); a bug is almost always a corrected belief. Ask "Commit and close?". A PR only on request.

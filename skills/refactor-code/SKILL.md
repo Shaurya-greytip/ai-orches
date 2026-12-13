@@ -20,7 +20,7 @@ A refactor is safe when three things hold: a test net that would notice any chan
 Already started (`docs/refactor/<ID>/state.md` exists, or the user says `next` or `status`)? Resume per the flow engine instead. Otherwise:
 
 1. Agree an `<ID>` (the ticket, or a slug like `RF-billing-split`) and a `prefix` (e.g. `bil`).
-2. Create `docs/refactor/<ID>/` and `state.md` from [../_shared/references/state-template.md](../_shared/references/state-template.md): `flow: refactor`, `repo:` the absolute git root, the Queue below, and these `flowData` fields:
+2. Create the work folder `docs/refactor/<ID>/` (or `local-docs/refactor/<ID>/` when AGENTS.md keeps refactor local) and `state.md` from [../_shared/references/state-template.md](../_shared/references/state-template.md): `flow: refactor`, `repo:` the absolute git root, the Queue below, and these `flowData` fields:
 
    ```yaml
    flowData:
@@ -69,7 +69,7 @@ Already started (`docs/refactor/<ID>/state.md` exists, or the user says `next` o
 
 **r06-plan ★ (this chat).** Write `04-plan.md`: an ordered list of steps, each one named refactoring from the catalogue in [references/artifacts.md](references/artifacts.md) (Extract Function, Move Function, Introduce Parameter Object, Branch by Abstraction…), its files, expected file count, and how it keeps the build GREEN. Each step leaves the code compiling and the net GREEN, and is one commit. Large moves use expand → migrate → contract (old and new side by side, callers moved, old removed last), never a big-bang rewrite. Add one Queue row per step (`<prefix>-NN-<slug>`, runs in orch-implementer) between r06 and r90, set `flowData.steps: 0/N`. Stop for "approved".
 
-**Steps `<prefix>-NN-<slug>` (orch-implementer, one per turn).** Brief with `todo:` the step id. It applies that refactoring only, runs the net and the scoped suites, and reports. On DONE: post the RESULT, update `netGreen` from it, ask `commit` / `next`. On `BLOCKED` with `behavior change:` or a RED net → the step is `blocked`: show it and offer **revert the step** (the implementer restores only that step's files to the last commit), **re-plan** (r06 again) or **split out** the behavior change to a TDD ticket. Never resume the implementer to "fix" it, and never "fix" the net. Every step is committed before the next one (`commit` is asked after each). Batches allowed: `run <id> to <id>`.
+**Steps `<prefix>-NN-<slug>` (orch-implementer, one per turn).** Brief with `todo:` the step id. It applies that refactoring only, runs the net and the scoped suites, and reports. On DONE: post the RESULT, update `netGreen` from it, ask `commit` / `next`. On `BLOCKED` with `behavior change:` or a RED net → the step is `blocked`: show it and offer **revert the step** (the implementer restores only that step's files to the last commit), **re-plan** (r06 again) or **split out** the behavior change to a TDD ticket. Never resume the implementer to "fix" it, and never "fix" the net. Every step is committed before the next one (`commit` is asked after each). Batches only as `run <id> to <id>, commit each`: each step is committed as it finishes.
 
 **r90-equivalence (orch-analyst).** Brief with `base:` the `flowData.base` sha. It reads the whole diff against the invariants and returns anything that could change observable behavior. Write `05-review.md` "Equivalence". A real finding → a new step to undo or correct it, inserted before r90, and r90 set back to `pending` so it reviews again after the step; or a split-out ticket. Stop.
 

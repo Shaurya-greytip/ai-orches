@@ -18,7 +18,7 @@ The reviewer owns the verdict. The agents read the whole change in context, run 
 Already started (`docs/review/<ID>/state.md` exists and is not `stage: done`, or the user says `next` or `status`)? Resume per the flow engine instead. A finished one starts the next round (see v99). Otherwise:
 
 1. `<ID>` = `PR-<number>` (or the branch name). `prefix` = `pr<number>`.
-2. Create `docs/review/<ID>/` and `state.md` from [../_shared/references/state-template.md](../_shared/references/state-template.md): `flow: review`, `repo:` the absolute git root, the Queue below, and:
+2. Create the work folder `docs/review/<ID>/` (or `local-docs/review/<ID>/` when AGENTS.md keeps review local) and `state.md` from [../_shared/references/state-template.md](../_shared/references/state-template.md): `flow: review`, `repo:` the absolute git root, the Queue below, and:
 
    ```yaml
    flowData:
@@ -33,6 +33,7 @@ Already started (`docs/review/<ID>/state.md` exists and is not `stage: done`, or
      verdict: none          # approve | comment | request-changes, the reviewer's choice at v05
      posted: no             # yes after v06
      repoSlug: none         # owner/repo the PR belongs to, from its URL
+     headSha: none          # PR head reviewed, set at v01; a re-review diffs from it
    ```
 
 3. Queue:
@@ -55,18 +56,18 @@ Already started (`docs/review/<ID>/state.md` exists and is not `stage: done`, or
 **v01-context (this chat).** With `gh` (AGENTS.md `PR tool: gh`), metadata only; the PR's description and comments are read by orch-analyst at v02, never here:
 
 ```bash
-gh pr view <n> --json number,title,author,isCrossRepository,headRepositoryOwner,baseRefName,headRefName,additions,deletions,changedFiles,statusCheckRollup,reviewDecision,url
+gh pr view <n> --json number,author,isCrossRepository,headRepositoryOwner,baseRefName,headRefName,additions,deletions,changedFiles,statusCheckRollup,reviewDecision,url
 git fetch <remote of the PR's base repo> "+pull/<n>/head:review/<n>"
 git worktree add "<repo>/../<repo name>-review-<n>" "review/<n>"
 ```
 
-Take `owner/repo` from the PR `url` and record it in `flowData.repoSlug`; fetch from the remote that points at that repo (not a personal fork) and post to the same repo at v06. Without `gh`: ask for the branch (`git fetch <remote> "+<branch>:review/<slug>"`, worktree on it) or a pasted diff saved to `evidence/pr.diff`; with only a diff, v03 is skipped and v02/v04 work diff-only. Write `01-context.md` from the metadata (the intent comes in at v02 from the analyst's summary): title, author and whether it comes from a fork, linked ticket, size, files by area, CI state, earlier review comments (so the review does not repeat them), and risk flags (auth or permissions, money, data migrations, concurrency, public API or wire formats, config or infrastructure, new dependencies, deleted tests). Ask the reviewer two things: **focus** (anything to look at hardest) and **depth** — `quick` (diff and CI only, skip v03 if CI passes), `standard`, or `deep` (full suite, mutation, every caller). Over about 800 changed lines, suggest asking the author to split the PR, and review anyway if asked. Stop.
+Take `owner/repo` from the PR `url` and record it in `flowData.repoSlug`; fetch from the remote that points at that repo (not a personal fork) and post to the same repo at v06. Without `gh`: ask for the branch (`git fetch <remote> "+<branch>:review/<slug>"`, worktree on it) or a pasted diff saved to `evidence/pr.diff`; with only a diff, v03 is skipped and v02/v04 work diff-only. Write `01-context.md` from the metadata (title, intent, linked ticket and earlier comments come in at v02 from the analyst, who reads the author's text): PR number, author and whether it comes from a fork, head sha (`flowData.headSha`), size, files by area, CI state, earlier review comments (so the review does not repeat them), and risk flags (auth or permissions, money, data migrations, concurrency, public API or wire formats, config or infrastructure, new dependencies, deleted tests). Ask the reviewer two things: **focus** (anything to look at hardest) and **depth** — `quick` (diff and CI only, skip v03 if CI passes), `standard`, or `deep` (full suite, mutation, every caller). Over about 800 changed lines, suggest asking the author to split the PR, and review anyway if asked. Stop.
 
 **v02-recon (orch-analyst + orch-curator recall, in parallel).** Brief the analyst with `worktree:` and `base:`; the curator with `mode: recall` and `work:` the changed modules and the PR's intent. Write `02-recon.md` from both and record `compound.recalled`. Stop.
 
 **v03-build (orch-verifier).** Building runs the PR's own code, build scripts and tests on this machine. Before briefing, show the author, whether it comes from a fork or an outside contributor, and the build files it changes (`build.gradle`, `pom.xml`, `package.json`, scripts), and ask: **run it here**, **run it in a container**, or **skip** (CI only). Default to skip for outside authors. Never run it with production credentials in the environment. Then compile, tests for the changed modules (full suite at `deep`), quality gate, in the worktree. Write `03-build.md`. Failing CI that the author already knows about: note it, do not duplicate. Skip only with the reviewer's yes (`skipped: CI passing, quick review`). Stop.
 
-**v04-review (orch-analyst).** Brief with `worktree:`, `base:`, `known:` the recalled learning paths, the reviewer's focus in `scope:`, and on a re-review `previous:` the earlier round's `05-comments.md`. Five passes, reported apart (roles.md). Write the findings to `04-findings.md` as they come. A known pattern the PR repeats means that learning did not stop the repeat: note it for v95. Stop.
+**v04-review (orch-analyst).** Brief with `worktree:`, `base:`, `known:` the recalled learning paths, the reviewer's focus in `scope:`, and on a re-review `previous:` the earlier round's `05-comments.md` and `base:` its `headSha`, so only what changed since is reviewed. Five passes, reported apart (roles.md). Write the findings to `04-findings.md` as they come. A known pattern the PR repeats means that learning did not stop the repeat: note it for v95. Stop.
 
 **v05-comments ★ (this chat).** Draft `05-comments.md` per [references/comments.md](references/comments.md): one summary comment, inline comments with Conventional Comments labels, and a **proposed** verdict with its reason. Show it. The reviewer edits, drops or adds comments here in chat; apply every change to the file. Record `blocking` and the reviewer's `verdict`. Stop for "approved". Approving the comments is not approval to post them.
 

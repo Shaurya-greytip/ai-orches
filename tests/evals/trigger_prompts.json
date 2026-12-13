@@ -62,7 +62,7 @@
   },
   {
    "name": "tdd-review-changes",
-   "description": "TDD stage 8 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a two-pass hostile review from a fresh, read-only context. Use when tdd-run-ticket hands off any of these todos."
+   "description": "TDD stage 8 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when tdd-run-ticket hands off any of these todos."
   },
   {
    "name": "tdd-run-ticket",
@@ -74,7 +74,7 @@
   },
   {
    "name": "tdd-verify-and-close",
-   "description": "TDD stage 10 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when tdd-run-ticket hands off p17 or p18."
+   "description": "TDD stage 10 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (the AGENTS.md quality-gate command, e.g. ./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when tdd-run-ticket hands off p17 or p18."
   },
   {
    "name": "tdd-write-test-suite",

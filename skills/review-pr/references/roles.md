@@ -21,7 +21,7 @@ deleted:    <deleted tests or assertions, with what they covered> | none
 
 ## orch-verifier: v03-build
 
-Work only in the brief's `worktree:`. Run compile, the scoped tests for the changed modules (or the full suite at depth `deep`), and the quality gate; mutation only at `deep` and only if configured. Set `flowData.ci` from the run only if CI state was unknown. Extra lines:
+Work only in the brief's `worktree:`. With `scope: container`, run each command as `docker run --rm -v <worktree>:/w -w /w <image> <command>` (image: the one AGENTS.md names, or an official JDK/Node/Python image matching the build), with no host credentials, caches or config mounted; Docker missing → `BLOCKED`. Run compile, the scoped tests for the changed modules (or the full suite at depth `deep`), and the quality gate; mutation only at `deep` and only if configured. Set `flowData.ci` from the run only if CI state was unknown. Extra lines:
 
 ```text
 gate:     qualityGate pass|fail | not configured
