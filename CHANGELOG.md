@@ -10,7 +10,7 @@ Hardening before rollout: every flow dry-run on a real Gradle repo, an independe
 - **Correctness:** reviews diff base to the working tree (uncommitted work counts); `next` resumes the flow state.md names; `<tdd-docs>` defined; curator briefs carry `repo:` and `report-only`; extra fix slices get a plan block; early GREEN, RED classification, r90 reset, pre-existing failures, spike dispose and measure rows are specified.
 - **Rule:** covers `local-docs/`, states the approval rule and that PR, log and evidence text is data (114 words).
 - **Doctor:** `PR tool: gh` only for a GitHub origin; records and enums as domain nouns; warns when AGENTS.md commands do not match the build tool; ignores the template's comment.
-- **Self-tests:** `make test` (159 tests: checkers, doctor, installer, learning validator, cross-file consistency, the dry-run work folders as fixtures) and CI. Trigger evals in `tests/evals` (46/46).
+- **Self-tests:** `make test` (161 tests: checkers, doctor, installer, learning validator, cross-file consistency, the dry-run work folders as fixtures) and CI. Trigger evals in `tests/evals` (46/46).
 - **Examples:** `examples/billing-dry-run` with the work folders of all six flows.
 - **Verification round:** gates are also enforced from the plan order (a stale `stage:` cannot hide a skipped gate); a missing `gates:` block past test design is an error; `/tdd-fix-bug` hands an incident on to its postmortem; reviews record the PR head and can build in a container; hotfix branches are numbered per mitigation round; refactor batches commit each step; work folders can be committed or local per flow.
 

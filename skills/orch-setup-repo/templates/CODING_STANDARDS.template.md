@@ -1,6 +1,6 @@
 # Coding Standards
 
-Review criteria for every change in this repository. The tdd review (p15) and Compound Engineering's standards reviewer grade **changed lines** against these written rules only. A `CODING_STANDARDS.md` in a subfolder adds rules for that subtree; the nearer file wins on conflict.
+Review criteria for every change in this repository. The flows' reviews (TDD p15, refactor r90, PR review v04) and Compound Engineering's standards reviewer grade **changed lines** against these written rules only. A `CODING_STANDARDS.md` in a subfolder adds rules for that subtree; the nearer file wins on conflict.
 
 ## How a rule gets here
 

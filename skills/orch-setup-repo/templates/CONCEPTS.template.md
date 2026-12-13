@@ -1,6 +1,6 @@
 # Concepts
 
-The words that mean something specific in this codebase. Copied to the repo root as `CONCEPTS.md`; the tdd skills, the naming rule and Compound Engineering's recall all read it. `/orch-setup-repo` can seed it from your entities; captures add terms when a lesson hinged on one.
+The words that mean something specific in this codebase. Copied to the repo root as `CONCEPTS.md`; every ai-orchestrator flow, the naming rule and Compound Engineering's recall read it. `/orch-setup-repo` can seed it from your entities; captures add terms when a lesson hinged on one.
 
 Rules: one sentence per definition (what it means here and how it differs from its neighbours); a second paragraph only for lifecycle or ownership rules; **bold** another defined term when you name it; dropped synonyms go on an *Avoid:* line. No class names, file paths, numbers, owners or dates: those change, the concept does not. Code names live in `.cursor/rules/naming-conventions.mdc`.
 
