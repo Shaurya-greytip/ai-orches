@@ -1,0 +1,74 @@
+# Running todos in subagents
+
+The main chat is the **orchestrator**. It holds state.md, the gates and the conversation with the user. It never writes production or test code, never reads source files, and never reads full test output. All of that happens in a subagent with its own context window, and only a short RESULT block (about 15 lines) comes back. This keeps the main chat small however big the plan gets.
+
+## Who runs what
+
+| Todo | Runs in | Why |
+| --- | --- | --- |
+| p01 contract, p03–p06 test cases and lock, p07–p08 plan, p16 learnings, p18 changelog | main chat | need dialogue and approvals; small files |
+| p02 recon | **tdd-analyst** (read-only) + **tdd-curator** recall, in parallel | reads lots of code and past learnings; main writes 02-recon.md from both RESULTs |
+| `<px>-00-preflight` | **tdd-verifier** | runs the suite |
+| scaffold todos, p09 test suite (or per-entity suite todos), p10 TC mapping | **tdd-implementer** | writes code and tests |
+| p11 RED baseline | **tdd-verifier** | runs and classifies; structural fixes only |
+| every behavior slice | **tdd-implementer** | writes code, runs scoped tests |
+| p12 OpenAPI (after the user said yes) | **tdd-implementer** | writes annotations |
+| p13 regression | **tdd-verifier** | big test output |
+| p14 traceability | **tdd-analyst** (read-only) | |
+| p15 hostile review | **tdd-curator** recall first, then **tdd-analyst** with `known:` the recalled paths | fresh context, cannot "quietly fix"; checks the diff against recorded mistakes and written rules |
+| every lesson checkpoint, p16 | **tdd-curator** capture, one lesson per call | turns a corrected belief into a check, standard, concept or learning |
+| `/tdd-refresh-learnings` | **tdd-curator** refresh | keeps the store accurate and worth reading |
+| p17 quality gate | **tdd-verifier** | big output |
+| bugfix b1 repro, b3 fix | **tdd-implementer** | |
+| bugfix b2 root cause | **tdd-curator** recall (symptoms), then **tdd-analyst** (or the main chat in Debug mode for hard, intermittent bugs) | |
+| bugfix b4 close | **tdd-verifier** | |
+
+Run writing subagents **one at a time, in the foreground**: they share the checkout, and two at once can overwrite each other's edits. Read-only calls (tdd-analyst, tdd-curator recall) may run in parallel in one message.
+
+## The brief (the whole prompt you send)
+
+Subagents start with no chat history, so the brief names everything, and nothing more:
+
+```text
+Run TDD todo <todo id> for ticket <TICKET>.
+ticketDir: <tdd-docs>/<TICKET>
+skillsDir: <absolute path of the folder holding the tdd-* skills>
+<only if needed: base: <branch> | scope: <tests> | answer: <the user's reply to your question>>
+Follow your instructions and return only the RESULT block.
+```
+
+Do not paste plan text, test cases, code or earlier results into the brief; the subagent reads the files itself.
+
+## How to call
+
+Use the Task tool with `subagent_type` = `tdd-implementer`, `tdd-verifier`, `tdd-analyst` or `tdd-curator` (curator briefs: tdd-recall-learnings, tdd-capture-learning, tdd-refresh-learnings).
+
+**If that type is not available** (a known Cursor issue, or the agents were not installed): use the `generalPurpose` subagent and start the brief with `First read .cursor/agents/<name>.md (or ~/.cursor/agents/<name>.md) and follow it exactly.` Tell the user once that `/tdd-setup-repo` can fix the install.
+
+**If the Task tool is not available at all** (Ask or Plan mode): do not do the work here. Say `This step runs in a subagent and needs Agent mode. Press Shift+Tab to switch to Agent, then reply "next".` and stop.
+
+## Handling the RESULT
+
+| status | Do |
+| --- | --- |
+| DONE | Post the RESULT block between the stage header and the footer. Run the checker. Record `applied:` paths in state.md `compound.applied`. If there is a `lesson:`, capture it per AGENTS.md `Learning capture:` (tdd-capture-learning) **before** asking "Commit this?", so the guard ships with the change. Stop. |
+| NEEDS_DECISION | Show the question to the user. Save the subagent's agent id in state.md `lastRun`. When the user answers, **resume that subagent** with the id and `answer: <reply>` so it keeps its context. |
+| BLOCKED or FAILED | Show it. Suggest the next move (fix slice, tdd-handle-change, environment fix). Stop. |
+
+Do not open the files the subagent changed to "double-check" them in the main chat; that defeats the point. The user reviews the diff in Cursor's Source Control or Review panel. If something looks wrong, delegate a check to tdd-analyst.
+
+## Lessons from read-only subagents
+
+tdd-analyst cannot write files. When its RESULT has a `lesson:`, write that compact draft to `<ticketDir>/lessons/<NN-slug>.md` (template: tdd-capture-learning `references/lesson-draft-template.md`), add it to `compound.lessons`, then capture it like any other.
+
+## Commits (main chat, only when the user says commit)
+
+Feature branch first if on the default branch. Stage exactly the files in the RESULT `files:` line (and state.md if docs/tdd is committed). Never `git add -A`. Message in the AGENTS.md format with the RESULT block as the body. Add the hash to state.md `commits`.
+
+## Batches
+
+When the user says `run <id> to <id>` (optionally "commit each"), record it in state.md `batch`, then call the subagent for each todo in order, posting each RESULT. Stop the batch at the first status other than DONE, any `unexpected:` file, or risk above LOW. Clear `batch` when it ends.
+
+## When the main chat grows long anyway
+
+After about 10 slices, or when replies slow down, run `/tdd-handoff-session <TICKET>` and continue in a new chat with the resume command.

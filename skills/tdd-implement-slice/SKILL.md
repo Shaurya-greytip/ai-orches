@@ -1,0 +1,32 @@
+---
+name: tdd-implement-slice
+description: TDD stage 6. Has the tdd-implementer subagent turn one slice's already-written tests from RED to GREEN in its own context, then shows the short RESULT and asks about the commit. Use when the RED baseline is confirmed and the user says next, proceed to a slice id, or run a range of slices.
+---
+
+# TDD Stage 6: Implement a slice
+
+**Mode: Agent.** The slice is implemented in **tdd-implementer**, never in this chat, however small it looks. This chat sends the brief, shows the RESULT, asks about the commit, and stops. Brief, fallback, resume and commits: tdd-run-ticket `references/subagents.md`.
+
+Start every reply with `━━ TDD · <TICKET> · Stage 6/10 Slices · <slice id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+
+**Done when:** the slice's expected TCs are GREEN, no unexplained files changed, and the user was asked about the commit.
+
+## One slice
+
+1. state.md must show the RED baseline confirmed and `nextTodo` = this slice. If not, say what is missing and stop.
+2. Send the brief to **tdd-implementer** (`todo: <slice id>`). It reads only this slice's block, implements it, runs the scoped tests, classifies failures with [references/failure-analysis.md](references/failure-analysis.md), updates state.md and returns the RESULT.
+3. Act on the status:
+   - **DONE:** post the RESULT, run the checker, record `applied:` in state.md `compound.applied`. If it has a `lesson:`, capture it now per AGENTS.md `Learning capture:` (tdd-capture-learning) so the guard ships in this commit; then ask "Commit this slice?".
+   - **NEEDS_DECISION:** ask the user its question. Requirement doubts go to tdd-handle-change; otherwise resume the same subagent with `answer: <reply>`.
+   - **BLOCKED:** show it, suggest the next move, stop.
+4. STOP. Wait for `commit`, `next` or `proceed to <id>`.
+
+## Batches
+
+`run <id> to <id>` → one tdd-implementer call per slice, in order, one at a time, posting each RESULT. Stop at the first status other than DONE, any unexpected file, or risk above LOW.
+
+## When all locked TCs are GREEN
+
+Say so and set `nextTodo: p12-openapi`. STOP.
+
+With Compound Engineering enabled, an unclear failure can go to `/ce-debug` (Diagnosis only); the fix still happens in a tdd-implementer slice. Never `ce-work`.

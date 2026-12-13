@@ -1,0 +1,44 @@
+---
+description: Naming conventions for Java code. Edit the tables to match your team; the agent follows examples better than abstract rules.
+globs: src/**/*.java
+alwaysApply: false
+---
+
+# Naming conventions
+
+Use the domain terms in `CONCEPTS.md`. One concept, one name, everywhere.
+
+## Never use
+
+`data`, `result`, `info`, `temp`, `tmp`, `obj`, `item`, `val`, `list`, `map`, `flag`
+Class suffixes: `Manager`, `Helper`, `Util`, `Utils`, `Processor`, `Handler` (unless it really handles an event), `DTO`
+
+## Bad → good
+
+| Bad | Good |
+| --- | --- |
+| `data` | `createOrderRequest` |
+| `result` | `savedOrder` |
+| `list` | `pendingOrders` |
+| `flag` | `isPaid` |
+| `processData()` | `calculateOrderTotal()` |
+| `handle()` | `cancelOrder()` |
+| `OrderManager` | `OrderPricingService` |
+| `OrderHelper` | `OrderTotalCalculator` |
+| `OrderDTO` | `CreateOrderRequest` / `OrderResponse` |
+
+## Patterns
+
+| Kind | Pattern | Example |
+| --- | --- | --- |
+| Request DTO | `<Action><Entity>Request` | `CreateOrderRequest` |
+| Response DTO | `<Entity>Response` | `OrderResponse` |
+| Entity | singular noun, no suffix | `Order` |
+| Service | `<Entity>Service` or `<Capability>Service` | `OrderPricingService` |
+| Repository | `<Entity>Repository` | `OrderRepository` |
+| Exception | `<Entity><Problem>Exception` | `OrderNotFoundException` |
+| Method | verb + business noun | `placeOrder`, `calculateTotal` |
+| Boolean | `is` / `has` / `can` prefix | `isExpired`, `hasStock` |
+| Test method | `<behavior>_<condition>` or the TC ID | `createOrder_returns201`, `tc001_createOrder` |
+
+<!-- Add a row here whenever you rename the same kind of thing twice. -->

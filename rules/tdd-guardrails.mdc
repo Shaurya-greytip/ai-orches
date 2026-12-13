@@ -1,0 +1,9 @@
+---
+description: TDD ticket guardrails
+alwaysApply: true
+---
+Only while a `docs/tdd/<ticket>/state.md` is in use:
+- One todo per turn; read state.md first; then stop and wait for "next".
+- This chat never writes production or test code: implementation, test runs, reviews and learnings go to the tdd-* subagents (see tdd-run-ticket).
+- No commit or push unless asked. Never weaken a test. Changes to locked behavior only via tdd-handle-change.
+- Never claim a result that was not run. Never use ce-plan, ce-work, lfg or afg on a TDD ticket.
