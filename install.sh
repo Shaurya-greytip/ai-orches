@@ -6,7 +6,7 @@
 #   ./install.sh --to-harness <dir>    put the set into a harness repo instead (<dir>/skills, <dir>/agents)
 #   ./install.sh --uninstall [--yes]   remove the skills folder and the four orch-* subagents
 #
-# Each repo is then set up from inside Cursor with /orch-setup-repo, which writes that
+# Each repo is then set up from inside Cursor with /setting-up-a-repo, which writes that
 # repo's rule, AGENTS.md section, CONCEPTS.md and work folders. This script never touches a repo.
 #
 # The skills/ai-orchestrator folder and the four orch-*.md subagents are managed: they are
@@ -96,7 +96,7 @@ for d in "$BASE/skills" "$HOME/.claude/skills" "$HOME/.codex/skills"; do
   [[ -d "$d" ]] || continue
   for c in test-driven-development tdd writing-plans executing-plans; do
     hit=$(find "$d" -maxdepth 3 -type d -name "$c" 2>/dev/null | grep -v "/ai-orchestrator/" | head -1 || true)
-    [[ -n "$hit" ]] && say "• competing skill: $hit (/orch-setup-repo explains the options)"
+    [[ -n "$hit" ]] && say "• competing skill: $hit (/setting-up-a-repo explains the options)"
   done
 done
 
@@ -106,6 +106,6 @@ if [[ -n "$HARNESS" ]]; then
   say "If the harness mirrors ~/.cursor/skills with rsync --delete, a separately installed"
   say "skills/ai-orchestrator would be removed: keep the set in the harness only."
 else
-  say "Restart Cursor. Then in each repo, in Agent mode:  /orch-setup-repo"
-  say "Lost at any point:                                  /orch-help"
+  say "Restart Cursor. Then in each repo, in Agent mode:  /setting-up-a-repo"
+  say "Lost at any point:                                  /using-ai-orchestrator"
 fi

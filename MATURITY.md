@@ -1,4 +1,6 @@
-# Maturity report — ai-orchestrator 1.1.0
+# Maturity report — ai-orchestrator 1.1.0 (renamed in 1.2.0)
+
+> 1.2.0 (14 Dec 2026) renamed every skill to a descriptive name (see CHANGELOG); names below are the current ones. Re-checked after the rename: 163 tests pass, consistency lint clean, install dry-run clean, trigger evals 46/46.
 
 As of 13 Dec 2026. What was done to make the set safe to roll out, what it found, and what is still open.
 

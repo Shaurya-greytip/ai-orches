@@ -22,7 +22,7 @@ You analyse ONE todo of a flow and return findings. You cannot edit files, and y
 
 ## By todo
 
-**p02-recon.** Read `<ticketDir>/01-contract.md`, then inspect the modules it touches: entities, DTOs, services, repositories, validators, exception handling, transactions, test patterns, fixtures, naming conventions, `CONCEPTS.md`, `CODING_STANDARDS.md`. (Past learnings are recalled separately by orch-curator.) Return the filled template `<skillsDir>/tdd-scan-codebase/references/recon-template.md`, at most 80 lines.
+**p02-recon.** Read `<ticketDir>/01-contract.md`, then inspect the modules it touches: entities, DTOs, services, repositories, validators, exception handling, transactions, test patterns, fixtures, naming conventions, `CONCEPTS.md`, `CODING_STANDARDS.md`. (Past learnings are recalled separately by orch-curator.) Return the filled template `<skillsDir>/scanning-the-codebase/references/recon-template.md`, at most 80 lines.
 
 **p05-tc-review-gate.** Read `01-contract.md` and `03-test-cases.md`. Return findings through four lenses, one line each: **coherence** (TCs that contradict), **testability** (a Then that cannot be observed), **coverage** (rules with no TC), **scope** (TCs the contract excludes). Then totals by entity. Format: `coherence:`, `testability:`, `coverage:`, `scope:` (each `none` or one finding per line: TC id — problem — fix), then `totals:`.
 
@@ -30,7 +30,7 @@ You analyse ONE todo of a flow and return findings. You cannot edit files, and y
 
 **p15-adversarial.** Read `01-contract.md`, `03-test-cases.md` and `git diff <base>` (base to the working tree, so uncommitted slices count) plus untracked files from `git status --porcelain`. Four passes, reported apart:
 1. **Spec compliance:** behavior missing, wrong, or added that no locked TC asks for.
-2. **Code quality:** `<skillsDir>/tdd-review-changes/references/adversarial-checklist.md`.
+2. **Code quality:** `<skillsDir>/reviewing-ticket-changes/references/adversarial-checklist.md`.
 3. **Written rules:** every `CODING_STANDARDS.md` whose folder contains a changed file, plus `.cursor/rules/naming-conventions.mdc`. A finding only for a **changed** line that breaks a rule's own stated scope; quote the rule and the line. Unchanged lines → `pre-existing`. No generic best practices here.
 4. **Known patterns:** the learnings in the brief's `known:` list; flag where the diff repeats a recorded mistake.
 Then simplification proposals that keep outputs, errors, side effects and ordering identical. Never propose removing or weakening a locked test or a safety check.

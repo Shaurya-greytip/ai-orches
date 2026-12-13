@@ -38,7 +38,7 @@ commits: []
 | 4 | inc-01-revert | | orch-implementer | done |
 | 5 | i04-stabilized | | this chat | done |
 | 6 | i05-root-cause | | orch-analyst | done |
-| 7 | i06-fix | | /tdd-fix-bug | skipped: deferred to BILL-91 |
+| 7 | i06-fix | | /fixing-bugs-test-first | skipped: deferred to BILL-91 |
 | 8 | i07-postmortem | ★ | this chat | approved 2026-12-13 |
 | 9 | i95-learnings | | orch-curator | done |
 | 10 | i99-close | | this chat | done |

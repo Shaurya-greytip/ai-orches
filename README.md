@@ -2,19 +2,19 @@
 
 One skill set, six engineering flows, four shared subagents. The main chat is an orchestrator: it talks to you, keeps a `state.md`, stops at gates for your approval, and hands every heavy step to a subagent that returns a short RESULT. Every flow reads what earlier work learned before it starts, and leaves a stronger guard behind when something surprised it.
 
-**Install once per machine** ([INSTALL.md](INSTALL.md)): `./install.sh`, restart Cursor, then `/orch-setup-repo` in each repo.
+**Install once per machine** ([INSTALL.md](INSTALL.md)): `./install.sh`, restart Cursor, then `/setting-up-a-repo` in each repo.
 
 ## Pick a flow
 
 | Situation | Type | What you get |
 | --- | --- | --- |
-| New behavior from a story or spec | `/tdd-run-ticket PROJ-123` | locked test cases, the whole suite RED first, then code slice by slice to GREEN |
-| A bug with clear expected behavior | `/tdd-fix-bug BUG-456` | failing regression test, proven root cause, minimal fix |
-| Same behavior, better structure | `/refactor-code <target> <goal>` | characterization tests, small named refactoring steps, every test GREEN after each, an equivalence review |
-| Not sure it works, or which option wins | `/spike-explore <question>` | time-boxed experiments in a throwaway worktree, findings with evidence, a recommendation |
-| Someone else's PR | `/review-pr <number>` | the PR built in a worktree, a five-pass review, labelled comments you edit and approve before anything is posted |
-| Production is hurting | `/incident-respond <INC-id> <symptom>` | triage, mitigation options for a human to run, root cause, a fix via tdd-fix-bug, a blameless postmortem |
-| Lost | `/orch-help` | the one command to type next |
+| New behavior from a story or spec | `/test-driven-ticket PROJ-123` | locked test cases, the whole suite RED first, then code slice by slice to GREEN |
+| A bug with clear expected behavior | `/fixing-bugs-test-first BUG-456` | failing regression test, proven root cause, minimal fix |
+| Same behavior, better structure | `/safe-refactoring <target> <goal>` | characterization tests, small named refactoring steps, every test GREEN after each, an equivalence review |
+| Not sure it works, or which option wins | `/time-boxed-spike <question>` | time-boxed experiments in a throwaway worktree, findings with evidence, a recommendation |
+| Someone else's PR | `/reviewing-pull-requests <number>` | the PR built in a worktree, a five-pass review, labelled comments you edit and approve before anything is posted |
+| Production is hurting | `/incident-response <INC-id> <symptom>` | triage, mitigation options for a human to run, root cause, a fix via fixing-bugs-test-first, a blameless postmortem |
+| Lost | `/using-ai-orchestrator` | the one command to type next |
 
 ## How every flow runs
 
@@ -41,10 +41,10 @@ Writing subagents run one at a time (they share the checkout); read-only ones ma
 | --- | --- | --- |
 | 22 skills | `~/.cursor/skills/ai-orchestrator/` | `install.sh`, once per machine; replaced on re-run |
 | 4 subagents | `~/.cursor/agents/orch-*.md` | `install.sh`; only these four are replaced |
-| Guardrails rule (always on, ~115 words) | `.cursor/rules/orch-guardrails.mdc` | `/orch-setup-repo`; updated when the set changes |
-| Naming rule | `.cursor/rules/naming-conventions.mdc` | `/orch-setup-repo` once, then yours |
-| `## AI orchestrator` section (commands, policies) | `AGENTS.md` | `/orch-setup-repo`; you own it |
-| Shared vocabulary | `CONCEPTS.md` | `/orch-setup-repo`, then captures |
+| Guardrails rule (always on, ~115 words) | `.cursor/rules/orch-guardrails.mdc` | `/setting-up-a-repo`; updated when the set changes |
+| Naming rule | `.cursor/rules/naming-conventions.mdc` | `/setting-up-a-repo` once, then yours |
+| `## AI orchestrator` section (commands, policies) | `AGENTS.md` | `/setting-up-a-repo`; you own it |
+| Shared vocabulary | `CONCEPTS.md` | `/setting-up-a-repo`, then captures |
 | Written review rules (optional) | `CODING_STANDARDS.md` | captures, after real findings |
 | Learning store | `docs/solutions/` | orch-curator |
 | Work folders | `docs/<flow>/<ID>/` (tdd, refactor, spike, review, incident) | each flow |
@@ -58,12 +58,12 @@ ai-orchestrator/
 │   └── orch-implementer.md  orch-verifier.md  orch-analyst.md  orch-curator.md
 ├── skills/                      → ~/.cursor/skills/ai-orchestrator/
 │   ├── _shared/                 flow engine, subagent protocol, state template, orch_check.py
-│   ├── orch-help/  orch-setup-repo/ (doctor, repo templates)  orch-handoff-session/
-│   ├── orch-recall-learnings/  orch-capture-learning/  orch-refresh-learnings/
-│   ├── tdd-run-ticket/  tdd-define-contract/  tdd-scan-codebase/  tdd-design-test-cases/
-│   ├── tdd-plan-slices/  tdd-write-test-suite/  tdd-implement-slice/  tdd-document-api/
-│   ├── tdd-review-changes/  tdd-verify-and-close/  tdd-handle-change/  tdd-fix-bug/
-│   └── refactor-code/  spike-explore/  review-pr/  incident-respond/
+│   ├── using-ai-orchestrator/  setting-up-a-repo/ (doctor, repo templates)  handing-off-a-session/
+│   ├── recalling-learnings/  capturing-learnings/  refreshing-learnings/
+│   ├── test-driven-ticket/  defining-the-contract/  scanning-the-codebase/  designing-test-cases/
+│   ├── planning-slices/  writing-failing-tests/  implementing-a-slice/  documenting-the-api/
+│   ├── reviewing-ticket-changes/  verifying-and-closing/  handling-requirement-changes/  fixing-bugs-test-first/
+│   └── safe-refactoring/  time-boxed-spike/  reviewing-pull-requests/  incident-response/
 ├── original/                    the original single TDD skill
 ├── tests/                       self-tests (make test) and trigger evals (tests/evals)
 └── examples/billing-dry-run/    a sample repo with the work folders of all six flows
@@ -73,10 +73,10 @@ ai-orchestrator/
 
 | Script | Run by | Checks |
 | --- | --- | --- |
-| `orch-setup-repo/scripts/orch_doctor.py <repo>` | `/orch-setup-repo` | install, old layout, duplicates, commands (Gradle, Maven, Node, Python, Go), rule version, AGENTS.md section, concepts, standards, learning store, competing skills, gh |
+| `setting-up-a-repo/scripts/orch_doctor.py <repo>` | `/setting-up-a-repo` | install, old layout, duplicates, commands (Gradle, Maven, Node, Python, Go), rule version, AGENTS.md section, concepts, standards, learning store, competing skills, gh |
 | `_shared/scripts/orch_check.py <work-dir>` | every resume and gate of refactor, spike, review, incident | repo, queue order, gate approvals, artifacts, history, flow invariants (net GREEN, no behavior change, spike never merged, nothing posted unapproved, severity and owners set) |
-| `tdd-run-ticket/scripts/tdd_check.py <ticket-dir>` | every TDD resume and gate | state vs artifacts, repo, TC IDs, lock, slice coverage, mapping, plan vs todos, STOP lines, bug stages |
-| `orch-capture-learning/scripts/learning_check.py <file or dir>` | every capture and refresh | learning schema, cited paths and lines, leftovers, duplicates |
+| `test-driven-ticket/scripts/tdd_check.py <ticket-dir>` | every TDD resume and gate | state vs artifacts, repo, TC IDs, lock, slice coverage, mapping, plan vs todos, STOP lines, bug stages |
+| `capturing-learnings/scripts/learning_check.py <file or dir>` | every capture and refresh | learning schema, cited paths and lines, leftovers, duplicates |
 
 ## Changing the set
 
@@ -86,8 +86,8 @@ ai-orchestrator/
 | What a subagent does in a flow's todo | `skills/<flow>/references/roles.md` |
 | A subagent's own rules or RESULT format | `agents/<name>.md` |
 | A flow's steps | `skills/<flow>/SKILL.md` (and the `FLOWS` table in `orch_check.py`) |
-| What `/orch-setup-repo` writes | `skills/orch-setup-repo/templates/` |
-| TDD details | `skills/tdd-run-ticket/references/` |
-| A new flow | a skill folder with `SKILL.md`, `references/roles.md`, `references/artifacts.md`; add it to `FLOWS`, the guardrails rule, `orch-help` and this README |
+| What `/setting-up-a-repo` writes | `skills/setting-up-a-repo/templates/` |
+| TDD details | `skills/test-driven-ticket/references/` |
+| A new flow | a skill folder with `SKILL.md`, `references/roles.md`, `references/artifacts.md`; add it to `FLOWS`, the guardrails rule, `using-ai-orchestrator` and this README |
 
-Run `make test` (and the trigger evals in `tests/evals` when a description changes), bump `VERSION`, add a `CHANGELOG.md` line, re-run `./install.sh`, then `/orch-setup-repo` in each repo to pick up a changed rule.
+Run `make test` (and the trigger evals in `tests/evals` when a description changes), bump `VERSION`, add a `CHANGELOG.md` line, re-run `./install.sh`, then `/setting-up-a-repo` in each repo to pick up a changed rule.

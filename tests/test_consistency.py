@@ -17,7 +17,7 @@ spec = importlib.util.spec_from_file_location("orch_check", ORCH_CHECK)
 orch_check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(orch_check)
 FLOWS = orch_check.FLOWS
-FLOW_SKILL = {"refactor": "refactor-code", "spike": "spike-explore", "review": "review-pr", "incident": "incident-respond"}
+FLOW_SKILL = {"refactor": "safe-refactoring", "spike": "time-boxed-spike", "review": "reviewing-pull-requests", "incident": "incident-response"}
 AGENTS = ["orch-implementer", "orch-verifier", "orch-analyst", "orch-curator"]
 
 
@@ -91,7 +91,7 @@ def test_slash_commands_exist():
 
 
 OLD = r"tdd-(implementer|verifier|analyst|curator|help|setup-repo|handoff-session|recall-learnings|capture-learning|refresh-learnings)\b|tdd_doctor|tdd_learning_check|Desktop/skill"
-MIGRATION_FILES = {"install.sh", "CHANGELOG.md", "orch_doctor.py", "orch-setup-repo/SKILL.md", "INSTALL.md"}
+MIGRATION_FILES = {"install.sh", "CHANGELOG.md", "orch_doctor.py", "setting-up-a-repo/SKILL.md", "INSTALL.md"}
 
 
 def test_old_names_only_in_migration_code():
@@ -195,7 +195,7 @@ def test_flow_names_its_engine(flow):
 # --- always-on files stay small ---------------------------------------------------------------
 
 def test_guardrails_rule_is_small_and_covers_every_flow():
-    text = read(SKILLS, "orch-setup-repo", "templates", "rules", "orch-guardrails.mdc")
+    text = read(SKILLS, "setting-up-a-repo", "templates", "rules", "orch-guardrails.mdc")
     body = text.split("---", 2)[2]
     assert len(body.split()) <= 120, f"guardrails rule has {len(body.split())} words; it is in every chat"
     for flow in list(FLOWS) + ["tdd"]:
@@ -203,7 +203,7 @@ def test_guardrails_rule_is_small_and_covers_every_flow():
 
 
 def test_agents_section_is_small():
-    text = read(SKILLS, "orch-setup-repo", "templates", "AGENTS.section.md")
+    text = read(SKILLS, "setting-up-a-repo", "templates", "AGENTS.section.md")
     assert len(re.sub(r"<!--.*?-->", "", text, flags=re.S).split()) <= 220
 
 

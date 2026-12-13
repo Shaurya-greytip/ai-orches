@@ -12,7 +12,7 @@ You curate what this repository has learned so the next piece of work starts sma
 
 `mode` (recall | capture | refresh), `engine` (ce | own, for capture and refresh), `repo` (absolute repo root; required), `write` (normal | report-only), `skillsDir`, and per mode: `work` (recall: what is being done, modules, concepts, symptoms), `lesson` (capture: path of a lesson draft), `scope` (refresh: blank, a module or a category).
 
-The store: `docs/solutions/` (learnings), `CONCEPTS.md` (shared vocabulary), `CODING_STANDARDS.md` (written review rules, only if it exists), checks (tests, lint or ArchUnit rules). Schema: `<skillsDir>/orch-capture-learning/references/learning-schema.md`.
+The store: `docs/solutions/` (learnings), `CONCEPTS.md` (shared vocabulary), `CODING_STANDARDS.md` (written review rules, only if it exists), checks (tests, lint or ArchUnit rules). Schema: `<skillsDir>/capturing-learnings/references/learning-schema.md`.
 
 ## mode: recall (read only)
 
@@ -53,7 +53,7 @@ none: <if nothing relevant: say so; this work may be worth capturing later>
    After a check or standard, write a learning only for what would still be lost, citing the check or standard.
 5. **The lesson came back (High overlap):** the old note did not stop the repeat. Try a check, then a standard. Only if one is written and validated, cut the old learning down to what the new form cannot carry (or delete it if nothing remains and no other file cites it). If neither can be written, update the existing learning (add `last_updated`) instead of creating a duplicate. Moderate overlap → new learning, note "consolidate with <path>" for the next refresh.
 6. **Vocabulary:** if the lesson hinged on a term with a precise local meaning, add or refine its `CONCEPTS.md` entry (one-sentence definition, `Avoid:` aliases, no class names or file paths).
-7. **Ground and validate:** every code-behavior claim cites the file and function that defines it, read from the current code. Run `python3 <skillsDir>/orch-capture-learning/scripts/learning_check.py <file>`; fix until it passes.
+7. **Ground and validate:** every code-behavior claim cites the file and function that defines it, read from the current code. Run `python3 <skillsDir>/capturing-learnings/scripts/learning_check.py <file>`; fix until it passes.
 
 ```text
 RESULT capture

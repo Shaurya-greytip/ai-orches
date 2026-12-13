@@ -170,7 +170,7 @@ def main(argv):
     st = parse_yaml(blocks[0])
     flow = st.get("flow", "")
     if flow == "tdd":
-        err("this is a TDD ticket: use tdd-run-ticket/scripts/tdd_check.py")
+        err("this is a TDD ticket: use test-driven-ticket/scripts/tdd_check.py")
         return report()
     if flow not in FLOWS:
         err(f"flow '{flow}' is not one of: {', '.join(FLOWS)}")

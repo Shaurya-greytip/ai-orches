@@ -1,84 +1,84 @@
 {
  "skills": [
   {
-   "name": "incident-respond",
-   "description": "Runs a production incident from first report to postmortem - triage and severity, evidence from logs and recent changes correlated with code, mitigation options for a human to execute, root cause with file:line evidence, the fix test-first via tdd-fix-bug, and a blameless postmortem with owned action items. Agents never run commands against production. Use when you type /incident-respond, or report that production is down, erroring, slow, losing data or paging."
+   "name": "capturing-learnings",
+   "description": "Turns one corrected belief (a failed approach, a real defect a review caught, a wrong assumption) into the strongest form that stops it repeating - a test or lint rule, a coding standard, a CONCEPTS.md term, or a docs/solutions note - via the orch-curator subagent, right after the work that proved it. Use when a RESULT carries a lesson, at p16-learnings, or when you type /capturing-learnings."
   },
   {
-   "name": "orch-capture-learning",
-   "description": "Turns one corrected belief (a failed approach, a real defect a review caught, a wrong assumption) into the strongest form that stops it repeating - a test or lint rule, a coding standard, a CONCEPTS.md term, or a docs/solutions note - via the orch-curator subagent, right after the work that proved it. Use when a RESULT carries a lesson, at p16-learnings, or when you type /orch-capture-learning."
+   "name": "defining-the-contract",
+   "description": "TDD stage p01-contract. Reads a JIRA story, SRS or spec and writes the requirement contract with every rule marked EXPLICIT, INFERRED or UNKNOWN. Use when starting the TDD workflow on a ticket, or when test-driven-ticket hands off p01-contract."
   },
   {
-   "name": "orch-handoff-session",
-   "description": "Saves the in-flight context of any flow - TDD ticket or bug, refactor, spike, PR review, incident: decisions made in chat, uncommitted work, next step - so a new chat or a teammate can continue, and resumes from such a handoff. Use when you type /orch-handoff-session, before closing a chat mid-stage, or when the main chat is getting long."
+   "name": "designing-test-cases",
+   "description": "TDD stage 3 (p03 to p06). Decides where behavior is tested, drafts every Given/When/Then test case up front, runs the approval gate and locks the approved set. Use when test-driven-ticket hands off p03-test-strategy, p04-test-cases, p05-tc-review-gate or p06-tc-lock."
   },
   {
-   "name": "orch-recall-learnings",
-   "description": "Finds what this repository already learned that applies to a piece of work - past defects, rejected approaches, conventions - by having the orch-curator subagent search docs/solutions, CONCEPTS.md and CODING_STANDARDS.md and return at most 5 distilled findings. Use when you type /orch-recall-learnings, or when any flow (TDD, refactor, spike, PR review, incident) needs prior lessons before its recon, plan, review or root cause."
+   "name": "documenting-the-api",
+   "description": "TDD stage 7 (p12-openapi). Once every locked test case is GREEN, asks whether OpenAPI/Swagger documentation is needed and, if yes, has the orch-implementer subagent add it in the project's existing annotation style. Use when test-driven-ticket hands off p12-openapi."
   },
   {
-   "name": "orch-refresh-learnings",
-   "description": "Audits docs/solutions against the current code so the store stays worth reading - keeps, updates, consolidates, replaces or deletes each learning, marks unconfirmable ones stale, prunes CODING_STANDARDS.md rules a check now covers, and tidies CONCEPTS.md. Use when you type /orch-refresh-learnings, after a large refactor, or about once a month."
+   "name": "fixing-bugs-test-first",
+   "description": "Fixes a bug test-first on a lighter path than a story - a failing regression test reproduces it, the root cause is proven with file:line evidence, a minimal fix turns it GREEN, then regression and the gate run. Use when the user types /fixing-bugs-test-first, asks to fix a bug test-first, or asks to fix a reported bug or bug ticket (like BUG-123) where the code gives a wrong result and the expected result is known. Not for typos, small edits or production outages."
   },
   {
-   "name": "refactor-code",
-   "description": "Restructures code without changing what it does - agrees the goal and the invariants, pins current behavior with characterization tests, plans small named refactoring steps, runs each in a subagent with every test GREEN, then reviews the diff for equivalence. Use when you type /refactor-code, or ask to refactor, restructure, extract, split, rename across modules, untangle or clean up code while keeping its behavior."
+   "name": "handing-off-a-session",
+   "description": "Saves the in-flight context of any flow - TDD ticket or bug, refactor, spike, PR review, incident: decisions made in chat, uncommitted work, next step - so a new chat or a teammate can continue, and resumes from such a handoff. Use when you type /handing-off-a-session, before closing a chat mid-stage, or when the main chat is getting long."
   },
   {
-   "name": "review-pr",
-   "description": "Reviews someone else's pull request - gathers its context and CI state, checks it out in a separate worktree, builds and tests it, runs a five-pass review (intent, correctness and risk, tests, written rules, known patterns) in a fresh read-only subagent, and drafts labelled comments for you to edit. Nothing is posted until you approve. Use when you type /review-pr, or ask to review a PR, a merge request or a branch."
+   "name": "handling-requirement-changes",
+   "description": "Handles any change to a TDD ticket's locked behavior - a requirement change from the user, or a locked test case that looks wrong - with impact analysis, size classification, approval, and a ledger entry. Use when the user types /handling-requirement-changes, says a requirement changed, or a subagent reports a locked test case as wrong."
   },
   {
-   "name": "spike-explore",
-   "description": "Answers a technical question with a time-boxed spike - agrees the question, the decision it feeds and the time box, checks prior art and past learnings, runs small throwaway experiments in a separate worktree, then writes findings with evidence and a recommendation. Spike code is never merged. Use when you type /spike-explore, or ask to spike, prototype, try out, evaluate a library or approach, or find out whether something is feasible before committing to a design."
-  },
-  {
-   "name": "tdd-define-contract",
-   "description": "TDD stage p01-contract. Reads a JIRA story, SRS or spec and writes the requirement contract with every rule marked EXPLICIT, INFERRED or UNKNOWN. Use when starting the TDD workflow on a ticket, or when tdd-run-ticket hands off p01-contract."
-  },
-  {
-   "name": "tdd-design-test-cases",
-   "description": "TDD stage 3 (p03 to p06). Decides where behavior is tested, drafts every Given/When/Then test case up front, runs the approval gate and locks the approved set. Use when tdd-run-ticket hands off p03-test-strategy, p04-test-cases, p05-tc-review-gate or p06-tc-lock."
-  },
-  {
-   "name": "tdd-document-api",
-   "description": "TDD stage 7 (p12-openapi). Once every locked test case is GREEN, asks whether OpenAPI/Swagger documentation is needed and, if yes, has the orch-implementer subagent add it in the project's existing annotation style. Use when tdd-run-ticket hands off p12-openapi."
-  },
-  {
-   "name": "tdd-fix-bug",
-   "description": "Fixes a bug test-first on a lighter path than a story - a failing regression test reproduces it, the root cause is proven with file:line evidence, a minimal fix turns it GREEN, then regression and the gate run. Use when the user types /tdd-fix-bug, asks to fix a bug test-first, or asks to fix a reported bug or bug ticket (like BUG-123) where the code gives a wrong result and the expected result is known. Not for typos, small edits or production outages."
-  },
-  {
-   "name": "tdd-handle-change",
-   "description": "Handles any change to a TDD ticket's locked behavior - a requirement change from the user, or a locked test case that looks wrong - with impact analysis, size classification, approval, and a ledger entry. Use when the user types /tdd-handle-change, says a requirement changed, or a subagent reports a locked test case as wrong."
-  },
-  {
-   "name": "tdd-implement-slice",
+   "name": "implementing-a-slice",
    "description": "TDD stage 6. Has the orch-implementer subagent turn one slice's already-written tests from RED to GREEN in its own context, then shows the short RESULT and asks about the commit. Use when the RED baseline is confirmed and the user says next, proceed to a slice id, or run a range of slices."
   },
   {
-   "name": "tdd-plan-slices",
-   "description": "TDD stages p07-impl-plan and p08-plan-review-gate. After the test lock, writes the dependency-ordered slice plan up front (every slice, its files, its expected GREEN tests), the Names section, and the Cursor plan todos, then runs the plan approval gate. Use when tdd-run-ticket hands off p07 or p08."
+   "name": "incident-response",
+   "description": "Runs a production incident from first report to postmortem - triage and severity, evidence from logs and recent changes correlated with code, mitigation options for a human to execute, root cause with file:line evidence, the fix test-first via fixing-bugs-test-first, and a blameless postmortem with owned action items. Agents never run commands against production. Use when you type /incident-response, or report that production is down, erroring, slow, losing data or paging."
   },
   {
-   "name": "tdd-review-changes",
-   "description": "TDD stage 8 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when tdd-run-ticket hands off any of these todos."
+   "name": "planning-slices",
+   "description": "TDD stages p07-impl-plan and p08-plan-review-gate. After the test lock, writes the dependency-ordered slice plan up front (every slice, its files, its expected GREEN tests), the Names section, and the Cursor plan todos, then runs the plan approval gate. Use when test-driven-ticket hands off p07 or p08."
   },
   {
-   "name": "tdd-run-ticket",
-   "description": "Starts, resumes and drives a TDD ticket (JIRA story, SRS or spec) through the up-front flow - contract, locked test cases, slice plan, full test suite, RED baseline, slices, review, close. Use when the user types /tdd-run-ticket, starts a story with TDD, or continues or asks the status of a ticket whose state.md says flow: tdd."
+   "name": "recalling-learnings",
+   "description": "Finds what this repository already learned that applies to a piece of work - past defects, rejected approaches, conventions - by having the orch-curator subagent search docs/solutions, CONCEPTS.md and CODING_STANDARDS.md and return at most 5 distilled findings. Use when you type /recalling-learnings, or when any flow (TDD, refactor, spike, PR review, incident) needs prior lessons before its recon, plan, review or root cause."
   },
   {
-   "name": "tdd-scan-codebase",
-   "description": "TDD stage 2 (p02-recon). Has the read-only orch-analyst subagent scan the code the ticket will extend, and orch-curator recall what earlier tickets learned about it, in parallel, and records both as 02-recon.md. Use when tdd-run-ticket hands off p02-recon."
+   "name": "refreshing-learnings",
+   "description": "Audits docs/solutions against the current code so the store stays worth reading - keeps, updates, consolidates, replaces or deletes each learning, marks unconfirmable ones stale, prunes CODING_STANDARDS.md rules a check now covers, and tidies CONCEPTS.md. Use when you type /refreshing-learnings, after a large refactor, or about once a month."
   },
   {
-   "name": "tdd-verify-and-close",
-   "description": "TDD stage 10 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (the AGENTS.md quality-gate command, e.g. ./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when tdd-run-ticket hands off p17 or p18."
+   "name": "reviewing-pull-requests",
+   "description": "Reviews someone else's pull request - gathers its context and CI state, checks it out in a separate worktree, builds and tests it, runs a five-pass review (intent, correctness and risk, tests, written rules, known patterns) in a fresh read-only subagent, and drafts labelled comments for you to edit. Nothing is posted until you approve. Use when you type /reviewing-pull-requests, or ask to review a PR, a merge request or a branch."
   },
   {
-   "name": "tdd-write-test-suite",
-   "description": "TDD stage 5 - preflight, scaffold todos, p09-test-suite, p10-tc-mapping, p11-red-baseline. Has subagents create structural scaffolding, write the complete test suite for every locked test case before any business code, map TCs to tests and record the RED baseline. Use when tdd-run-ticket hands off any of these todos."
+   "name": "reviewing-ticket-changes",
+   "description": "TDD stage 8 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when test-driven-ticket hands off any of these todos."
+  },
+  {
+   "name": "safe-refactoring",
+   "description": "Restructures code without changing what it does - agrees the goal and the invariants, pins current behavior with characterization tests, plans small named refactoring steps, runs each in a subagent with every test GREEN, then reviews the diff for equivalence. Use when you type /safe-refactoring, or ask to refactor, restructure, extract, split, rename across modules, untangle or clean up code while keeping its behavior."
+  },
+  {
+   "name": "scanning-the-codebase",
+   "description": "TDD stage 2 (p02-recon). Has the read-only orch-analyst subagent scan the code the ticket will extend, and orch-curator recall what earlier tickets learned about it, in parallel, and records both as 02-recon.md. Use when test-driven-ticket hands off p02-recon."
+  },
+  {
+   "name": "test-driven-ticket",
+   "description": "Starts, resumes and drives a TDD ticket (JIRA story, SRS or spec) through the up-front flow - contract, locked test cases, slice plan, full test suite, RED baseline, slices, review, close. Use when the user types /test-driven-ticket, starts a story with TDD, or continues or asks the status of a ticket whose state.md says flow: tdd."
+  },
+  {
+   "name": "time-boxed-spike",
+   "description": "Answers a technical question with a time-boxed spike - agrees the question, the decision it feeds and the time box, checks prior art and past learnings, runs small throwaway experiments in a separate worktree, then writes findings with evidence and a recommendation. Spike code is never merged. Use when you type /time-boxed-spike, or ask to spike, prototype, try out, evaluate a library or approach, or find out whether something is feasible before committing to a design."
+  },
+  {
+   "name": "verifying-and-closing",
+   "description": "TDD stage 10 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (the AGENTS.md quality-gate command, e.g. ./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when test-driven-ticket hands off p17 or p18."
+  },
+  {
+   "name": "writing-failing-tests",
+   "description": "TDD stage 5 - preflight, scaffold todos, p09-test-suite, p10-tc-mapping, p11-red-baseline. Has subagents create structural scaffolding, write the complete test suite for every locked test case before any business code, map TCs to tests and record the RED baseline. Use when test-driven-ticket hands off any of these todos."
   }
  ],
  "prompts": [

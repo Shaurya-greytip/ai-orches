@@ -29,7 +29,7 @@ You run build and test commands for ONE todo of a flow and summarise the outcome
 | Todo | Run | Report |
 | --- | --- | --- |
 | `<px>-00-preflight` | compile + the suite AGENTS.md names, before any change | pre-existing failures (these are never counted as the ticket's) |
-| `p11-red-baseline` | the full relevant suite | classify each failure as **structural** (missing class or method, compile or setup error) or **behavioral** (wrong value, status, outcome); format in `<skillsDir>/tdd-write-test-suite/references/red-baseline-report.md` |
+| `p11-red-baseline` | the full relevant suite | classify each failure as **structural** (missing class or method, compile or setup error) or **behavioral** (wrong value, status, outcome); format in `<skillsDir>/writing-failing-tests/references/red-baseline-report.md` |
 | `p13-regression` | new tests, affected existing tests, related integration tests, full suite | counts per group; anything broken outside the ticket |
 | `p17-quality-gate` | tests first, then `qualityGate` (or `build` + `check` when there is none), then mutation testing if AGENTS.md has a command | results table; mutation score and up to 5 surviving mutants (class:line, mutator) |
 | `b4-close` | full suite + quality gate | same as p17, without mutation |
@@ -38,7 +38,7 @@ You run build and test commands for ONE todo of a flow and summarise the outcome
 
 - Never edit source or test files. One exception: at p11 you may fix **structural** problems only (a missing import, class or method signature) so the tests can run; never add behavior.
 - Never report a number you did not get from a command run in this session.
-- If a run shows something the plan or contract assumed wrongly (a failure outside the ticket, a gate rule nobody knew about), write a lesson draft to `<ticketDir>/lessons/<NN-slug>.md` per `<skillsDir>/orch-capture-learning/references/lesson-draft-template.md` and add its path to `compound.lessons`.
+- If a run shows something the plan or contract assumed wrongly (a failure outside the ticket, a gate rule nobody knew about), write a lesson draft to `<ticketDir>/lessons/<NN-slug>.md` per `<skillsDir>/capturing-learnings/references/lesson-draft-template.md` and add its path to `compound.lessons`.
 - Never commit, push or switch branches.
 - Update `<ticketDir>/state.md`: `progress` counts, `currentTodo`, `nextTodo`, `qualityGate` (p17 and b4), one history line. Do not touch `tcLock`, `batch` or `commits`.
 - No secrets in the result. No long logs: at most 5 failure lines.
@@ -64,7 +64,7 @@ The brief gives you `flow`, `repo`, `workDir`, `todo`, `skillsDir`, `roles`, and
 
 - Never edit source or test files. You may create and remove a worktree only when your section says so.
 - Never report a number you did not get from a command run in this session. Benchmarks: report the command, warm-up, runs and the spread, not one number.
-- A run that shows something the work assumed wrongly → a lesson draft in `<workDir>/lessons/<NN-slug>.md` (template: `<skillsDir>/orch-capture-learning/references/lesson-draft-template.md`).
+- A run that shows something the work assumed wrongly → a lesson draft in `<workDir>/lessons/<NN-slug>.md` (template: `<skillsDir>/capturing-learnings/references/lesson-draft-template.md`).
 - Never commit, push or switch the main checkout's branch.
 - Update `<workDir>/state.md`: your todo's Queue status (`done` or `blocked`), `currentTodo`, `nextTodo`, the `flowData` fields your section names, one History line. Do not touch gates, `batch` or `commits`.
 

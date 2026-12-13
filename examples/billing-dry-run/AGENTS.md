@@ -2,9 +2,9 @@
 
 ## AI orchestrator
 
-<!-- Read by the ai-orchestrator skills and orch-* subagents. Keep it short: AGENTS.md is in every chat. /orch-setup-repo fills the <TODO> lines. -->
+<!-- Read by the ai-orchestrator skills and orch-* subagents. Keep it short: AGENTS.md is in every chat. /setting-up-a-repo fills the <TODO> lines. -->
 
-- Flows: TDD story or bug (`/tdd-run-ticket`, `/tdd-fix-bug`), refactor (`/refactor-code`), spike (`/spike-explore`), PR review (`/review-pr`), incident (`/incident-respond`). Lost: `/orch-help`.
+- Flows: TDD story or bug (`/test-driven-ticket`, `/fixing-bugs-test-first`), refactor (`/safe-refactoring`), spike (`/time-boxed-spike`), PR review (`/reviewing-pull-requests`), incident (`/incident-response`). Lost: `/using-ai-orchestrator`.
 - Work folders: `docs/<flow>/<ID>/` (tdd, refactor, spike, review, incident), each with a `state.md` · Committed: yes
 - Before changing an area, check what we already learned: `docs/solutions/` (frontmatter: module, tags, problem_type), `CONCEPTS.md`, `CODING_STANDARDS.md`.
 - Learning capture: offer · Compound Engineering: disabled

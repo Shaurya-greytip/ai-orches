@@ -9,9 +9,9 @@ import pytest
 SET = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(SET, "skills")
 ORCH_CHECK = os.path.join(SKILLS, "_shared", "scripts", "orch_check.py")
-TDD_CHECK = os.path.join(SKILLS, "tdd-run-ticket", "scripts", "tdd_check.py")
-DOCTOR = os.path.join(SKILLS, "orch-setup-repo", "scripts", "orch_doctor.py")
-LEARNING_CHECK = os.path.join(SKILLS, "orch-capture-learning", "scripts", "learning_check.py")
+TDD_CHECK = os.path.join(SKILLS, "test-driven-ticket", "scripts", "tdd_check.py")
+DOCTOR = os.path.join(SKILLS, "setting-up-a-repo", "scripts", "orch_doctor.py")
+LEARNING_CHECK = os.path.join(SKILLS, "capturing-learnings", "scripts", "learning_check.py")
 INSTALL = os.path.join(SET, "install.sh")
 
 

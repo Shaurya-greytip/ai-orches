@@ -1,92 +1,92 @@
 {
  "1": [
-  "orch-recall-learnings"
+  "recalling-learnings"
  ],
  "2": [
   "none"
  ],
  "3": [
-  "review-pr"
+  "reviewing-pull-requests"
  ],
  "4": [
-  "review-pr"
+  "reviewing-pull-requests"
  ],
  "5": [
-  "spike-explore"
+  "time-boxed-spike"
  ],
  "6": [
-  "spike-explore"
+  "time-boxed-spike"
  ],
  "7": [
-  "spike-explore"
+  "time-boxed-spike"
  ],
  "8": [
-  "incident-respond"
+  "incident-response"
  ],
  "9": [
-  "review-pr",
+  "reviewing-pull-requests",
   "none"
  ],
  "10": [
-  "incident-respond"
+  "incident-response"
  ],
  "11": [
   "none"
  ],
  "12": [
   "none",
-  "refactor-code"
+  "safe-refactoring"
  ],
  "13": [
-  "tdd-run-ticket"
+  "test-driven-ticket"
  ],
  "14": [
-  "refactor-code"
+  "safe-refactoring"
  ],
  "15": [
-  "tdd-run-ticket"
+  "test-driven-ticket"
  ],
  "16": [
-  "orch-recall-learnings"
+  "recalling-learnings"
  ],
  "17": [
-  "orch-handoff-session"
+  "handing-off-a-session"
  ],
  "18": [
-  "spike-explore"
+  "time-boxed-spike"
  ],
  "19": [
-  "orch-refresh-learnings"
+  "refreshing-learnings"
  ],
  "20": [
   "none"
  ],
  "21": [
-  "refactor-code"
+  "safe-refactoring"
  ],
  "22": [
-  "refactor-code"
+  "safe-refactoring"
  ],
  "23": [
   "none"
  ],
  "24": [
-  "incident-respond"
+  "incident-response"
  ],
  "25": [
-  "tdd-run-ticket"
+  "test-driven-ticket"
  ],
  "26": [
-  "review-pr"
+  "reviewing-pull-requests"
  ],
  "27": [
-  "incident-respond"
+  "incident-response"
  ],
  "28": [
-  "tdd-fix-bug"
+  "fixing-bugs-test-first"
  ],
  "29": [
-  "refactor-code"
+  "safe-refactoring"
  ],
  "30": [
   "none"
@@ -95,50 +95,50 @@
   "none"
  ],
  "32": [
-  "spike-explore"
+  "time-boxed-spike"
  ],
  "33": [
-  "tdd-handle-change"
+  "handling-requirement-changes"
  ],
  "34": [
-  "tdd-run-ticket"
+  "test-driven-ticket"
  ],
  "35": [
-  "review-pr"
+  "reviewing-pull-requests"
  ],
  "36": [
   "none"
  ],
  "37": [
-  "incident-respond",
-  "tdd-fix-bug"
+  "incident-response",
+  "fixing-bugs-test-first"
  ],
  "38": [
-  "orch-capture-learning"
+  "capturing-learnings"
  ],
  "39": [
-  "tdd-handle-change"
+  "handling-requirement-changes"
  ],
  "40": [
   "none"
  ],
  "41": [
-  "tdd-fix-bug"
+  "fixing-bugs-test-first"
  ],
  "42": [
-  "tdd-fix-bug"
+  "fixing-bugs-test-first"
  ],
  "43": [
   "none",
-  "tdd-run-ticket"
+  "test-driven-ticket"
  ],
  "44": [
-  "orch-refresh-learnings"
+  "refreshing-learnings"
  ],
  "45": [
-  "refactor-code"
+  "safe-refactoring"
  ],
  "46": [
-  "orch-handoff-session"
+  "handing-off-a-session"
  ]
 }

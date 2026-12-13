@@ -249,7 +249,7 @@ def test_unknown_stage_name_is_an_error(git_repo, flow):
 
 
 def test_incident_after_tdd_fix_bug_hands_back(git_repo):
-    """b4 of /tdd-fix-bug marks i06 done and moves the incident on to the postmortem."""
+    """b4 of /fixing-bugs-test-first marks i06 done and moves the incident on to the postmortem."""
     rows = progress(IN, 7)
     code, out = check(git_repo, "incident", flow_state("incident", rows, "i07-postmortem", "postmortem",
                       {"severity": "SEV2", "stabilizedAt": "2026-12-13T10:55Z", "bugTicket": "docs/tdd/INC-1-fix"}, prefix="inc"), IN_ART)

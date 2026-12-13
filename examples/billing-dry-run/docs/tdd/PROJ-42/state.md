@@ -1,6 +1,6 @@
 # TDD State: <TICKET>
 
-Every tdd-* skill reads this file first and updates it before it stops.
+Every TDD-flow skill reads this file first and updates it before it stops.
 Keep it short: one history line per finished todo.
 
 ```yaml
@@ -66,12 +66,12 @@ commits: []                # e.g. ["a1b2c3d rot-07-validator"]
 
 | File | Written by | Status |
 | --- | --- | --- |
-| 01-contract.md | tdd-define-contract | |
-| 02-recon.md | tdd-scan-codebase | |
-| 03-test-cases.md | tdd-design-test-cases | |
-| 04-lock-ledger.md | tdd-handle-change | |
-| 05-plan.md | tdd-plan-slices | |
-| 06-tc-mapping.md | tdd-write-test-suite | |
+| 01-contract.md | defining-the-contract | |
+| 02-recon.md | scanning-the-codebase | |
+| 03-test-cases.md | designing-test-cases | |
+| 04-lock-ledger.md | handling-requirement-changes | |
+| 05-plan.md | planning-slices | |
+| 06-tc-mapping.md | writing-failing-tests | |
 
 ## History
 

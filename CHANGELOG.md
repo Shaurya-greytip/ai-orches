@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.2.0 — 2026-12-14
+
+**Skills renamed to descriptive names, superpowers style.** The set had three naming schemes (`orch-*`, `tdd-*`, and names like `review-pr`); `tdd-*` no longer fit a set with six flows. Every skill now says what it is or does in plain words, with no prefix. Behavior is unchanged.
+
+| Before | Now |
+| --- | --- |
+| **Flows (what you type to start)** | |
+| `tdd-run-ticket` | `test-driven-ticket` |
+| `tdd-fix-bug` | `fixing-bugs-test-first` |
+| `refactor-code` | `safe-refactoring` |
+| `spike-explore` | `time-boxed-spike` |
+| `review-pr` | `reviewing-pull-requests` |
+| `incident-respond` | `incident-response` |
+| **TDD steps** | |
+| `tdd-define-contract` | `defining-the-contract` |
+| `tdd-scan-codebase` | `scanning-the-codebase` |
+| `tdd-design-test-cases` | `designing-test-cases` |
+| `tdd-write-test-suite` | `writing-failing-tests` |
+| `tdd-plan-slices` | `planning-slices` |
+| `tdd-implement-slice` | `implementing-a-slice` |
+| `tdd-review-changes` | `reviewing-ticket-changes` |
+| `tdd-handle-change` | `handling-requirement-changes` |
+| `tdd-document-api` | `documenting-the-api` |
+| `tdd-verify-and-close` | `verifying-and-closing` |
+| **Shared** | |
+| `orch-help` | `using-ai-orchestrator` |
+| `orch-setup-repo` | `setting-up-a-repo` |
+| `orch-handoff-session` | `handing-off-a-session` |
+| `orch-recall-learnings` | `recalling-learnings` |
+| `orch-capture-learning` | `capturing-learnings` |
+| `orch-refresh-learnings` | `refreshing-learnings` |
+
+Not renamed: the subagents (`orch-implementer`, `orch-verifier`, `orch-analyst`, `orch-curator`), the rule `orch-guardrails.mdc`, the scripts (`orch_check.py`, `tdd_check.py`, `orch_doctor.py`, `learning_check.py`), the work folders (`docs/tdd/`, `docs/refactor/`, …) and `flow:` values.
+
+- **Doctor:** warns when a repo's AGENTS.md still lists old skill names; `/setting-up-a-repo` rewrites the Flows line. The duplicate-install check has its own test.
+- **Ignored files:** `.DS_Store` added to `.gitignore`.
+
+**Upgrading:** `./install.sh` replaces the whole `skills/ai-orchestrator` folder, so the old names disappear; restart Cursor. Then run `/setting-up-a-repo` in each repo to update its AGENTS.md. Open work folders need no change: state.md files name flows and todos, not skills (the TDD artifact table's Skill column is informational).
+
 ## 1.1.0 — 2026-12-13
 
 Hardening before rollout: every flow dry-run on a real Gradle repo, an independent review (48 findings), a self-test suite and trigger evals.

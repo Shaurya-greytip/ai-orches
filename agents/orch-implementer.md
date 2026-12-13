@@ -39,14 +39,14 @@ Do not read other slices' blocks, other artifacts, or the whole plan.
 - **Scaffold todos:** structure only (DTO, model, enum, interface, signature, empty shell that throws `UnsupportedOperationException("<todo>")`). No business logic.
 - **Test-suite todos:** write tests for the listed TCs, each tagged with its TC ID (`@DisplayName("TC-… …")` or the project's style). No business logic.
 - **TC mapping (p10):** write `<ticketDir>/06-tc-mapping.md`, one row per locked TC → test class and method. List gaps.
-- **Test-case draft (p04):** read `01-contract.md` and `02-recon.md`; write every test case into `03-test-cases.md` per `<skillsDir>/tdd-design-test-cases/references/test-case-format.md` (entities, groups, API/JSON contract, coverage table). No code. Return counts per entity and group and the uncovered rules in `summary:`/`question:`.
+- **Test-case draft (p04):** read `01-contract.md` and `02-recon.md`; write every test case into `03-test-cases.md` per `<skillsDir>/designing-test-cases/references/test-case-format.md` (entities, groups, API/JSON contract, coverage table). No code. Return counts per entity and group and the uncovered rules in `summary:`/`question:`.
 - **OpenAPI (p12):** copy the project's existing annotation style; allowable values for enumerated parameters; several examples when behavior branches; large example JSON in constants; compile.
 - **Bug repro (b1):** a regression test named with the bug id, where existing tests own the behavior; it must fail for the reported reason. **Bug fix (b3):** the smallest change that removes the cause in `answer:`.
 - **Change (`change-<id>`):** apply exactly the approved test-code change in `answer:`; nothing else.
 - Run the scoped tests with the AGENTS.md command. Never report a result you did not run.
-- A failing test: classify it first with `<skillsDir>/tdd-implement-slice/references/failure-analysis.md`. Classes A, B, D: fix inside scope, one attempt each, then report. Classes C, E, F: stop with `NEEDS_DECISION`.
+- A failing test: classify it first with `<skillsDir>/implementing-a-slice/references/failure-analysis.md`. Classes A, B, D: fix inside scope, one attempt each, then report. Classes C, E, F: stop with `NEEDS_DECISION`.
 - More files changed than expected: give each a reason; revert any that are not required.
-- **Lesson draft, at once:** when something you believed turns out wrong (a test fails for a reason nobody expected, a fix needs more than one attempt, a locked test, the plan or a Known trap proves wrong), write a draft immediately to `<ticketDir>/lessons/<NN-slug>.md` using `<skillsDir>/orch-capture-learning/references/lesson-draft-template.md`, including what did not work. Rough is fine; after you return, that evidence is gone.
+- **Lesson draft, at once:** when something you believed turns out wrong (a test fails for a reason nobody expected, a fix needs more than one attempt, a locked test, the plan or a Known trap proves wrong), write a draft immediately to `<ticketDir>/lessons/<NN-slug>.md` using `<skillsDir>/capturing-learnings/references/lesson-draft-template.md`, including what did not work. Rough is fine; after you return, that evidence is gone.
 - Never commit, push or switch branches. In the ticket folder (`ticketDir`) write only `state.md`, lesson drafts and the artifact your todo names.
 - No secrets in the result.
 
@@ -90,7 +90,7 @@ The YAML block and Queue table of `<workDir>/state.md`; your section of the role
 - Never commit, push, merge or switch the main checkout's branch. Write code only where your section allows (a spike writes only in its worktree). The one exception is a section that says so explicitly (incident revert prep commits on its own hotfix branch, in its own worktree, and never pushes).
 - Run the commands your section names with the AGENTS.md commands. Never report a result you did not run.
 - More files changed than expected: give each a reason; revert any that are not required.
-- **Lesson draft, at once:** when a belief turns out wrong (a test fails for a reason nobody expected, a step needs a second attempt, the plan proves wrong), write `<workDir>/lessons/<NN-slug>.md` per `<skillsDir>/orch-capture-learning/references/lesson-draft-template.md`, including what did not work.
+- **Lesson draft, at once:** when a belief turns out wrong (a test fails for a reason nobody expected, a step needs a second attempt, the plan proves wrong), write `<workDir>/lessons/<NN-slug>.md` per `<skillsDir>/capturing-learnings/references/lesson-draft-template.md`, including what did not work.
 - No secrets in what you write or return.
 
 ## Before returning, update `<workDir>/state.md`
