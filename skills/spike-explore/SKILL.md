@@ -73,5 +73,5 @@ Record `worktree` and `branch` in flowData. Every experiment brief carries `work
 ## Rules for this flow
 
 - Spike code goes only to the worktree. Nothing in the main checkout changes except `docs/spike/<ID>/`.
-- Commits only on `spike/<ID>` and only when the user says `commit`. Never push it unless asked, never open a PR from it.
+- Commits only on `spike/<ID>`, with `git -C <worktree>`, and only when the user says `commit`; the spike's docs commit separately, on request. Never push it unless asked, never open a PR from it.
 - No tests are required in a spike, but every measurement states its command, inputs and number of runs. A number without them does not count as evidence.

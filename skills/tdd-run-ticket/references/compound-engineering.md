@@ -48,4 +48,4 @@ Compound Engineering (CE) is installed in Cursor with `/add-plugin compound-engi
 
 ## Turning it on
 
-Set `Compound Engineering: enabled` in the AGENTS.md TDD section (`/orch-setup-repo` offers it). The guardrails rule already forbids `ce-plan`, `ce-work`, `lfg` and `afg` on TDD tickets, so no extra guard text is needed.
+Set `Compound Engineering: enabled` in the AGENTS.md `## AI orchestrator` section (`/orch-setup-repo` offers it). The guardrails rule already forbids `ce-plan`, `ce-work`, `lfg` and `afg` on TDD tickets, so no extra guard text is needed.

@@ -147,3 +147,17 @@ def test_tdd_old_state_without_gates_warns(git_repo):
     write(d / "01-contract.md", "x\n")
     code, out = py(TDD_CHECK, str(d))
     assert code == 0 and "no gates: block" in out, out
+
+
+def test_learning_cites_paths_from_a_worktree(tmp_path, git_repo):
+    """In a git worktree `.git` is a file; cited repo paths must still resolve (review #41)."""
+    write(git_repo / "src" / "Billing.java", "class Billing {}\n")
+    write(git_repo / "README.md", "x\n")
+    from conftest import run
+    run(["git", "-C", str(git_repo), "-c", "user.email=a@b", "-c", "user.name=t", "add", "-A"])
+    run(["git", "-C", str(git_repo), "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-qm", "x"])
+    wt = tmp_path / "wt"
+    run(["git", "-C", str(git_repo), "worktree", "add", "-q", str(wt)])
+    f = write(wt / "docs" / "solutions" / "logic-errors" / "rounding-per-line.md", GOOD)
+    code, out = py(LEARNING_CHECK, str(f))
+    assert code == 0, out

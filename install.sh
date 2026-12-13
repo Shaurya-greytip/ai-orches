@@ -58,7 +58,8 @@ old_layout() {
 }
 
 if [[ $UNINSTALL -eq 1 ]]; then
-  if [[ $DRY -eq 0 && $YES -eq 0 && -t 0 ]]; then
+  if [[ $DRY -eq 0 && $YES -eq 0 ]]; then
+    if [[ ! -t 0 ]]; then echo "Not a terminal: add --yes to uninstall." >&2; exit 2; fi
     read -r -p "Remove $SKILLS_DEST and the four orch-* subagents? Repos are left alone. [y/N] " a
     [[ "$a" == "y" || "$a" == "Y" ]] || { say "Nothing removed."; exit 0; }
   fi

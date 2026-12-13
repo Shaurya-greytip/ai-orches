@@ -31,4 +31,4 @@ Brief `todo: b3-fix`, `answer:` the agreed fix and scope. It makes the smallest 
 
 ## b4-close (orch-verifier)
 
-Brief `todo: b4-close`: full suite and quality gate. Write bug.md "Regression", set `stage: done`. Capture every draft in `compound.lessons` (orch-capture-learning); a bug is almost always a corrected belief. Ask "Commit and close?". A PR only on request.
+Brief `todo: b4-close`: full suite and quality gate. Write bug.md "Regression", set `stage: done`. Started from an incident: set the incident's i06 to `done` and its `flowData.bugTicket` to this folder. Capture every draft in `compound.lessons` (orch-capture-learning); a bug is almost always a corrected belief. Ask "Commit and close?". A PR only on request.

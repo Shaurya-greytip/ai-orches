@@ -1,6 +1,6 @@
 ---
 name: orch-recall-learnings
-description: Finds what this repository already learned that applies to a piece of work - past defects, rejected approaches, conventions - by having the orch-curator subagent search docs/solutions, CONCEPTS.md and CODING_STANDARDS.md and return at most 5 distilled findings. Use when you type /orch-recall-learnings, or when a TDD stage (recon, plan, review, bug root cause) needs prior lessons.
+description: Finds what this repository already learned that applies to a piece of work - past defects, rejected approaches, conventions - by having the orch-curator subagent search docs/solutions, CONCEPTS.md and CODING_STANDARDS.md and return at most 5 distilled findings. Use when you type /orch-recall-learnings, or when any flow (TDD, refactor, spike, PR review, incident) needs prior lessons before its recon, plan, review or root cause.
 ---
 
 # Orchestrator: Recall what we already learned
@@ -15,6 +15,7 @@ Start every reply with `━━ <Flow or Recall> · <ID or "ad hoc"> · Recall ·
 
 ```text
 mode: recall
+repo: <absolute repo root>
 skillsDir: <absolute path of the ai-orchestrator skills folder>
 work: <what is being done, in 3–5 lines: activity, modules/classes, concepts, symptoms if a bug>
 ```

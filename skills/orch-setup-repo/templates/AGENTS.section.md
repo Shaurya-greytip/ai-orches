@@ -10,10 +10,10 @@
 
 | Purpose | Command |
 | --- | --- |
-| Compile | `./gradlew compileJava compileTestJava` |
-| Scoped tests | `./gradlew test --tests '<fully.qualified.TestClass>'` |
-| All tests | `./gradlew test --continue` |
-| Quality gate | `./gradlew qualityGate` <TODO: or `./gradlew build check` if there is no qualityGate task> |
+| Compile | <TODO: e.g. `./gradlew compileJava compileTestJava`> |
+| Scoped tests | <TODO: e.g. `./gradlew test --tests '<fully.qualified.TestClass>'`> |
+| All tests | <TODO: e.g. `./gradlew test --continue`> |
+| Quality gate | <TODO: e.g. `./gradlew qualityGate`, or `./gradlew build check` if there is none> |
 | Mutation | <TODO: `./gradlew pitest`, or delete this row> |
 | Benchmark | <TODO: e.g. `./gradlew jmh`, or delete this row (spike and refactor use it when present)> |
 

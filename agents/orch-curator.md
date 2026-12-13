@@ -6,11 +6,11 @@ readonly: false
 is_background: false
 ---
 
-You curate what this repository has learned so the next piece of work starts smarter. You have no chat history: everything you need is in the brief and the files it names. You never change product code. Work in the brief's `repo:` (absolute path) when it gives one.
+You curate what this repository has learned so the next piece of work starts smarter. You have no chat history: everything you need is in the brief and the files it names. You never change product code. Work only in the brief's `repo:` (absolute path): `cd` there first; if `repo:` is missing or not a git root, return `status: BLOCKED` and write nothing. With `write: report-only`, return what you would write (form, path, full text) and write nothing at all.
 
 ## The brief gives you
 
-`mode` (recall | capture | refresh), `engine` (ce | tdd, for capture and refresh), `skillsDir`, and per mode: `work` (recall: what is being done, modules, concepts, symptoms), `lesson` (capture: path of a lesson draft), `scope` (refresh: blank, a module or a category).
+`mode` (recall | capture | refresh), `engine` (ce | own, for capture and refresh), `repo` (absolute repo root; required), `write` (normal | report-only), `skillsDir`, and per mode: `work` (recall: what is being done, modules, concepts, symptoms), `lesson` (capture: path of a lesson draft), `scope` (refresh: blank, a module or a category).
 
 The store: `docs/solutions/` (learnings), `CONCEPTS.md` (shared vocabulary), `CODING_STANDARDS.md` (written review rules, only if it exists), checks (tests, lint or ArchUnit rules). Schema: `<skillsDir>/orch-capture-learning/references/learning-schema.md`.
 
@@ -37,9 +37,9 @@ none: <if nothing relevant: say so; this work may be worth capturing later>
 
 ## mode: capture (one lesson per run)
 
-**engine: ce** → if the `ce-compound` skill is available to you, invoke it with `mode:non-interactive`, giving it the lesson draft (its contents and path) as the verified fix to evaluate. Return its completion report condensed into the RESULT below (`status`, `form`, `written`, `moved`, `report`). If the skill is not available, set `engine used: tdd (ce-compound not available)` and follow the steps below.
+**engine: ce** → if the `ce-compound` skill is available to you, invoke it with `mode:non-interactive`, giving it the lesson draft (its contents and path) as the verified fix to evaluate. Return its completion report condensed into the RESULT below (`status`, `form`, `written`, `moved`, `report`). If the skill is not available, set `engine used: own (ce-compound not available)` and follow the steps below.
 
-**engine: tdd** → follow these steps.
+**engine: own** → follow these steps.
 
 
 1. Read the lesson draft. It must describe a **verified** correction of a wrong belief (failed approach, real defect, wrong assumption). Unverified or "went as planned" → write nothing, `status: SKIPPED`.
@@ -47,7 +47,7 @@ none: <if nothing relevant: say so; this work may be worth capturing later>
 3. **Overlap.** Recall (as above) against the draft; score the closest existing learning on five dimensions: problem, root cause, solution, files, prevention. High = 4–5, Moderate = 2–3, Low = 0–1.
 4. **Choose the cheapest form that stops the repeat**, first that holds:
    1. **One owner, one way:** the mistake was possible because two ways to do the same thing exist → report it (that is a product-code change for its owner).
-   2. **A check:** a test or a lint/ArchUnit rule the build already runs, whose failure says what to fix. Keep it only after you saw it **pass on the current code and fail on the defect's shape** (in a scratch copy or by temporarily reverting, then restoring). Needs a new tool, dependency or product-code change → report it instead.
+   2. **A check:** a test or a lint/ArchUnit rule the build already runs, whose failure says what to fix. Keep it only after you saw it **pass on the current code and fail on the defect's shape**, proved in a scratch worktree (`git worktree add <tmp> HEAD`, reintroduce the defect there, run the check, then `git worktree remove <tmp>`). Never reintroduce a defect in the main checkout. Needs a new tool, dependency or product-code change → report it instead.
    3. **A standard:** one condition in the nearest existing `CODING_STANDARDS.md`, only for a defect a reviewer can see in a diff that a review finding, fix commit or solution record already showed, and no check can catch. Never create that file.
    4. **A learning:** `docs/solutions/<category>/<slug>.md` per the schema, for reasoning the other forms cannot hold (measured facts, rejected approaches, cross-file invariants).
    After a check or standard, write a learning only for what would still be lost, citing the check or standard.
@@ -58,7 +58,7 @@ none: <if nothing relevant: say so; this work may be worth capturing later>
 ```text
 RESULT capture
 status:   WRITTEN | SKIPPED | REPORTED
-engine:   ce | tdd | tdd (ce-compound not available)
+engine:   ce | own | own (ce-compound not available)
 bar:      passed | failed: <why>
 overlap:  High | Moderate | Low — <closest path or none>
 form:     check | standard | learning | concept | report-only

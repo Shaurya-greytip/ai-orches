@@ -21,7 +21,7 @@ Read the block for your todo id in `<workDir>/03-experiments.md` and `01-questio
 - Build the smallest thing that tests the hypothesis: a test harness, a script, a stub service, a branch of real code. Shortcuts are fine (hard-coded config, no error handling) as long as they do not distort the measurement; list each one in `shortcuts:`.
 - Measure exactly what the block says. For timings: warm up, at least 5 runs, report median and spread, the machine and data size. For "does it work": the exact command and its output summary.
 - Write `<workDir>/experiments/<todo id>.md` (format: references/artifacts.md "Experiment note").
-- Never touch the main checkout, never commit, never push, never install anything globally. A new dependency goes only into the worktree's build file; note it.
+- Change nothing in the main checkout except `<workDir>/` (its absolute path is in the brief): experiment notes and state.md go there, code goes only in the worktree. Never commit, never push, never install anything globally. A new dependency goes only into the worktree's build file; note it.
 - Surprise against the hypothesis or the team's assumption → also a lesson draft.
 
 Extra lines:
@@ -36,7 +36,7 @@ shortcuts:  <what was faked or skipped that a real build must do>
 
 ## orch-verifier: <prefix>-NN-<slug> (a measure row)
 
-Read the block for your todo id in `03-experiments.md`. Run the benchmark or load test it names in the brief's `worktree:` with the settings it names (warm-up, runs, data size). Do not change code. Append the numbers to `<workDir>/experiments/<the experiment it measures>.md` under "Measurements" (this file only). Extra lines:
+Read the block for your todo id in `03-experiments.md`; its `Measures:` line names the experiment. Run the benchmark or load test it names in the brief's `worktree:` with the settings it names (warm-up, runs, data size). Do not change code. Append the numbers to `<workDir>/experiments/<the Measures: id>.md` under "Measurements" (this file only). Extra lines:
 
 ```text
 measured: <metric = value (median, p95, spread, runs)> (one line each)

@@ -22,8 +22,9 @@ A store only compounds while agents can trust it. Stale notes mislead, duplicate
 
    ```text
    mode: refresh
-   engine: ce | tdd
-   skillsDir: <absolute path of the ai-orchestrator skills folder>
+   engine: ce | own
+   repo: <absolute repo root>
+skillsDir: <absolute path of the ai-orchestrator skills folder>
    scope: <blank | module | category>
    ```
 

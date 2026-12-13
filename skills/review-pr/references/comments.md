@@ -54,7 +54,7 @@ One review with all inline comments, so the author gets one notification. Write 
 `event`: `APPROVE`, `COMMENT` or `REQUEST_CHANGES`, from the reviewer's verdict (or `COMMENT` for "comments only"). Then:
 
 ```bash
-gh api --method POST "repos/{owner}/{repo}/pulls/<n>/reviews" --input "<workDir>/review-payload.json"
+gh api --method POST "repos/<flowData.repoSlug>/pulls/<n>/reviews" --input "<workDir>/review-payload.json"
 ```
 
 A line outside the diff cannot take an inline comment: move it into the summary. Record the returned `html_url` in state.md. Delete the payload file afterwards. Never post twice: if the call fails, show the error and ask before retrying.

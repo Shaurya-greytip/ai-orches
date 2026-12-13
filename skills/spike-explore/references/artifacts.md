@@ -39,6 +39,7 @@ Build:      <the smallest thing>
 Measure:    <metric, command, runs, data size>
 Pass if:    <line>
 Runner:     orch-implementer | orch-verifier (measure row)
+Measures:   <prefix>-NN-<slug> of the experiment (measure rows only)
 ```
 
 ## Experiment note (`experiments/<todo id>.md`)

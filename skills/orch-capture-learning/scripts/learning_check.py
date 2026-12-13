@@ -72,7 +72,7 @@ def parse_frontmatter(text):
 def find_root(start):
     d = os.path.abspath(start)
     while True:
-        if os.path.isdir(os.path.join(d, ".git")):
+        if os.path.exists(os.path.join(d, ".git")):  # a folder, or a file in a worktree
             return d
         parent = os.path.dirname(d)
         if parent == d:

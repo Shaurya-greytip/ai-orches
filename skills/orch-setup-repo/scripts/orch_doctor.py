@@ -205,6 +205,11 @@ def main(argv):
             warns.append(f"{vague} classes use vague suffixes (Manager/Helper/Util/Processor) — consider an ArchUnit rule")
         if entities:
             info.append(f"entities ({len(entities)}): " + ", ".join(sorted(entities)[:40]))
+        else:
+            types = sorted({m.group(2) for p in java_files(main_dir)
+                            for m in re.finditer(r"^\s*public\s+(record|enum)\s+(\w+)", read(p) or "", flags=re.M)})
+            if types:
+                info.append(f"domain types (records, enums) for CONCEPTS.md ({len(types)}): " + ", ".join(types[:40]))
 
     # AGENTS.md
     agents = read(os.path.join(project, "AGENTS.md"))
@@ -217,11 +222,18 @@ def main(argv):
             fails.append("AGENTS.md has no '## AI orchestrator' section — /orch-setup-repo adds it")
     else:
         section = agents.split("## AI orchestrator", 1)[1].split("\n## ", 1)[0]
+        section = re.sub(r"<!--.*?-->", "", section, flags=re.S)  # the template's own comment mentions <TODO>
         todos = section.count("<TODO")
         if todos:
             warns.append(f"AGENTS.md '## AI orchestrator' section still has {todos} <TODO> line(s)")
         else:
             oks.append("AGENTS.md '## AI orchestrator' section filled in")
+        expect = {"Gradle": r"gradle", "Maven": r"mvn", "Node": r"npm|npx|yarn|pnpm", "Python": r"pytest|python", "Go module": r"\bgo "}
+        tool = next((k for k in expect if any(m.startswith(k) for m in oks)), None)
+        rows = re.findall(r"^\|\s*(Compile|Scoped tests|All tests|Quality gate)\s*\|\s*(.*?)\s*\|\s*$", section, flags=re.M)
+        wrong = [name for name, cmd in rows if "<TODO" not in cmd and tool and not re.search(expect[tool], cmd)]
+        if wrong:
+            warns.append(f"AGENTS.md commands ({', '.join(wrong)}) do not look like {tool} commands — /orch-setup-repo re-detects them")
 
     # concepts, standards, rules, folders
     concepts = read(os.path.join(project, "CONCEPTS.md"))
@@ -306,8 +318,15 @@ def main(argv):
 
     # tools the flows use
     gh = any(os.access(os.path.join(p, "gh"), os.X_OK) for p in os.environ.get("PATH", "").split(os.pathsep))
-    (info if gh else warns).append("gh CLI found (review-pr can fetch PRs and post approved comments)" if gh
-                                   else "gh CLI not found — /review-pr then works from a branch or a pasted diff")
+    gitcfg = read(os.path.join(project, ".git", "config")) or ""
+    origin = re.search(r'\[remote "origin"\][^\[]*?url\s*=\s*(\S+)', gitcfg, flags=re.S)
+    origin_url = origin.group(1) if origin else ""
+    if gh and "github.com" in origin_url:
+        info.append("gh CLI found and origin is on GitHub — PR tool: gh (check `gh auth status`)")
+    elif gh:
+        info.append(f"gh CLI found but origin is not GitHub ({origin_url or 'no origin'}) — PR tool: none; /review-pr works from a branch")
+    else:
+        info.append("gh CLI not found — PR tool: none; /review-pr works from a branch or a pasted diff")
     head = read(os.path.join(project, ".git", "refs", "remotes", "origin", "HEAD"))
     if head and "refs/remotes/origin/" in head:
         cmds["Default branch"] = head.strip().rsplit("/", 1)[-1]

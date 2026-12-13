@@ -13,7 +13,7 @@ Start every reply with `━━ <Flow> · <ID> · Learnings · <lesson id or the 
 
 ## Where lessons come from
 
-Subagents write a **lesson draft** the moment a belief is corrected, while the evidence is fresh, and return its path in their RESULT (`lesson:`). The draft format: [references/lesson-draft-template.md](references/lesson-draft-template.md). Drafts live in `<ticketDir>/lessons/` and are listed in state.md `compound.lessons`.
+Subagents write a **lesson draft** the moment a belief is corrected, while the evidence is fresh, and return its path in their RESULT (`lesson:`). The draft format: [references/lesson-draft-template.md](references/lesson-draft-template.md). Drafts live in `<work folder>/lessons/` and are listed in state.md `compound.lessons`.
 
 What counts: a test that failed for a reason nobody expected, a fix that took more than one attempt, a NEEDS_DECISION that showed the plan or contract was wrong, a review finding that exposed a real defect, a post-lock change caused by a wrong assumption. A rename, style or preference change does not count. Work that went as planned has no lesson, and that is fine.
 
@@ -30,7 +30,7 @@ When a RESULT carries `lesson:`, capture **before** the commit, so the guard shi
 The capture always runs in **orch-curator**, so this chat stays small. Which engine it uses:
 
 - **Compound Engineering enabled** (AGENTS.md): `engine: ce`. The curator runs the `ce-compound` skill with `mode:non-interactive` on the lesson draft. CE's engine is the stronger one: overlap finder, session-history probe, grounding validator, packs. If the skill is not available inside the subagent, the curator says so and captures with its own rules.
-- **Not enabled:** `engine: tdd`, the curator's own condensed version of the same method.
+- **Not enabled:** `engine: own`, the curator's own condensed version of the same method.
 
 Both write the same `docs/solutions/` schema, so you can switch any time.
 
@@ -38,7 +38,8 @@ Both write the same `docs/solutions/` schema, so you can switch any time.
 
 ```text
 mode: capture
-engine: ce | tdd
+engine: ce | own
+repo: <absolute repo root>
 skillsDir: <absolute path of the ai-orchestrator skills folder>
 lesson: <work folder>/lessons/<NN-slug>.md
 ```

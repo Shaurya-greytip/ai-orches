@@ -23,7 +23,7 @@ missing:     <evidence that would separate the top two hypotheses>
 
 ## orch-implementer: <prefix>-NN-revert (mitigation prep, e.g. inc-01-revert)
 
-Read `<workDir>/03-mitigation.md` (the chosen option names the commits). From `repo`, without touching the main checkout: `git worktree add -b hotfix/<ID>-revert "<repo>/../<repo name>-hotfix-<ID>" <deployed commit>` (the deployed commit the file names, or the default branch if it names none), then in that worktree `git revert --no-edit` each named commit in reverse order, resolve nothing by guesswork (a conflict → undo the revert and return `NEEDS_DECISION` with the conflicting files), compile and run the scoped tests for the touched modules. This is the one case where you create a branch and commit, and only on `hotfix/<ID>-revert` in its own worktree. Never push. Extra lines:
+Read `<workDir>/03-mitigation.md` (the chosen option names the commits). From `repo`, without touching the main checkout: `git worktree add -b hotfix/<ID>-revert "<repo>/../<repo name>-hotfix-<ID>" <deployed commit>` (the `Deployed:` sha in 03-mitigation.md; if it is missing, return `NEEDS_DECISION` and do nothing: never fall back to the default branch, which carries undeployed commits), then in that worktree `git revert --no-edit` each named commit in reverse order, resolve nothing by guesswork (a conflict → undo the revert and return `NEEDS_DECISION` with the conflicting files), compile and run the scoped tests for the touched modules. This is the one case where you create a branch and commit, and only on `hotfix/<ID>-revert` in its own worktree. Never push. Extra lines:
 
 ```text
 branch:   hotfix/<ID>-revert @ <short hash> · worktree: <path>

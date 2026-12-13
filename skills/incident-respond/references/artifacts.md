@@ -43,6 +43,7 @@ Every turn that learns something adds a timeline line.
 | --- | --- | --- | --- | --- |
 
 Recommended: <option> — <why>
+Deployed: <sha running in production> · Revert: <shas to revert, or none>
 Decision (<UTC>): <option, by whom>
 Done (<UTC>): <what was run, by whom> · mitigatedAt: <UTC>
 Recovery confirmed (<UTC>): <metric back to normal, steady since>

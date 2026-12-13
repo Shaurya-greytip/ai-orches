@@ -116,16 +116,32 @@ def gradle_repo(repo):
     return repo
 
 
-def set_up(repo):
+GRADLE = {"Compile": "`./gradlew compileJava compileTestJava`", "Scoped tests": "`./gradlew test --tests 'X'`",
+          "All tests": "`./gradlew test --continue`", "Quality gate": "`./gradlew qualityGate`"}
+
+
+def filled_section(commands):
+    """The template with every <TODO> answered, as /orch-setup-repo leaves it."""
+    lines = []
+    for line in open(os.path.join(TEMPLATES, "AGENTS.section.md")).read().splitlines():
+        m = re.match(r"^\| (Compile|Scoped tests|All tests|Quality gate) \|", line)
+        if m:
+            line = f"| {m.group(1)} | {commands[m.group(1)]} |"
+        elif "<TODO" in line and line.startswith("|"):
+            continue                                   # optional rows deleted
+        elif "<TODO" in line:
+            line = re.sub(r"\s*<TODO:[^>]*?(?:<[^>]*>[^>]*?)*>", "", line).replace("Committed:", "Committed: yes")
+        lines.append(line)
+    return "\n".join(lines)  # keep the template's comment: the doctor must ignore it
+
+
+def set_up(repo, commands=GRADLE):
     """What /orch-setup-repo writes after every yes."""
     rules = repo / ".cursor" / "rules"
     rules.mkdir(parents=True, exist_ok=True)
     shutil.copy(os.path.join(TEMPLATES, "rules", "orch-guardrails.mdc"), rules)
     shutil.copy(os.path.join(TEMPLATES, "rules", "naming-conventions.mdc"), rules)
-    section = open(os.path.join(TEMPLATES, "AGENTS.section.md")).read()
-    section = re.sub(r"<!--.*?-->", "", section, flags=re.S)
-    section = re.sub(r"\s*<TODO:[^>]*(<[^>]*>[^>]*)*>", "", section)
-    write(repo / "AGENTS.md", "# Agents\n\n" + section)
+    write(repo / "AGENTS.md", "# Agents\n\n" + filled_section(commands))
     write(repo / "CONCEPTS.md", "# Concepts\n\n**Invoice** — a bill.\n")
     (repo / "docs" / "solutions").mkdir(parents=True, exist_ok=True)
 
@@ -198,3 +214,38 @@ def test_doctor_reads_template_concepts_as_unfilled(git_repo, cursor_home):
     shutil.copy(os.path.join(TEMPLATES, "CONCEPTS.template.md"), git_repo / "CONCEPTS.md")
     _, out = doctor(git_repo, cursor_home)
     assert "still the template" in out
+
+
+def test_doctor_warns_on_commands_for_another_build_tool(git_repo, cursor_home):
+    install(cursor_home)
+    set_up(gradle_repo(git_repo), commands={k: "`npm test`" for k in GRADLE})
+    _, out = doctor(git_repo, cursor_home)
+    assert "do not look like Gradle commands" in out, out
+
+
+@pytest.mark.parametrize("url,expect", [
+    ("git@github.com:acme/billing.git", "origin is on GitHub"),
+    ("https://gitlab.acme.test/billing.git", "origin is not GitHub"),
+])
+def test_doctor_pr_tool_follows_origin(git_repo, cursor_home, url, expect):
+    run(["git", "-C", str(git_repo), "remote", "add", "origin", url])
+    _, out = doctor(gradle_repo(git_repo), cursor_home)
+    if shutil.which("gh"):
+        assert expect in out, out
+    else:
+        assert "gh CLI not found" in out
+
+
+def test_doctor_lists_records_and_enums_when_no_entities(git_repo, cursor_home):
+    write(git_repo / "build.gradle", "plugins { id 'java' }\n")
+    write(git_repo / "src/main/java/a/Invoice.java", "package a;\npublic record Invoice(long id) {}\n")
+    write(git_repo / "src/main/java/a/Tier.java", "package a;\npublic enum Tier { GOLD }\n")
+    _, out = doctor(git_repo, cursor_home)
+    assert "domain types (records, enums)" in out and "Invoice" in out and "Tier" in out, out
+
+
+def test_uninstall_without_terminal_needs_yes(cursor_home):
+    install(cursor_home)
+    code, out = install(cursor_home, "--uninstall")
+    assert code == 2 and "--yes" in out
+    assert (cursor_home / "skills" / "ai-orchestrator").exists()
