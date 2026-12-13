@@ -26,7 +26,10 @@ def repo(tmp_path_factory):
 
 def folders(flow):
     d = os.path.join(EX, flow)
-    return sorted(os.listdir(d)) if os.path.isdir(d) else []
+    if not os.path.isdir(d):
+        return []
+    # work folders only: skip files such as macOS .DS_Store
+    return sorted(n for n in os.listdir(d) if not n.startswith(".") and os.path.isdir(os.path.join(d, n)))
 
 
 @pytest.mark.parametrize("flow,item", [(f, i) for f in ("refactor", "spike", "review", "incident") for i in folders(f)])
