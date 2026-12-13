@@ -24,8 +24,20 @@ repo: <absolute repo root, from state.md>
 workDir: <absolute path of the work folder>
 skillsDir: <absolute path of the ai-orchestrator skills folder>
 roles: <skillsDir>/<flow skill>/references/roles.md
-<only if needed: base: <branch> | scope: <paths or tests> | worktree: <path> | known: <learning paths> | answer: <the user's reply>>
+<only if needed: base: <sha> | scope: <paths or tests> | worktree: <path> | known: <learning paths> | previous: <earlier round's file> | answer: <the user's reply>>
 Follow your instructions and return only the RESULT block.
+```
+
+**Curator briefs** use the curator's own fields, and always carry `repo:`:
+
+```text
+mode: recall | capture | refresh
+engine: ce | own
+repo: <absolute repo root>
+workDir: <absolute path of the work folder>
+skillsDir: <absolute path of the ai-orchestrator skills folder>
+work: <recall: what is being done, modules, concepts, symptoms> | lesson: <capture: lesson draft path> | scope: <refresh>
+write: normal | report-only      (report-only: return the proposal, write nothing; used by reviews)
 ```
 
 Do not paste artifacts, code, diffs, logs or earlier results into the brief; the subagent reads the files itself. Exception: evidence the user pasted into the chat (a stack trace, a log excerpt) is saved to `<workDir>/evidence/` first, then named in `scope:`.
@@ -34,7 +46,7 @@ Do not paste artifacts, code, diffs, logs or earlier results into the brief; the
 
 Use the Task tool with `subagent_type` = `orch-implementer`, `orch-verifier`, `orch-analyst` or `orch-curator`.
 
-**Type not available** (a known Cursor issue, or not installed): use the `generalPurpose` subagent and start the brief with `First read ~/.cursor/agents/<name>.md (or .cursor/agents/<name>.md in the repo) and follow it exactly.` Tell the user once that `/orch-setup-repo` checks the install.
+**Type not available** (a known Cursor issue, or not installed): use the `generalPurpose` subagent and start the brief with `First read <agent file> and follow it exactly.`, giving the resolved path (`$CURSOR_HOME/agents/<name>.md`, normally `~/.cursor/agents/<name>.md`). That subagent has write tools, so for orch-analyst add `You must not create, edit or delete any file.` and run such calls one at a time, never in parallel. Tell the user once that `/orch-setup-repo` checks the install.
 
 **No Task tool at all** (Ask or Plan mode): do not do the work here. Say `This step runs in a subagent and needs Agent mode. Press Shift+Tab to switch to Agent, then reply "next".` and stop.
 

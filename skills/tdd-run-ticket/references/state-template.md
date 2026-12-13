@@ -26,6 +26,14 @@ lastRun:                   # set by the main chat when a subagent returns NEEDS_
 batch: none                # none, or a user-granted range, e.g. "rot-07..rot-10 (no commits)"
                            # set only when the user explicitly asks; cleared when the range ends
 
+gates:                     # ★ approvals: "approved <date>" only after the user said "approved"
+  p05: pending             # test-case review
+  p06: pending             # lock
+  p08: pending             # plan
+  p10: pending             # TC mapping
+  p11: pending             # RED count
+  p17: pending             # quality gate
+
 tcLock:
   locked: false
   approvedTcCount: 0

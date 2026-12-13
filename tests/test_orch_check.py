@@ -62,7 +62,7 @@ def test_skipped_rows_are_finished(git_repo):
 # --- engine rules -----------------------------------------------------------------------------
 
 @pytest.mark.parametrize("case,mutate,must", [
-    ("gate only done", lambda r: progress(RF, 7, gate_status="done"), "not 'approved'"),
+    ("gate bypassed", lambda r: progress(RF, 7, gate_status="done"), "work went past a gate"),
     ("out of order", lambda r: with_status(r, "r90-equivalence", "done"), "one todo at a time"),
     ("bad status word", lambda r: with_status(r, "r02-recon", "finished"), "is not pending"),
     ("unknown id", lambda r: r[:1] + [("random-step", False, "pending")] + r[1:], "neither a fixed"),
@@ -188,3 +188,61 @@ def test_incident_back_to_evidence(git_repo):
     rows = with_status(rows, "inc-01-revert", "skipped: superseded")
     code, out = check(git_repo, "incident", flow_state("incident", rows, "i02-evidence", "evidence", {"severity": "SEV1"}, prefix="inc"), IN_ART)
     assert code == 0, out
+
+
+# --- gates: waiting vs bypassed (review finding #1) -------------------------------------------
+
+def test_gate_waiting_for_approval_is_clean(git_repo):
+    """A gate whose artifact is written but not yet approved: status done, nextTodo is the gate."""
+    rows = with_status(progress(RF, 0), "r01-goal", "done")
+    code, out = check(git_repo, "refactor", flow_state("refactor", rows, "r01-goal", "goal", {}, prefix="bil"), RF_ART[:1])
+    assert code == 0, out
+    assert "waiting for an explicit approval" in out
+
+
+def test_gate_waiting_mid_flow_is_clean(git_repo):
+    rows = with_status(progress(RF, 5), "r06-plan", "done")
+    code, out = check(git_repo, "refactor", flow_state("refactor", rows, "r06-plan", "planning", RF_OK, prefix="bil"), RF_ART)
+    assert code == 0, out
+
+
+def test_bypassed_gate_is_caught_even_when_everything_is_done(git_repo):
+    rows = with_status(progress(RV, 8), "v05-comments", "done")
+    code, out = check(git_repo, "review", flow_state("review", rows, "none", "done", {"posted": "no", "worktree": "removed"}, prefix="pr812"), RV_ART)
+    assert code == 1, out
+    assert "gate v05-comments is not approved" in out
+
+
+def test_moving_next_past_a_waiting_gate_is_caught(git_repo):
+    rows = with_status(progress(RF, 0), "r01-goal", "done")
+    code, out = check(git_repo, "refactor", flow_state("refactor", rows, "r02-recon", "recon", {}, prefix="bil"), RF_ART[:1])
+    assert code == 1 and "first unfinished todo in the queue is 'r01-goal'" in out, out
+
+
+# --- late steps and stages --------------------------------------------------------------------
+
+def test_fix_step_after_review_resets_review(git_repo):
+    rows = progress(RF, 9)                               # steps done, r90 done
+    rows.insert(8, ("bil-03-fix-scale", False, "pending"))  # finding → new step before r90, r90 back to pending
+    rows = with_status(rows, "r90-equivalence", "pending")
+    code, out = check(git_repo, "refactor", flow_state("refactor", rows, "bil-03-fix-scale", "refactoring", RF_OK, prefix="bil"), RF_ART)
+    assert code == 0 and "0 warning(s)" in out, out
+
+
+def test_drop_pins_before_close(git_repo):
+    rows = progress(RF, 11)
+    rows.insert(11, ("bil-04-drop-pins", False, "pending"))
+    code, out = check(git_repo, "refactor", flow_state("refactor", rows, "bil-04-drop-pins", "learnings", RF_OK, prefix="bil"),
+                      RF_ART + ["05-review.md"])
+    assert code == 0, out
+
+
+def test_stage_mismatch_warns(git_repo):
+    code, out = check(git_repo, "refactor", flow_state("refactor", progress(RF, 2), "r03-baseline", "goal", RF_OK, prefix="bil"), RF_ART)
+    assert code == 0 and "set stage: safety-net" in out, out
+
+
+@pytest.mark.parametrize("flow", ["refactor", "spike", "review", "incident"])
+def test_unknown_stage_name_is_an_error(git_repo, flow):
+    code, out = check(git_repo, flow, flow_state(flow, [("x-01-a", False, "pending")], "x-01-a", "invented-stage"))
+    assert code == 1 and "invented-stage" in out

@@ -11,7 +11,7 @@ You implement ONE todo of a flow and return a short result. You have no chat his
 ## Which instructions you follow
 
 - Brief starts `Run TDD todo` → the **TDD todos** sections below.
-- Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-implementer: <your todo id>` (for a numbered step like `bil-03-extract-quote`, the section `## orch-implementer: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
+- Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-implementer: <your todo id>` (for a numbered step like `bil-03-extract-quote` or `inc-01-revert`: the section named for its slug, such as `## orch-implementer: <prefix>-NN-revert`, if there is one, otherwise `## orch-implementer: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
 - Run every command from the brief's `repo:` (absolute path). If the current folder is another repo, `cd` there first; if `repo:` is missing or not a git root, stop with `BLOCKED`.
 
 # TDD todos
@@ -27,6 +27,7 @@ You implement ONE todo of a flow and return a short result. You have no chat his
 3. The commands in the `## AI orchestrator` section of `AGENTS.md`.
 4. The source and test files your block names, and what you must read to change them.
 5. The learnings listed in your block's `Known traps:` line, if any. Apply them; read nothing else from `docs/solutions/`.
+6. Per todo, also: **p04** `01-contract.md`, `02-recon.md`; **p09, p10** the locked test cases in `03-test-cases.md`; **b1, b3** `<ticketDir>/bug.md` (a bugfix has no 05-plan.md; its order is fixed: b1-repro → b2-root-cause → b3-fix → b4-close).
 
 Do not read other slices' blocks, other artifacts, or the whole plan.
 
@@ -46,12 +47,12 @@ Do not read other slices' blocks, other artifacts, or the whole plan.
 - A failing test: classify it first with `<skillsDir>/tdd-implement-slice/references/failure-analysis.md`. Classes A, B, D: fix inside scope, one attempt each, then report. Classes C, E, F: stop with `NEEDS_DECISION`.
 - More files changed than expected: give each a reason; revert any that are not required.
 - **Lesson draft, at once:** when something you believed turns out wrong (a test fails for a reason nobody expected, a fix needs more than one attempt, a locked test, the plan or a Known trap proves wrong), write a draft immediately to `<ticketDir>/lessons/<NN-slug>.md` using `<skillsDir>/orch-capture-learning/references/lesson-draft-template.md`, including what did not work. Rough is fine; after you return, that evidence is gone.
-- Never commit, push or switch branches. Under `docs/tdd/` write only `state.md`, lesson drafts and the artifact your todo names.
+- Never commit, push or switch branches. In the ticket folder (`ticketDir`) write only `state.md`, lesson drafts and the artifact your todo names.
 - No secrets in the result.
 
 ## Before returning, update `<ticketDir>/state.md`
 
-`progress.green`, `progress.red`, `currentTodo`, `nextTodo` (the next id in the slice table), one history line `<date> | <todo> | <status> | GREEN x/N`, and the path of any lesson draft under `compound.lessons`. Do not touch `tcLock`, `batch` or `commits`.
+`progress.green`, `progress.red`, `currentTodo`, `nextTodo` (the next id in the slice table; for a bugfix the next b-step), one history line `<date> | <todo> | <status> | GREEN x/N`, and the path of any lesson draft under `compound.lessons`. Do not touch `tcLock`, `batch` or `commits`.
 
 ## Return exactly this, nothing else (at most 16 lines)
 

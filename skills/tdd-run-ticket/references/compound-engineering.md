@@ -25,8 +25,8 @@ Compound Engineering (CE) is installed in Cursor with `/add-plugin compound-engi
 | --- | --- | --- | --- |
 | Before p01, idea still vague | `/ce-brainstorm` | Requirements-only output becomes an input to p01. Stop CE there; do not continue to ce-plan. | Agent |
 | Before p01, start isolated | `/ce-worktree` | New branch / worktree for the ticket | Agent |
-| p05 test-case review gate | `/ce-doc-review docs/tdd/<T>/03-test-cases.md` | Extra reviewer lenses (coherence, feasibility). Findings are presented inside the normal gate; nothing is applied without approval. | Agent |
-| p08 plan review gate | `/ce-doc-review docs/tdd/<T>/05-plan.md` | Same, for the plan | Agent |
+| p05 test-case review gate | `/ce-doc-review <tdd-docs>/<T>/03-test-cases.md` | Extra reviewer lenses (coherence, feasibility). Findings are presented inside the normal gate; nothing is applied without approval. | Agent |
+| p08 plan review gate | `/ce-doc-review <tdd-docs>/<T>/05-plan.md` | Same, for the plan | Agent |
 | Slice failure, cause unclear (class A/C) | `/ce-debug` → choose **Diagnosis only** | Causal chain with file:line. The fix itself happens in the TDD slice. | Debug / Agent |
 | p15 adversarial review | `/ce-code-review` on the branch diff | Report-only by default, multi-reviewer. Use it as Pass 2 (code quality); Pass 1 (spec compliance against the locked TCs) stays with tdd-review-changes. | Agent (report-only) |
 | p15 simplification proposals | `/ce-simplify-code` (standalone, report first) | Apply accepted items as an extra slice. Never remove or weaken a locked test. | Agent |

@@ -68,7 +68,7 @@ def git_root(path):
 def check_repo(state, tdir):
     repo = state.get("repo", "")
     if not repo or repo.startswith("<"):
-        warn("state.md has no repo: line (absolute repo root); with several repos open, commands may run in the wrong one")
+        err("state.md has no repo: line (absolute repo root) — subagent briefs need it; add it before any subagent runs")
         return
     root = git_root(tdir)
     if root and os.path.realpath(repo) != os.path.realpath(root):
@@ -236,6 +236,17 @@ def main(argv):
         return report()
     ok(f"state.md readable — stage={stage}, nextTodo={state.get('nextTodo', '?')}")
     stage_idx = STAGES.index(stage)
+
+    # --- gate approvals (★): a stage may start only after the gates before it were approved ---
+    needs = [("locked", ["p05", "p06"]), ("scaffolding", ["p08"]), ("implementing", ["p10", "p11"]), ("done", ["p17"])]
+    if not any(k.startswith("gates.") for k in state):
+        warn("state.md has no gates: block (older ticket) — gate approvals cannot be checked; add it from the state template")
+    else:
+        for from_stage, gates in needs:
+            if stage_idx >= STAGES.index(from_stage):
+                for g in gates:
+                    if not state.get(f"gates.{g}", "").lower().startswith("approved"):
+                        err(f"stage is '{stage}' but gate {g} is not approved (gates.{g}: {state.get(f'gates.{g}', 'missing')}) — no work past a gate without an explicit approval")
 
     # --- artifacts per stage ---
     for name, needed_at in REQUIRED:

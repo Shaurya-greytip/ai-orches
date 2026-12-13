@@ -132,7 +132,7 @@ def test_no_extra_agents():
 @pytest.mark.parametrize("flow", FLOWS)
 def test_queue_matches_checker(flow):
     rows = queue_rows(read(SKILLS, FLOW_SKILL[flow], "SKILL.md"))
-    assert [(t, g) for t, g, _ in rows] == [(t, g) for t, (_, g) in FLOWS[flow]["todos"].items()], \
+    assert [(t, g) for t, g, _ in rows] == [(t, g) for t, (_, g, _) in FLOWS[flow]["todos"].items()], \
         f"{flow}: SKILL.md queue and orch_check.py FLOWS differ"
 
 
@@ -146,16 +146,16 @@ def test_every_subagent_row_has_a_roles_section(flow):
             if agent in runs:
                 assert (agent, todo) in sections, f"{skill}: {todo} runs in {agent} but roles.md has no '## {agent}: {todo}'"
     if FLOWS[flow]["variable_after"]:
-        assert ("orch-implementer", "<prefix>-NN-<slug>") in sections, f"{skill}: numbered steps need an implementer section"
+        assert any(a == "orch-implementer" and t.startswith("<prefix>-NN-") for a, t in sections), f"{skill}: numbered steps need an implementer section"
 
 
 @pytest.mark.parametrize("flow", FLOWS)
 def test_no_orphan_roles_sections(flow):
     skill = FLOW_SKILL[flow]
-    todos = {t for t, _, _ in queue_rows(read(SKILLS, skill, "SKILL.md"))} | {"<prefix>-NN-<slug>"}
+    todos = {t for t, _, _ in queue_rows(read(SKILLS, skill, "SKILL.md"))}
     roles = read(SKILLS, skill, "references", "roles.md")
     for agent, todo in re.findall(r"^## (orch-[a-z]+): (\S+)", roles, flags=re.M):
-        assert todo in todos, f"{skill}/roles.md has a section for {todo}, which is not in the queue"
+        assert todo in todos or todo.startswith("<prefix>-NN-"), f"{skill}/roles.md has a section for {todo}, which is not in the queue"
 
 
 @pytest.mark.parametrize("flow", FLOWS)
@@ -163,7 +163,7 @@ def test_artifacts_are_described(flow):
     skill = FLOW_SKILL[flow]
     docs = read(SKILLS, skill, "SKILL.md") + "".join(
         read(SKILLS, skill, "references", f) for f in os.listdir(os.path.join(SKILLS, skill, "references")))
-    for todo, (art, _) in FLOWS[flow]["todos"].items():
+    for todo, (art, _, _) in FLOWS[flow]["todos"].items():
         if art:
             assert art in docs, f"{skill}: {todo} needs {art} but no file of the skill mentions it"
 
@@ -205,3 +205,14 @@ def test_guardrails_rule_is_small_and_covers_every_flow():
 def test_agents_section_is_small():
     text = read(SKILLS, "orch-setup-repo", "templates", "AGENTS.section.md")
     assert len(re.sub(r"<!--.*?-->", "", text, flags=re.S).split()) <= 220
+
+
+@pytest.mark.parametrize("flow", FLOWS)
+def test_skill_lists_every_stage(flow):
+    text = read(SKILLS, FLOW_SKILL[flow], "SKILL.md")
+    line = next((l for l in text.splitlines() if "Stages (set `stage:`" in l), "")
+    assert line, f"{flow}: SKILL.md has no Stages line"
+    for st in FLOWS[flow]["stages"]:
+        assert f"`{st}`" in line, f"{flow}: stage {st} missing from the Stages line"
+    for todo, (_, _, st) in FLOWS[flow]["todos"].items():
+        assert f"`{st}`" in line

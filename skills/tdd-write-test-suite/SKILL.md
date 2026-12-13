@@ -21,8 +21,8 @@ Start every reply with `━━ TDD · <TICKET> · Stage 5/10 Test suite and RED 
 
 ## p10 gate
 
-Run the checker (it fails if any locked TC has no test method). Present the RESULT plus this checklist for the user to apply while skimming the tests: behavior not implementation · meaningful assertions · fails for the right reason · no needless mocks · no duplicate scenarios · negative tests check status, message and no side effect · realistic fixtures. STOP.
+Run the checker (it fails if any locked TC has no test method). On approval set `gates.p10: approved <date>`. Present the RESULT plus this checklist for the user to apply while skimming the tests: behavior not implementation · meaningful assertions · fails for the right reason · no needless mocks · no duplicate scenarios · negative tests check status, message and no side effect · realistic fixtures. STOP.
 
 ## p11 gate
 
-Present the baseline. Structural failures must be 0 before any slice starts. Behaviorally GREEN TCs at baseline deserve a look: existing behavior (fine) or a test passing for the wrong reason (delegate a fix). Set `nextTodo` to the first behavior slice. STOP for the user to confirm the behavioral RED count.
+Present the baseline. Structural failures must be 0 before any slice starts. Behaviorally GREEN TCs at baseline deserve a look: existing behavior (fine) or a test passing for the wrong reason (delegate a fix). Set `nextTodo` to the first behavior slice. STOP for the user to confirm the behavioral RED count with "approved"; then set `gates.p11: approved <date>`.

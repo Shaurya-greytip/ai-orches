@@ -6,7 +6,9 @@ The main chat is the **orchestrator**. It holds state.md, the gates and the conv
 
 | Todo | Runs in | Why |
 | --- | --- | --- |
-| p01 contract, p03–p06 test cases and lock, p07–p08 plan, p16 learnings, p18 changelog | main chat | need dialogue and approvals; small files |
+| p01 contract, p03 strategy, p06 lock, p07–p08 plan, p16 sweep and retro, p18 changelog | main chat | need dialogue and approvals; small files |
+| p04 test-case draft | **orch-implementer** | writes 03-test-cases.md |
+| p05 test-case review | **orch-analyst** (read-only) | four lenses, fresh context |
 | p02 recon | **orch-analyst** (read-only) + **orch-curator** recall, in parallel | reads lots of code and past learnings; main writes 02-recon.md from both RESULTs |
 | `<px>-00-preflight` | **orch-verifier** | runs the suite |
 | scaffold todos, p09 test suite (or per-entity suite todos), p10 TC mapping | **orch-implementer** | writes code and tests |
@@ -31,10 +33,11 @@ Subagents start with no chat history, so the brief names everything, and nothing
 
 ```text
 Run TDD todo <todo id> for ticket <TICKET>.
+flow: tdd
 repo: <absolute repo root, from state.md>
 ticketDir: <absolute path of tdd-docs>/<TICKET>
 skillsDir: <absolute path of the ai-orchestrator skills folder>
-<only if needed: base: <branch> | scope: <tests> | answer: <the user's reply to your question>>
+<only if needed: base: <sha> | scope: <tests> | known: <learning paths> | answer: <the user's reply to your question>>
 Follow your instructions and return only the RESULT block.
 ```
 
@@ -44,7 +47,7 @@ Do not paste plan text, test cases, code or earlier results into the brief; the 
 
 Use the Task tool with `subagent_type` = `orch-implementer`, `orch-verifier`, `orch-analyst` or `orch-curator` (curator briefs: orch-recall-learnings, orch-capture-learning, orch-refresh-learnings).
 
-**If that type is not available** (a known Cursor issue, or the agents were not installed): use the `generalPurpose` subagent and start the brief with `First read ~/.cursor/agents/<name>.md (or .cursor/agents/<name>.md in the repo) and follow it exactly.` Tell the user once that `/orch-setup-repo` can fix the install.
+**If that type is not available** (a known Cursor issue, or the agents were not installed): use the `generalPurpose` subagent and start the brief with `First read <agent file> and follow it exactly.`, giving the resolved path (`$CURSOR_HOME/agents/<name>.md`, normally `~/.cursor/agents/<name>.md`). Keep the `flow: tdd` line. For orch-analyst add `You must not create, edit or delete any file.` and never run it in parallel with another call. Tell the user once that `/orch-setup-repo` can fix the install.
 
 **If the Task tool is not available at all** (Ask or Plan mode): do not do the work here. Say `This step runs in a subagent and needs Agent mode. Press Shift+Tab to switch to Agent, then reply "next".` and stop.
 
@@ -64,7 +67,7 @@ orch-analyst cannot write files. When its RESULT has a `lesson:`, write that com
 
 ## Commits (main chat, only when the user says commit)
 
-Feature branch first if on the default branch. Stage exactly the files in the RESULT `files:` line (and state.md if docs/tdd is committed). Never `git add -A`. Message in the AGENTS.md format with the RESULT block as the body. Add the hash to state.md `commits`.
+Feature branch first if on the default branch. Stage exactly the files in the RESULT `files:` line (and state.md if `<tdd-docs>` is committed). Never `git add -A`. Message in the AGENTS.md format with the RESULT block as the body. Add the hash to state.md `commits`.
 
 ## Batches
 

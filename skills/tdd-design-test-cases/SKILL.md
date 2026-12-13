@@ -35,7 +35,7 @@ Post its RESULT (counts per entity and group, uncovered rules). Do not load the 
 1. Run the checker.
 2. Send orch-analyst the brief for `p05-tc-review-gate`. It reviews 03-test-cases.md against the contract through four lenses: **coherence** (no contradictions), **testability** (every Then observable), **coverage** (every rule has a TC), **scope** (nothing the contract excludes). With Compound Engineering enabled, `/ce-doc-review` on the file can add reviewers.
 3. Present: open questions (all answered or explicitly deferred), the lens findings, totals by entity, important risks, and "full list: 03-test-cases.md".
-4. STOP for explicit approval (`Approved`, `Proceed`, `Looks good`, `Go ahead`).
+4. STOP for an explicit "approved". Anything else ("looks good", "go ahead", a question) is answered, and approval asked again. Record it in state.md `gates.p05`.
 
 Changes requested → delegate the edit to orch-implementer (brief with `answer: <the requested changes>`), present the new totals and findings, ask again.
 
@@ -45,7 +45,7 @@ On approval:
 
 1. Set the status line of `03-test-cases.md` to `LOCKED v1 (approvedTcCount = N)`.
 2. Create `04-lock-ledger.md` from the tdd-handle-change skill's `references/change-ledger.md`: header and empty ledger. The locked list itself stays in 03-test-cases.md (not copied).
-3. state.md: `tcLock.locked: true`, `approvedTcCount: N`, `stage: locked`, `nextTodo: p07-impl-plan`.
+3. state.md: `tcLock.locked: true`, `approvedTcCount: N`, `gates.p06: approved <date>`, `stage: locked`, `nextTodo: p07-impl-plan`.
 4. Run the checker; print the lock stats.
 
 After the lock, nobody adds, deletes, splits, merges, renumbers or changes a test case without tdd-handle-change. STOP — next is p07 in **Plan** mode.

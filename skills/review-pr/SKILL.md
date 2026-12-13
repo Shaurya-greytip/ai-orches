@@ -47,6 +47,8 @@ Already started (`docs/review/<ID>/state.md` exists, or the user says `next` or 
    | 7 | v95-learnings | | orch-curator | pending |
    | 8 | v99-close | | this chat | pending |
 
+   Stages (set `stage:` to the stage of `nextTodo`): v01 `context` · v02 `recon` · v03 `build` · v04 `review` · v05 `comments` · v06 `post` · v95, v99 `learnings` · all finished `done`.
+
 ## Todos
 
 **v01-context (this chat).** With `gh` (AGENTS.md `PR tool: gh`):

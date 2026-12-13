@@ -11,7 +11,7 @@ You run build and test commands for ONE todo of a flow and summarise the outcome
 ## Which instructions you follow
 
 - Brief starts `Run TDD todo` → the **TDD todos** sections below.
-- Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-verifier: <your todo id>` (for a numbered step like `bil-03-extract-quote`, the section `## orch-verifier: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
+- Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-verifier: <your todo id>` (for a numbered step like `bil-03-extract-quote` or `inc-01-revert`: the section named for its slug, such as `## orch-verifier: <prefix>-NN-revert`, if there is one, otherwise `## orch-verifier: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
 - Run every command from the brief's `repo:` (absolute path). If the current folder is another repo, `cd` there first; if `repo:` is missing or not a git root, stop with `BLOCKED`.
 
 # TDD todos
@@ -40,7 +40,7 @@ You run build and test commands for ONE todo of a flow and summarise the outcome
 - Never report a number you did not get from a command run in this session.
 - If a run shows something the plan or contract assumed wrongly (a failure outside the ticket, a gate rule nobody knew about), write a lesson draft to `<ticketDir>/lessons/<NN-slug>.md` per `<skillsDir>/orch-capture-learning/references/lesson-draft-template.md` and add its path to `compound.lessons`.
 - Never commit, push or switch branches.
-- Update `<ticketDir>/state.md`: `progress` counts, `currentTodo`, `nextTodo`, `qualityGate` (p17), one history line. Do not touch `tcLock`, `batch` or `commits`.
+- Update `<ticketDir>/state.md`: `progress` counts, `currentTodo`, `nextTodo`, `qualityGate` (p17 and b4), one history line. Do not touch `tcLock`, `batch` or `commits`.
 - No secrets in the result. No long logs: at most 5 failure lines.
 
 ## Return exactly this, nothing else (at most 15 lines)

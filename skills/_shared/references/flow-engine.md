@@ -20,13 +20,17 @@ state.md holds the queue as a table, one row per todo, in order. It is the only 
 | --- | --- |
 | `pending` | not started |
 | `blocked` | waiting for the user or something outside the flow |
-| `done` | finished; for a ★ gate this is not enough |
-| `approved` | a ★ gate the user explicitly approved (record the date) |
+| `done` | finished; for a ★ gate it means "written, waiting for approval": `nextTodo` stays on the gate |
+| `approved <date>` | a ★ gate the user explicitly approved |
 | `skipped: <reason>` | the user agreed to skip it |
 
 **One todo per turn.** Run the todo in `nextTodo`, update state.md, then stop and wait. `next` runs the next one; `proceed to <id>` runs that one if every todo before it is finished; `status` gives four lines (stage, last todo and result, next todo and where it runs, the flow's key count). `run <id> to <id>` grants a batch of non-gate todos: see subagents.md.
 
-**★ Gates** stop for an explicit "approved" (or "yes, approved"). Anything else (questions, "looks fine?", "ok next") is not approval: answer it and ask again. A gate whose artifact changed after approval goes back to `done` and needs approving again.
+**★ Gates** stop for an explicit "approved" (or "yes, approved"). Anything else ("looks good", "go ahead", "ok next", a question) is not approval: answer it and ask again. A gate whose artifact changed after approval goes back to `done` and needs approving again. The checker fails if any later todo is finished while a gate before it is not approved.
+
+**Stage.** After each todo, this chat sets `stage:` to the stage the flow skill lists for the next todo (the checker warns when they disagree).
+
+**`next` in a fresh chat.** A bare `next` carries no flow. Read `flow:` from the open state.md (several open → ask which) and load that flow's skill; never assume TDD.
 
 Variable todos (refactor steps, spike experiments, extra fix steps) are added to the queue at the gate that plans them, with ids `<prefix>-NN-<slug>`, and nowhere else.
 
@@ -67,7 +71,11 @@ Next:    <todo id> · runs in: <this chat | subagent name> — reply "next"<, or
 
 ## Commits
 
-Only when the user says `commit`. Feature branch first if on the default branch. Stage exactly the files in the RESULT `files:` line, never `git add -A`. Message in the AGENTS.md format with the RESULT block as the body. Record the hash in `commits`. Each flow adds its own limits (a spike never commits to a shared branch; a review never commits at all).
+Only when the user says `commit`. Feature branch first if on the default branch. Stage exactly the files in the RESULT `files:` line, never `git add -A`. Message in the AGENTS.md format with the RESULT block as the body. Record the hash in `commits`. Each flow adds its own limits: a refactor commits every step (so a step can be undone alone); a spike commits only on `spike/<ID>` with `git -C <worktree>`; a review never commits.
+
+## Diffs for reviews
+
+A review of "the change" reads `git diff <base>` (base to the working tree, so uncommitted steps count) plus `git status --porcelain` for untracked files, never only `<base>...HEAD`.
 
 ## Handoff
 

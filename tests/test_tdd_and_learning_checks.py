@@ -34,11 +34,11 @@ def test_repo_mismatch_is_an_error(git_repo):
     assert code == 1 and "fix repo: before any subagent runs" in out
 
 
-def test_repo_placeholder_warns(git_repo):
+def test_repo_placeholder_is_an_error(git_repo):
     d = ticket(git_repo)
     write(d / "01-contract.md", "# Contract\n")
     code, out = py(TDD_CHECK, str(d))
-    assert code == 0 and "has no repo: line" in out
+    assert code == 1 and "has no repo: line" in out
 
 
 def test_missing_contract_at_contract_stage(git_repo):
@@ -114,3 +114,36 @@ def test_learning_errors(store, git_repo, mutate, must):
     f = write(store / "rounding-per-line.md", mutate(GOOD))
     code, out = py(LEARNING_CHECK, str(f), "--root", str(git_repo))
     assert code == 1 and must in out, out
+
+
+def gated_ticket(git_repo, stage, approved):
+    d = ticket(git_repo, f"repo: {git_repo}")
+    text = (d / "state.md").read_text().replace("stage: contract ", f"stage: {stage} ")
+    for g in approved:
+        text = text.replace(f"  {g}: pending", f"  {g}: approved 2026-12-13")
+    (d / "state.md").write_text(text)
+    return d
+
+
+@pytest.mark.parametrize("stage,approved,must", [
+    ("locked", ["p05"], "gate p06 is not approved"),
+    ("scaffolding", ["p05", "p06"], "gate p08 is not approved"),
+    ("implementing", ["p05", "p06", "p08", "p10"], "gate p11 is not approved"),
+    ("done", ["p05", "p06", "p08", "p10", "p11"], "gate p17 is not approved"),
+])
+def test_tdd_gates_are_enforced(git_repo, stage, approved, must):
+    code, out = py(TDD_CHECK, str(gated_ticket(git_repo, stage, approved)))
+    assert code == 1 and must in out, out
+
+
+def test_tdd_gates_approved_pass_the_gate_check(git_repo):
+    code, out = py(TDD_CHECK, str(gated_ticket(git_repo, "locked", ["p05", "p06"])))
+    assert "is not approved" not in out, out
+
+
+def test_tdd_old_state_without_gates_warns(git_repo):
+    d = git_repo / "docs" / "tdd" / "OLD-1"
+    write(d / "state.md", f"```yaml\nrepo: {git_repo}\nstage: contract\nnextTodo: p02-recon\n```\n")
+    write(d / "01-contract.md", "x\n")
+    code, out = py(TDD_CHECK, str(d))
+    assert code == 0 and "no gates: block" in out, out

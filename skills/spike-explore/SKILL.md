@@ -44,6 +44,8 @@ Already started (`docs/spike/<ID>/state.md` exists, or the user says `next` or `
    | 5 | s95-learnings | | orch-curator | pending |
    | 6 | s99-dispose | | this chat | pending |
 
+   Stages (set `stage:` to the stage of `nextTodo`): s01 `question` · s02 `prior-art` · s03 `design` · experiments `experimenting` · s90 `findings` · s95, s99 `learnings` · all finished `done`.
+
 4. Run s01.
 
 ## Todos

@@ -13,65 +13,70 @@ import os
 import re
 import sys
 
-# Per flow: stages in order, fixed todos -> (artifact or None, gate), and the
-# fixed todo after which variable <prefix>-NN-<slug> todos may appear.
+# Per flow: stages in order; fixed todos -> (artifact or None, gate, stage while it is next);
+# the fixed todo after which variable <prefix>-NN-<slug> todos may appear, and their stage.
 FLOWS = {
     "refactor": {
         "stages": ["goal", "recon", "safety-net", "planning", "refactoring", "review", "learnings", "done"],
         "todos": {
-            "r01-goal": ("01-goal.md", True),
-            "r02-recon": ("02-recon.md", False),
-            "r03-baseline": ("03-safety-net.md", False),
-            "r04-safety-net": ("03-safety-net.md", False),
-            "r05-net-gate": ("03-safety-net.md", True),
-            "r06-plan": ("04-plan.md", True),
-            "r90-equivalence": ("05-review.md", False),
-            "r91-verify": ("05-review.md", True),
-            "r95-learnings": (None, False),
-            "r99-close": ("06-summary.md", False),
+            "r01-goal": ("01-goal.md", True, "goal"),
+            "r02-recon": ("02-recon.md", False, "recon"),
+            "r03-baseline": ("03-safety-net.md", False, "safety-net"),
+            "r04-safety-net": ("03-safety-net.md", False, "safety-net"),
+            "r05-net-gate": ("03-safety-net.md", True, "safety-net"),
+            "r06-plan": ("04-plan.md", True, "planning"),
+            "r90-equivalence": ("05-review.md", False, "review"),
+            "r91-verify": ("05-review.md", True, "review"),
+            "r95-learnings": (None, False, "learnings"),
+            "r99-close": ("06-summary.md", False, "learnings"),
         },
         "variable_after": "r06-plan",
+        "variable_end": "r99-close",      # steps, review-fix steps and drop-pins sit anywhere before the close
+        "variable_stage": "refactoring",
     },
     "spike": {
         "stages": ["question", "prior-art", "design", "experimenting", "findings", "learnings", "done"],
         "todos": {
-            "s01-question": ("01-question.md", True),
-            "s02-prior-art": ("02-prior-art.md", False),
-            "s03-experiments": ("03-experiments.md", True),
-            "s90-findings": ("04-findings.md", True),
-            "s95-learnings": (None, False),
-            "s99-dispose": (None, False),
+            "s01-question": ("01-question.md", True, "question"),
+            "s02-prior-art": ("02-prior-art.md", False, "prior-art"),
+            "s03-experiments": ("03-experiments.md", True, "design"),
+            "s90-findings": ("04-findings.md", True, "findings"),
+            "s95-learnings": (None, False, "learnings"),
+            "s99-dispose": (None, False, "learnings"),
         },
         "variable_after": "s03-experiments",
+        "variable_stage": "experimenting",
     },
     "review": {
         "stages": ["context", "recon", "build", "review", "comments", "post", "learnings", "done"],
         "todos": {
-            "v01-context": ("01-context.md", False),
-            "v02-recon": ("02-recon.md", False),
-            "v03-build": ("03-build.md", False),
-            "v04-review": ("04-findings.md", False),
-            "v05-comments": ("05-comments.md", True),
-            "v06-post": ("05-comments.md", True),
-            "v95-learnings": (None, False),
-            "v99-close": (None, False),
+            "v01-context": ("01-context.md", False, "context"),
+            "v02-recon": ("02-recon.md", False, "recon"),
+            "v03-build": ("03-build.md", False, "build"),
+            "v04-review": ("04-findings.md", False, "review"),
+            "v05-comments": ("05-comments.md", True, "comments"),
+            "v06-post": ("05-comments.md", True, "post"),
+            "v95-learnings": (None, False, "learnings"),
+            "v99-close": (None, False, "learnings"),
         },
         "variable_after": None,
+        "variable_stage": None,
     },
     "incident": {
         "stages": ["triage", "evidence", "mitigation", "stabilized", "root-cause", "fix", "postmortem", "learnings", "done"],
         "todos": {
-            "i01-triage": ("01-incident.md", False),
-            "i02-evidence": ("02-evidence.md", False),
-            "i03-mitigate": ("03-mitigation.md", True),
-            "i04-stabilized": ("03-mitigation.md", False),
-            "i05-root-cause": ("04-root-cause.md", False),
-            "i06-fix": (None, False),
-            "i07-postmortem": ("05-postmortem.md", True),
-            "i95-learnings": (None, False),
-            "i99-close": (None, False),
+            "i01-triage": ("01-incident.md", False, "triage"),
+            "i02-evidence": ("02-evidence.md", False, "evidence"),
+            "i03-mitigate": ("03-mitigation.md", True, "mitigation"),
+            "i04-stabilized": ("03-mitigation.md", False, "stabilized"),
+            "i05-root-cause": ("04-root-cause.md", False, "root-cause"),
+            "i06-fix": (None, False, "fix"),
+            "i07-postmortem": ("05-postmortem.md", True, "postmortem"),
+            "i95-learnings": (None, False, "learnings"),
+            "i99-close": (None, False, "learnings"),
         },
         "variable_after": "i03-mitigate",
+        "variable_stage": "mitigation",
     },
 }
 FINISHED = ("done", "approved", "skipped")
@@ -204,7 +209,7 @@ def main(argv):
         err(f"duplicate todo ids in the queue: {', '.join(dup)}")
     prefix = st.get("prefix", "px")
     var_re = re.compile(rf"^{re.escape(prefix)}-\d{{2,}}-[a-z0-9-]+$")
-    for todo_id, (_, gate) in spec["todos"].items():
+    for todo_id, (_, gate, _) in spec["todos"].items():
         if todo_id not in ids:
             err(f"fixed todo {todo_id} missing from the queue")
         elif gate and not next(q for q in queue if q["id"] == todo_id)["gate"]:
@@ -214,13 +219,16 @@ def main(argv):
             err(f"todo id '{q['id']}' is neither a fixed {flow} todo nor '{prefix}-NN-<slug>'")
         if status_word(q["status"]) not in ("pending", "blocked", "done", "approved", "skipped"):
             err(f"{q['id']}: status '{q['status']}' is not pending | blocked | done | approved | skipped: <reason>")
-        if status_word(q["status"]) == "approved" and not q["gate"]:
+        if status_word(q["status"]) == "approved" and not q["gate"]:  # harmless, but say so
             warn(f"{q['id']} is 'approved' but is not a gate; use 'done'")
     # variable todos sit after their planning gate and before the next fixed todo
     if spec["variable_after"] and spec["variable_after"] in ids:
         start = ids.index(spec["variable_after"])
         later_fixed = [i for i, x in enumerate(ids) if x in spec["todos"] and i > start]
-        end = later_fixed[0] if later_fixed else len(ids)
+        if spec.get("variable_end") in ids:
+            end = ids.index(spec["variable_end"])
+        else:
+            end = later_fixed[0] if later_fixed else len(ids)
         for i, x in enumerate(ids):
             if var_re.match(x) and not (start < i < end):
                 err(f"{x} is outside its block (after {spec['variable_after']}, before {ids[end] if end < len(ids) else 'the end'})")
@@ -229,14 +237,20 @@ def main(argv):
     if fixed_pos != sorted(fixed_pos):
         err("fixed todos are out of order: " + ", ".join(t for t in spec["todos"] if t in ids))
 
-    # order and gates
-    first_open = next((i for i, q in enumerate(queue) if status_word(q["status"]) not in FINISHED), None)
+    # order and gates: a gate is finished only when approved (or skipped); "done" means waiting for approval
+    def finished(q):
+        w = status_word(q["status"])
+        return w in ("approved", "skipped") if q["gate"] else w in FINISHED
+    first_open = next((i for i, q in enumerate(queue) if not finished(q)), None)
     for i, q in enumerate(queue):
         s = status_word(q["status"])
-        if first_open is not None and i > first_open and s in FINISHED and s != "skipped":
-            err(f"{q['id']} is {s} but an earlier todo ({queue[first_open]['id']}) is not finished — one todo at a time, in order")
-        if q["gate"] and s == "done" and first_open is not None and i < first_open:
-            err(f"gate {q['id']} is 'done' but not 'approved' — later work started without an explicit approval")
+        if first_open is None or i <= first_open or s not in ("done", "approved"):
+            continue
+        blocker = queue[first_open]
+        if blocker["gate"]:
+            err(f"{q['id']} is {s} but gate {blocker['id']} is not approved — work went past a gate without an explicit approval")
+        else:
+            err(f"{q['id']} is {s} but an earlier todo ({blocker['id']}) is not finished — one todo at a time, in order")
     expected_next = queue[first_open]["id"] if first_open is not None else "none"
     nxt = st.get("nextTodo", "")
     if first_open is None:
@@ -247,7 +261,17 @@ def main(argv):
     elif nxt != expected_next:
         err(f"nextTodo is '{nxt}' but the first unfinished todo in the queue is '{expected_next}'")
     else:
-        ok(f"queue consistent: {sum(1 for q in queue if status_word(q['status']) in FINISHED)}/{len(queue)} finished")
+        if expected_next in spec["todos"]:
+            want = spec["todos"][expected_next][2]
+        else:  # a numbered step: planned steps have the flow's step stage; a fix added after a later fixed todo has none
+            pos = ids.index(expected_next)
+            after_fixed = [t for t in spec["todos"] if t in ids and ids.index(t) < pos]
+            want = spec["variable_stage"] if after_fixed and after_fixed[-1] == spec["variable_after"] else None
+        if want and stage != want:
+            warn(f"stage is '{stage}' but the next todo {expected_next} belongs to stage '{want}' — set stage: {want}")
+        waiting = queue[first_open]["gate"] and status_word(queue[first_open]["status"]) == "done"
+        ok(f"queue consistent: {sum(1 for q in queue if finished(q))}/{len(queue)} finished"
+           + (f" · gate {expected_next} is waiting for an explicit approval" if waiting else ""))
     if st.get("batch", "none") not in ("none", "") and first_open is not None and queue[first_open]["gate"]:
         err(f"batch '{st.get('batch')}' is set but the next todo {expected_next} is a gate — batches stop at gates")
 
@@ -257,7 +281,7 @@ def main(argv):
         s = status_word(q["status"])
         if s not in ("done", "approved"):
             continue
-        art = spec["todos"].get(q["id"], (None, False))[0]
+        art = spec["todos"].get(q["id"], (None, False, None))[0]
         if art and not os.path.isfile(os.path.join(wdir, art)):
             err(f"{q['id']} is {s} but {art} is missing")
         if q["id"] not in history:

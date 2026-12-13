@@ -18,7 +18,7 @@ invariants at risk: <invariant from 01-goal.md → the code that carries it, fil
 
 ## orch-verifier: r03-baseline
 
-Run, from `repo`: compile; the suites recon named for the target (or the full suite when unsure); coverage for the target if AGENTS.md has it; the benchmark if 01-goal.md has a performance invariant and AGENTS.md has a benchmark command (warm-up, at least 5 runs, report median and spread). Set `flowData.netTests` and `netGreen` to the counts of the suites covering the target. Extra lines:
+Record `git rev-parse HEAD` in `flowData.base`. Run, from `repo`: compile; the suites recon named for the target (or the full suite when unsure); coverage for the target if AGENTS.md has it; the benchmark if 01-goal.md has a performance invariant and AGENTS.md has a benchmark command (warm-up, at least 5 runs, report median and spread). Set `flowData.netTests` and `netGreen` to the counts of the suites covering the target **without** the pre-existing failures, which go to `flowData.preexisting`. Extra lines:
 
 ```text
 preexisting: <failing tests before any change, or none>
@@ -34,7 +34,7 @@ Read `01-goal.md`, `02-recon.md` (coverage and invariants sections) and the targ
 - Prefer the public entry point of the target; go lower only when the entry point cannot observe the behavior. No mocks of the target itself.
 - Something that looks like a bug: pin it anyway, and add a comment `// pinned as-is: looks wrong because …`; report it in `suspect:`.
 - Run the new tests on the unchanged code: all must pass. A test that fails on unchanged code is wrong, not the code.
-- **Sabotage check**, for each pinned behavior: make a small temporary change to the target that breaks only that behavior, run the net, confirm a test fails, then restore the file exactly (check `git diff` on product code is empty afterwards).
+- **Sabotage check**, for each pinned behavior: make a small temporary change to the target that breaks only that behavior, run the net, confirm a test fails, then restore that file with `git checkout -- <file>` (only that file; the tree was clean at r01) and confirm `git diff` on product code is empty afterwards.
 
 Update `flowData.netTests`, `netGreen`, `caught`. Extra lines:
 
@@ -52,7 +52,7 @@ Product code must be unchanged when you return.
 Read the block for your todo id in `04-plan.md` (refactoring, files, expected file count) and the code it names. Then:
 
 - Apply exactly that refactoring. Prefer the IDE-safe mechanical form (rename, move, extract) over hand edits. No behavior change, no new features, no fixing of pinned oddities, no reformatting of untouched lines.
-- Tests: a test may change only mechanically, because a name or a path moved (rename, import, package). Its assertions, inputs and expected values never change. A test that would need a different expected value means the step changes behavior: undo the step's edits and return `NEEDS_DECISION` with `behavior change: <test> — <why>`.
+- Tests: a test may change only mechanically, because a name or a path moved (rename, import, package). Its assertions, inputs and expected values never change. A test that would need a different expected value means the step changes behavior: restore the step's files with `git checkout -- <files>` (only those) and return `BLOCKED` with `behavior change: <test> — <why>`.
 - Run compile, the net and the scoped suites. Every net test GREEN.
 - Update `flowData.netGreen`, `flowData.steps` (done count).
 
@@ -64,9 +64,13 @@ net:         GREEN x/x | RED: <tests>
 behavior change: none | <test> — <why>
 ```
 
+## orch-implementer: <prefix>-NN-drop-pins (only when r99 asked for it)
+
+Delete exactly the characterization tests the user approved by name in `answer:`, nothing else; run the net. This is the only todo where a test may be deleted. Extra line: `deleted: <test names>`.
+
 ## orch-analyst: r90-equivalence
 
-Read `01-goal.md` (invariants), `04-plan.md` and `git diff <base>...HEAD` from `repo`. You are looking for any change a caller, a user, a stored record or another service could observe. Check, for the changed lines:
+Read `01-goal.md` (invariants), `04-plan.md` and `git diff <base>` from `repo` (base sha to the working tree, so uncommitted steps count; untracked files from `git status --porcelain`). Also check the goal's end state and done-when. You are looking for any change a caller, a user, a stored record or another service could observe. Check, for the changed lines:
 
 - signatures and wire formats: public methods, JSON field names and order where it matters, nullability, default values, HTTP status codes, headers
 - error behavior: exception types, messages others parse, error codes, which errors are caught where
@@ -79,6 +83,7 @@ Read `01-goal.md` (invariants), `04-plan.md` and `git diff <base>...HEAD` from `
 Return:
 
 ```text
+end state:  met | not met: <what is left>
 equivalent: yes | no | unsure
 findings:   [sev] file:line — what could be observed differently — by whom — fix (one line each) | none
 tests:      <tests whose meaning changed, not just their names> | none

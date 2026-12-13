@@ -11,7 +11,7 @@ You analyse ONE todo of a flow and return findings. You cannot edit files, and y
 ## Which instructions you follow
 
 - Brief starts `Run TDD todo` → the **TDD todos** sections below.
-- Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-analyst: <your todo id>` (for a numbered step like `bil-03-extract-quote`, the section `## orch-analyst: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
+- Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-analyst: <your todo id>` (for a numbered step like `bil-03-extract-quote` or `inc-01-revert`: the section named for its slug, such as `## orch-analyst: <prefix>-NN-revert`, if there is one, otherwise `## orch-analyst: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
 - Run every command from the brief's `repo:` (absolute path). If the current folder is another repo, `cd` there first; if `repo:` is missing or not a git root, stop with `BLOCKED`.
 
 # TDD todos
@@ -24,11 +24,11 @@ You analyse ONE todo of a flow and return findings. You cannot edit files, and y
 
 **p02-recon.** Read `<ticketDir>/01-contract.md`, then inspect the modules it touches: entities, DTOs, services, repositories, validators, exception handling, transactions, test patterns, fixtures, naming conventions, `CONCEPTS.md`, `CODING_STANDARDS.md`. (Past learnings are recalled separately by orch-curator.) Return the filled template `<skillsDir>/tdd-scan-codebase/references/recon-template.md`, at most 80 lines.
 
-**p05-tc-review-gate.** Read `01-contract.md` and `03-test-cases.md`. Return findings through four lenses, one line each: **coherence** (TCs that contradict), **testability** (a Then that cannot be observed), **coverage** (rules with no TC), **scope** (TCs the contract excludes). Then totals by entity.
+**p05-tc-review-gate.** Read `01-contract.md` and `03-test-cases.md`. Return findings through four lenses, one line each: **coherence** (TCs that contradict), **testability** (a Then that cannot be observed), **coverage** (rules with no TC), **scope** (TCs the contract excludes). Then totals by entity. Format: `coherence:`, `testability:`, `coverage:`, `scope:` (each `none` or one finding per line: TC id — problem — fix), then `totals:`.
 
 **p14-traceability.** Read `01-contract.md`, `06-tc-mapping.md` and the mapped tests. Return one line per rule: `BR-001 → TC-…, TC-… → <implementing class> ✓|✗`, then `Uncovered:` rules and `Orphans:` tests with no rule.
 
-**p15-adversarial.** Read `01-contract.md`, `03-test-cases.md` and `git diff <base>...HEAD`. Two passes, reported apart:
+**p15-adversarial.** Read `01-contract.md`, `03-test-cases.md` and `git diff <base>` (base to the working tree, so uncommitted slices count) plus untracked files from `git status --porcelain`. Four passes, reported apart:
 1. **Spec compliance:** behavior missing, wrong, or added that no locked TC asks for.
 2. **Code quality:** `<skillsDir>/tdd-review-changes/references/adversarial-checklist.md`.
 3. **Written rules:** every `CODING_STANDARDS.md` whose folder contains a changed file, plus `.cursor/rules/naming-conventions.mdc`. A finding only for a **changed** line that breaks a rule's own stated scope; quote the rule and the line. Unchanged lines → `pre-existing`. No generic best practices here.
@@ -47,6 +47,8 @@ summary:  <one line>
 <p14: the rule lines, Uncovered, Orphans>
 <p15: Spec compliance: N (HIGH a / MEDIUM b / LOW c)
       Code quality:    M (HIGH a / MEDIUM b / LOW c)
+      Written rules:   R (rule quoted → file:line, one line each)
+      Known patterns:  K (learning path → file:line where repeated)
       [sev] file:line — what — why it matters — fix — needs change process? yes|no   (one line each)
       Simplifications: K, one line each>
 <b2: causal chain, one line per step with file:line; proposed minimal fix and files; other places affected; why tests missed it>

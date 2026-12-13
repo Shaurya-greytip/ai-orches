@@ -16,7 +16,7 @@ Start every reply with `━━ TDD · <TICKET> · Stage 10/10 Verify and close �
 1. Brief for `p17-quality-gate`. It runs the tests, then `qualityGate` (or `build` + `check` when there is none; never substituted when it exists), then mutation testing if AGENTS.md has a command.
 2. Post its results table. Surviving mutants are test gaps: adding tests for them after the lock is a MEDIUM change through tdd-handle-change. Block on the mutation score only if AGENTS.md sets a threshold.
 3. Failures: fix only with user direction, as extra orch-implementer slices; then rerun p17.
-4. STOP. Do not claim done, open a PR, or commit in the same turn as the first gate run. Ask the user to review and whether to commit.
+4. STOP. Do not claim done, open a PR, or commit in the same turn as the first gate run. Ask the user to review; on "approved" set `gates.p17: approved <date>`, then ask whether to commit.
 
 ## p18-changelog (this chat, always last)
 

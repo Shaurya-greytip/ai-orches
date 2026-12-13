@@ -1,6 +1,6 @@
 ---
 name: tdd-run-ticket
-description: Starts, resumes and drives a TDD ticket (JIRA story, SRS or spec) through the up-front flow - contract, locked test cases, slice plan, full test suite, RED baseline, slices, review, close. Use when the user types /tdd-run-ticket, starts a story with TDD, asks for status, or says next or proceed on a ticket in docs/tdd/.
+description: Starts, resumes and drives a TDD ticket (JIRA story, SRS or spec) through the up-front flow - contract, locked test cases, slice plan, full test suite, RED baseline, slices, review, close. Use when the user types /tdd-run-ticket, starts a story with TDD, or continues or asks the status of a ticket whose state.md says flow: tdd.
 ---
 
 # TDD: Run a ticket (orchestrator)
@@ -52,6 +52,8 @@ All test cases (reviewed and locked), the whole slice plan, the complete test su
 
 **Compounding.** Every ticket reads what earlier tickets learned and leaves something behind: recall at p02 (whole ticket), p07 (per slice, as `Known traps`), p15 (against the diff) and bugfix b2; a lesson draft the moment a subagent's belief is corrected; capture at that checkpoint so the guard ships in the same commit; a process retro at p16; refresh now and then. state.md `compound` is the ledger. **Compound Engineering:** [references/compound-engineering.md](references/compound-engineering.md).
 
+**Ticket folder.** `<tdd-docs>` is `docs/tdd`, or `local-docs/tdd` when the AGENTS.md `## AI orchestrator` section says work folders are not committed. Every TDD skill and brief uses it; never hard-code `docs/tdd`.
+
 ## Start a ticket (`/tdd-run-ticket PROJ-123`)
 
 1. Mode check: this step works best in **Plan** mode (switch with the SwitchMode tool if available, otherwise ask for Shift+Tab).
@@ -66,6 +68,10 @@ All test cases (reviewed and locked), the whole slice plan, the complete test su
 2. Run the checker: `python3 "<this skill's folder>/scripts/tdd_check.py" <tdd-docs>/<TICKET>`. An ERROR stops the hand-off; show it.
 3. `status` → four lines: stage, last todo and result, next todo with mode and where it runs, GREEN x/N.
 4. `next` → load the skill that owns the next todo and follow it. If that todo runs in a subagent, the skill tells you which; send the brief, never do it here.
+
+## Extra slices after the plan (review fixes, gate fixes)
+
+Before briefing the implementer, add the slice to `05-plan.md`: a `Todo ID:` block (scope, files, expected GREEN or "none: no TC changes", out of scope, expected file count), a slice-table row and a YAML todo, all with the id `<px>-NN-fix-<slug>` (the next free NN), placed before the todo that found it, which goes back to pending and runs again. Run the checker. Then brief as usual.
 
 ## Requirement changed
 

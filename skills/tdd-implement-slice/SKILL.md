@@ -17,6 +17,7 @@ Start every reply with `━━ TDD · <TICKET> · Stage 6/10 Slices · <slice id
 2. Send the brief to **orch-implementer** (`todo: <slice id>`). It reads only this slice's block, implements it, runs the scoped tests, classifies failures with [references/failure-analysis.md](references/failure-analysis.md), updates state.md and returns the RESULT.
 3. Act on the status:
    - **DONE:** post the RESULT, run the checker, record `applied:` in state.md `compound.applied`. If it has a `lesson:`, capture it now per AGENTS.md `Learning capture:` (orch-capture-learning) so the guard ships in this commit; then ask "Commit this slice?".
+   - **More GREEN than expected** (`expected +E, got +Y`, Y > E): name the extra TCs. If they belong to a later slice, note it in that slice's block (its expected count shrinks) and go on. A TC no slice should have touched yet → orch-analyst checks it passes for the right reason before the commit.
    - **NEEDS_DECISION:** ask the user its question. Requirement doubts go to tdd-handle-change; otherwise resume the same subagent with `answer: <reply>`.
    - **BLOCKED:** show it, suggest the next move, stop.
 4. STOP. Wait for `commit`, `next` or `proceed to <id>`.

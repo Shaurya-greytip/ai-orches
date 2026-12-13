@@ -41,7 +41,7 @@ Writing subagents run one at a time (they share the checkout); read-only ones ma
 | --- | --- | --- |
 | 22 skills | `~/.cursor/skills/ai-orchestrator/` | `install.sh`, once per machine; replaced on re-run |
 | 4 subagents | `~/.cursor/agents/orch-*.md` | `install.sh`; only these four are replaced |
-| Guardrails rule (always on, ~110 words) | `.cursor/rules/orch-guardrails.mdc` | `/orch-setup-repo`; updated when the set changes |
+| Guardrails rule (always on, ~115 words) | `.cursor/rules/orch-guardrails.mdc` | `/orch-setup-repo`; updated when the set changes |
 | Naming rule | `.cursor/rules/naming-conventions.mdc` | `/orch-setup-repo` once, then yours |
 | `## AI orchestrator` section (commands, policies) | `AGENTS.md` | `/orch-setup-repo`; you own it |
 | Shared vocabulary | `CONCEPTS.md` | `/orch-setup-repo`, then captures |
