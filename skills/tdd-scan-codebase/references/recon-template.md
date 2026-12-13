@@ -34,7 +34,7 @@
 | All tests | | |
 | Quality gate | | |
 
-## Relevant learnings (from tdd-curator recall)
+## Relevant learnings (from orch-curator recall)
 
 <!-- path · insight · which part of this ticket it applies to; or "nothing recorded yet" -->
 -

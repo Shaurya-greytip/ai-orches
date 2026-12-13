@@ -7,23 +7,23 @@ The main chat is the **orchestrator**. It holds state.md, the gates and the conv
 | Todo | Runs in | Why |
 | --- | --- | --- |
 | p01 contract, p03–p06 test cases and lock, p07–p08 plan, p16 learnings, p18 changelog | main chat | need dialogue and approvals; small files |
-| p02 recon | **tdd-analyst** (read-only) + **tdd-curator** recall, in parallel | reads lots of code and past learnings; main writes 02-recon.md from both RESULTs |
-| `<px>-00-preflight` | **tdd-verifier** | runs the suite |
-| scaffold todos, p09 test suite (or per-entity suite todos), p10 TC mapping | **tdd-implementer** | writes code and tests |
-| p11 RED baseline | **tdd-verifier** | runs and classifies; structural fixes only |
-| every behavior slice | **tdd-implementer** | writes code, runs scoped tests |
-| p12 OpenAPI (after the user said yes) | **tdd-implementer** | writes annotations |
-| p13 regression | **tdd-verifier** | big test output |
-| p14 traceability | **tdd-analyst** (read-only) | |
-| p15 hostile review | **tdd-curator** recall first, then **tdd-analyst** with `known:` the recalled paths | fresh context, cannot "quietly fix"; checks the diff against recorded mistakes and written rules |
-| every lesson checkpoint, p16 | **tdd-curator** capture, one lesson per call | turns a corrected belief into a check, standard, concept or learning |
-| `/tdd-refresh-learnings` | **tdd-curator** refresh | keeps the store accurate and worth reading |
-| p17 quality gate | **tdd-verifier** | big output |
-| bugfix b1 repro, b3 fix | **tdd-implementer** | |
-| bugfix b2 root cause | **tdd-curator** recall (symptoms), then **tdd-analyst** (or the main chat in Debug mode for hard, intermittent bugs) | |
-| bugfix b4 close | **tdd-verifier** | |
+| p02 recon | **orch-analyst** (read-only) + **orch-curator** recall, in parallel | reads lots of code and past learnings; main writes 02-recon.md from both RESULTs |
+| `<px>-00-preflight` | **orch-verifier** | runs the suite |
+| scaffold todos, p09 test suite (or per-entity suite todos), p10 TC mapping | **orch-implementer** | writes code and tests |
+| p11 RED baseline | **orch-verifier** | runs and classifies; structural fixes only |
+| every behavior slice | **orch-implementer** | writes code, runs scoped tests |
+| p12 OpenAPI (after the user said yes) | **orch-implementer** | writes annotations |
+| p13 regression | **orch-verifier** | big test output |
+| p14 traceability | **orch-analyst** (read-only) | |
+| p15 hostile review | **orch-curator** recall first, then **orch-analyst** with `known:` the recalled paths | fresh context, cannot "quietly fix"; checks the diff against recorded mistakes and written rules |
+| every lesson checkpoint, p16 | **orch-curator** capture, one lesson per call | turns a corrected belief into a check, standard, concept or learning |
+| `/orch-refresh-learnings` | **orch-curator** refresh | keeps the store accurate and worth reading |
+| p17 quality gate | **orch-verifier** | big output |
+| bugfix b1 repro, b3 fix | **orch-implementer** | |
+| bugfix b2 root cause | **orch-curator** recall (symptoms), then **orch-analyst** (or the main chat in Debug mode for hard, intermittent bugs) | |
+| bugfix b4 close | **orch-verifier** | |
 
-Run writing subagents **one at a time, in the foreground**: they share the checkout, and two at once can overwrite each other's edits. Read-only calls (tdd-analyst, tdd-curator recall) may run in parallel in one message.
+Run writing subagents **one at a time, in the foreground**: they share the checkout, and two at once can overwrite each other's edits. Read-only calls (orch-analyst, orch-curator recall) may run in parallel in one message.
 
 ## The brief (the whole prompt you send)
 
@@ -31,8 +31,9 @@ Subagents start with no chat history, so the brief names everything, and nothing
 
 ```text
 Run TDD todo <todo id> for ticket <TICKET>.
-ticketDir: <tdd-docs>/<TICKET>
-skillsDir: <absolute path of the folder holding the tdd-* skills>
+repo: <absolute repo root, from state.md>
+ticketDir: <absolute path of tdd-docs>/<TICKET>
+skillsDir: <absolute path of the ai-orchestrator skills folder>
 <only if needed: base: <branch> | scope: <tests> | answer: <the user's reply to your question>>
 Follow your instructions and return only the RESULT block.
 ```
@@ -41,9 +42,9 @@ Do not paste plan text, test cases, code or earlier results into the brief; the 
 
 ## How to call
 
-Use the Task tool with `subagent_type` = `tdd-implementer`, `tdd-verifier`, `tdd-analyst` or `tdd-curator` (curator briefs: tdd-recall-learnings, tdd-capture-learning, tdd-refresh-learnings).
+Use the Task tool with `subagent_type` = `orch-implementer`, `orch-verifier`, `orch-analyst` or `orch-curator` (curator briefs: orch-recall-learnings, orch-capture-learning, orch-refresh-learnings).
 
-**If that type is not available** (a known Cursor issue, or the agents were not installed): use the `generalPurpose` subagent and start the brief with `First read .cursor/agents/<name>.md (or ~/.cursor/agents/<name>.md) and follow it exactly.` Tell the user once that `/tdd-setup-repo` can fix the install.
+**If that type is not available** (a known Cursor issue, or the agents were not installed): use the `generalPurpose` subagent and start the brief with `First read ~/.cursor/agents/<name>.md (or .cursor/agents/<name>.md in the repo) and follow it exactly.` Tell the user once that `/orch-setup-repo` can fix the install.
 
 **If the Task tool is not available at all** (Ask or Plan mode): do not do the work here. Say `This step runs in a subagent and needs Agent mode. Press Shift+Tab to switch to Agent, then reply "next".` and stop.
 
@@ -51,15 +52,15 @@ Use the Task tool with `subagent_type` = `tdd-implementer`, `tdd-verifier`, `tdd
 
 | status | Do |
 | --- | --- |
-| DONE | Post the RESULT block between the stage header and the footer. Run the checker. Record `applied:` paths in state.md `compound.applied`. If there is a `lesson:`, capture it per AGENTS.md `Learning capture:` (tdd-capture-learning) **before** asking "Commit this?", so the guard ships with the change. Stop. |
+| DONE | Post the RESULT block between the stage header and the footer. Run the checker. Record `applied:` paths in state.md `compound.applied`. If there is a `lesson:`, capture it per AGENTS.md `Learning capture:` (orch-capture-learning) **before** asking "Commit this?", so the guard ships with the change. Stop. |
 | NEEDS_DECISION | Show the question to the user. Save the subagent's agent id in state.md `lastRun`. When the user answers, **resume that subagent** with the id and `answer: <reply>` so it keeps its context. |
 | BLOCKED or FAILED | Show it. Suggest the next move (fix slice, tdd-handle-change, environment fix). Stop. |
 
-Do not open the files the subagent changed to "double-check" them in the main chat; that defeats the point. The user reviews the diff in Cursor's Source Control or Review panel. If something looks wrong, delegate a check to tdd-analyst.
+Do not open the files the subagent changed to "double-check" them in the main chat; that defeats the point. The user reviews the diff in Cursor's Source Control or Review panel. If something looks wrong, delegate a check to orch-analyst.
 
 ## Lessons from read-only subagents
 
-tdd-analyst cannot write files. When its RESULT has a `lesson:`, write that compact draft to `<ticketDir>/lessons/<NN-slug>.md` (template: tdd-capture-learning `references/lesson-draft-template.md`), add it to `compound.lessons`, then capture it like any other.
+orch-analyst cannot write files. When its RESULT has a `lesson:`, write that compact draft to `<ticketDir>/lessons/<NN-slug>.md` (template: orch-capture-learning `references/lesson-draft-template.md`), add it to `compound.lessons`, then capture it like any other.
 
 ## Commits (main chat, only when the user says commit)
 
@@ -71,4 +72,4 @@ When the user says `run <id> to <id>` (optionally "commit each"), record it in s
 
 ## When the main chat grows long anyway
 
-After about 10 slices, or when replies slow down, run `/tdd-handoff-session <TICKET>` and continue in a new chat with the resume command.
+After about 10 slices, or when replies slow down, run `/orch-handoff-session <TICKET>` and continue in a new chat with the resume command.

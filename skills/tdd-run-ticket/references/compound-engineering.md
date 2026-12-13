@@ -6,10 +6,10 @@ Compounding has four parts: **recall** (put past lessons in front of the next pi
 
 | Part | CE on its own | Inside a TDD ticket |
 | --- | --- | --- |
-| Recall | Only inside `ce-plan`, `ce-ideate` and `ce-code-review` (their learnings researcher). No standalone skill. | `ce-plan` is banned on TDD tickets, so CE's recall would never run. **tdd-recall-learnings** does it at p02, p07 (per slice, as Known traps), p15 and bugfix b2. |
+| Recall | Only inside `ce-plan`, `ce-ideate` and `ce-code-review` (their learnings researcher). No standalone skill. | `ce-plan` is banned on TDD tickets, so CE's recall would never run. **orch-recall-learnings** does it at p02, p07 (per slice, as Known traps), p15 and bugfix b2. |
 | Capture | `ce-compound` at the end of a solved problem, from the session's conversation | Subagents write a **lesson draft** the moment a belief is corrected (their context is gone once they return), and the draft is captured at that checkpoint. With CE enabled the capture **uses `ce-compound`**; without it, the curator's own version. |
 | Enforce | `ce-code-review` grades diffs against `CODING_STANDARDS.md` | p15 grades changed lines against `CODING_STANDARDS.md` and the naming rule, and checks the diff against recalled lessons. A repeated lesson escalates to a test or standard. |
-| Refresh | `ce-compound refresh` (the old name `ce-compound-refresh` forwards to it) | **tdd-refresh-learnings**: uses `ce-compound refresh` when CE is enabled, its own rules otherwise. |
+| Refresh | `ce-compound refresh` (the old name `ce-compound-refresh` forwards to it) | **orch-refresh-learnings**: uses `ce-compound refresh` when CE is enabled, its own rules otherwise. |
 | Process | `ce-retro` over agent sessions | p16 process retro from the ticket's state.md history. |
 | Proof | — | state.md `compound` ledger: recalled, applied, lessons, captured, shown in the final summary. |
 
@@ -30,10 +30,10 @@ Compound Engineering (CE) is installed in Cursor with `/add-plugin compound-engi
 | Slice failure, cause unclear (class A/C) | `/ce-debug` → choose **Diagnosis only** | Causal chain with file:line. The fix itself happens in the TDD slice. | Debug / Agent |
 | p15 adversarial review | `/ce-code-review` on the branch diff | Report-only by default, multi-reviewer. Use it as Pass 2 (code quality); Pass 1 (spec compliance against the locked TCs) stays with tdd-review-changes. | Agent (report-only) |
 | p15 simplification proposals | `/ce-simplify-code` (standalone, report first) | Apply accepted items as an extra slice. Never remove or weaken a locked test. | Agent |
-| Any lesson checkpoint, p16 | `/ce-compound` | Same job as tdd-capture-learning, same `docs/solutions/` schema; use one or the other per lesson | Agent |
-| Recall at p02, p15 | `ce-code-review`'s learnings pass | Reads the same store; tdd-recall-learnings covers it without CE | Agent |
-| Now and then | `/ce-compound refresh` | Same job as tdd-refresh-learnings; either works on the shared store | Agent |
-| Handoff | `/ce-handoff` | Alternative to tdd-handoff-session | Agent |
+| Any lesson checkpoint, p16 | `/ce-compound` | Same job as orch-capture-learning, same `docs/solutions/` schema; use one or the other per lesson | Agent |
+| Recall at p02, p15 | `ce-code-review`'s learnings pass | Reads the same store; orch-recall-learnings covers it without CE | Agent |
+| Now and then | `/ce-compound refresh` | Same job as orch-refresh-learnings; either works on the shared store | Agent |
+| Handoff | `/ce-handoff` | Alternative to orch-handoff-session | Agent |
 | After p18, PR requested | `/ce-commit-push-pr` | PR body: paste the TDD final summary (traceability, RED → GREEN, lock stats) | Agent |
 | Explaining code / a message | `/ce-explain`, `/wtf` | Any time | Ask |
 
@@ -48,4 +48,4 @@ Compound Engineering (CE) is installed in Cursor with `/add-plugin compound-engi
 
 ## Turning it on
 
-Set `Compound Engineering: enabled` in the AGENTS.md TDD section (`/tdd-setup-repo` offers it). The guardrails rule already forbids `ce-plan`, `ce-work`, `lfg` and `afg` on TDD tickets, so no extra guard text is needed.
+Set `Compound Engineering: enabled` in the AGENTS.md TDD section (`/orch-setup-repo` offers it). The guardrails rule already forbids `ce-plan`, `ce-work`, `lfg` and `afg` on TDD tickets, so no extra guard text is needed.

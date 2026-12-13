@@ -38,7 +38,7 @@ Output: `05-plan.md`, and the refined Cursor plan todos.
 
 2. **Each slice** uses the fields in [references/slice-todo-format.md](references/slice-todo-format.md): scope, files, purpose, dependencies, expected GREEN, intentionally still RED, out of scope, risk.
 
-3. **Known traps.** Give each slice a `Known traps:` line: the paths from 02-recon "Relevant learnings" that apply to its modules (or `none`). For a slice touching a module p02 did not cover, run a quick recall for it (tdd-recall-learnings). The implementer reads exactly these files and nothing else from the store.
+3. **Known traps.** Give each slice a `Known traps:` line: the paths from 02-recon "Relevant learnings" that apply to its modules (or `none`). For a slice touching a module p02 did not cover, run a quick recall for it (orch-recall-learnings). The implementer reads exactly these files and nothing else from the store.
 
 4. **Every locked TC** appears in the "Expected GREEN" list of exactly one behavior slice. List any TC that has no slice and fix it before presenting.
 

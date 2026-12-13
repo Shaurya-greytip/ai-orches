@@ -4,16 +4,16 @@ Cursor has four modes: **Agent** (full tools, including starting subagents), **A
 
 | Step | Mode | Runs in |
 | --- | --- | --- |
-| `/tdd-help`, `status` | Ask or Agent | this chat |
-| `/tdd-setup-repo` | Agent | this chat |
+| `/orch-help`, `status` | Ask or Agent | this chat |
+| `/orch-setup-repo` | Agent | this chat |
 | New ticket: build the todo queue | **Plan** | this chat |
 | p01, p03–p06 | Agent | this chat |
-| p02 recon | Agent | tdd-analyst |
+| p02 recon | Agent | orch-analyst |
 | p07 slice plan | **Plan** | this chat |
 | p08 plan gate | Agent | this chat |
 | preflight, scaffold, p09–p11, slices, p12–p15, p17 | Agent | subagents |
 | p16, p18 | Agent | this chat |
-| Bugfix b2, hard or intermittent bug | **Debug** (or tdd-analyst from Agent) | this chat / tdd-analyst |
+| Bugfix b2, hard or intermittent bug | **Debug** (or orch-analyst from Agent) | this chat / orch-analyst |
 
 **Subagents need Agent mode.** Ask and Plan mode cannot start them.
 

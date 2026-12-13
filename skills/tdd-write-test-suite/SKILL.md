@@ -5,7 +5,7 @@ description: TDD stage 5 - preflight, scaffold todos, p09-test-suite, p10-tc-map
 
 # TDD Stage 5: Write the test suite and record RED
 
-**Mode: Agent.** Nothing is implemented in this chat: preflight and p11 run in **tdd-verifier**; scaffold todos, p09 and p10 in **tdd-implementer**. One todo per turn. Brief, result handling and commits: tdd-run-ticket `references/subagents.md`.
+**Mode: Agent.** Nothing is implemented in this chat: preflight and p11 run in **orch-verifier**; scaffold todos, p09 and p10 in **orch-implementer**. One todo per turn. Brief, result handling and commits: tdd-run-ticket `references/subagents.md`.
 
 Start every reply with `━━ TDD · <TICKET> · Stage 5/10 Test suite and RED · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
@@ -13,11 +13,11 @@ Start every reply with `━━ TDD · <TICKET> · Stage 5/10 Test suite and RED 
 
 | Todo | Subagent | Returns | Gate |
 | --- | --- | --- | --- |
-| `<px>-00-preflight` | tdd-verifier | build and suite before any change; pre-existing failures | — |
-| `<px>-01-…` scaffold todos | tdd-implementer | structure only, names from the approved Names section | commit? |
-| `p09-test-suite` (or one `<px>-NN-test-suite` per entity) | tdd-implementer | tests for all locked TCs, each tagged with its TC ID, no business logic | commit? |
-| `p10-tc-mapping` ★ | tdd-implementer | `06-tc-mapping.md`, gaps listed | ★ review the mapping |
-| `p11-red-baseline` ★ | tdd-verifier | structural vs behavioral RED, per [references/red-baseline-report.md](references/red-baseline-report.md) | ★ confirm the RED count |
+| `<px>-00-preflight` | orch-verifier | build and suite before any change; pre-existing failures | — |
+| `<px>-01-…` scaffold todos | orch-implementer | structure only, names from the approved Names section | commit? |
+| `p09-test-suite` (or one `<px>-NN-test-suite` per entity) | orch-implementer | tests for all locked TCs, each tagged with its TC ID, no business logic | commit? |
+| `p10-tc-mapping` ★ | orch-implementer | `06-tc-mapping.md`, gaps listed | ★ review the mapping |
+| `p11-red-baseline` ★ | orch-verifier | structural vs behavioral RED, per [references/red-baseline-report.md](references/red-baseline-report.md) | ★ confirm the RED count |
 
 ## p10 gate
 

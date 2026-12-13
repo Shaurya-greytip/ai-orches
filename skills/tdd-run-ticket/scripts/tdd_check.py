@@ -53,6 +53,30 @@ def read(path):
         return None
 
 
+def git_root(path):
+    """Nearest folder at or above path that holds .git (a folder, or a file in a worktree)."""
+    cur = os.path.abspath(path)
+    while True:
+        if os.path.exists(os.path.join(cur, ".git")):
+            return cur
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            return None
+        cur = parent
+
+
+def check_repo(state, tdir):
+    repo = state.get("repo", "")
+    if not repo or repo.startswith("<"):
+        warn("state.md has no repo: line (absolute repo root); with several repos open, commands may run in the wrong one")
+        return
+    root = git_root(tdir)
+    if root and os.path.realpath(repo) != os.path.realpath(root):
+        err(f"state.md repo: {repo} but this ticket folder is in the git repo {root} — fix repo: before any subagent runs")
+    else:
+        ok(f"repo: {repo}")
+
+
 def yaml_blocks(text):
     return re.findall(r"```ya?ml\s*\n(.*?)```", text, flags=re.S)
 
@@ -188,6 +212,7 @@ def main(argv):
         return report()
     state = parse_simple_yaml(blocks[0])
     stage = state.get("stage", "")
+    check_repo(state, tdir)
 
     if state.get("type", "story") == "bugfix":
         bug_stages = ["bug-repro", "bug-root-cause", "bug-fix", "bug-close", "done"]

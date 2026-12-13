@@ -1,0 +1,82 @@
+# Installing ai-orchestrator in Cursor
+
+Two steps: install the set **once per machine**, then set up **each repo** from inside Cursor. About 5 minutes the first time.
+
+## 1. Before you start
+
+| Need | Check |
+| --- | --- |
+| Cursor with Agent Skills and subagents (2.4 or later) | Type `/` in the Agent chat: built-in skills such as `create-skill` appear |
+| python3 | `python3 --version` |
+| git | `git --version` |
+| gh (optional, for `/review-pr`) | `gh auth status` |
+
+Any build tool works: the doctor detects Gradle, Maven, Node, Python and Go commands, and you can fill others in by hand. The TDD flow gets the most help on Gradle (qualityGate, pitest).
+
+## 2. Install once per machine
+
+From the set's folder:
+
+```bash
+./install.sh --dry-run    # shows what would change
+./install.sh
+```
+
+| Puts | Where |
+| --- | --- |
+| 22 skills | `~/.cursor/skills/ai-orchestrator/` (replaced on every run) |
+| 4 subagents | `~/.cursor/agents/orch-implementer.md`, `orch-verifier.md`, `orch-analyst.md`, `orch-curator.md` |
+
+It never touches a repo. It removes the earlier `skills/tdd` set and its `tdd-*` subagents if it finds them, and lists competing TDD skills.
+
+| Option | Does |
+| --- | --- |
+| `--dry-run` | prints every change, changes nothing |
+| `--to-harness <dir>` | puts the set into a harness repo (`<dir>/skills/ai-orchestrator`, `<dir>/agents`); commit it there and run the harness install. A harness that mirrors `~/.cursor/skills` with `rsync --delete` would otherwise remove a separately installed set |
+| `--uninstall [--yes]` | removes the skills folder and the four subagents; repos keep their files |
+| `CURSOR_HOME=<dir> ./install.sh` | installs somewhere other than `~/.cursor` |
+
+## 3. Restart Cursor and check
+
+1. Restart Cursor so it discovers the skills and subagents.
+2. Type `/orch` and `/tdd` in the Agent chat: the skills appear. Cursor Settings should list the four `orch-*` subagents.
+
+## 4. Set up each repo
+
+Open the repo, switch to **Agent** mode (Shift+Tab or Cmd+.), and run:
+
+```text
+/orch-setup-repo
+```
+
+It runs the doctor, then offers each fix and writes it after your yes: the guardrails rule, the `## AI orchestrator` section of AGENTS.md with your build and test commands, CONCEPTS.md, the naming rule, the work-folder choice, the learning capture policy and `docs/solutions/`. With several repos open it asks which one. An old `## TDD workflow` section is migrated, keeping your commands.
+
+**Commit** `.cursor/rules`, `AGENTS.md`, `CONCEPTS.md`, `CODING_STANDARDS.md` and `docs/solutions/` so the whole team works the same way and shares one memory.
+
+## 5. First run
+
+```text
+/orch-help
+```
+
+It tells you which flow fits. Each flow's first reply says what it is about to do and what to type next.
+
+## 6. Optional: Compound Engineering
+
+`/add-plugin compound-engineering`, then `/orch-setup-repo` again. Captures and refreshes then use CE's `ce-compound` engine inside orch-curator. `ce-plan`, `ce-work`, `lfg` and `afg` stay out of every flow (the guardrails rule says so).
+
+## 7. Updating
+
+Pull the new set, `./install.sh`, restart Cursor, then `/orch-setup-repo` in each repo: it updates the guardrails rule when the set's version changed.
+
+## 8. Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Skills or subagents missing under `/` | Re-run `./install.sh` (or the harness install); restart Cursor; `/orch-setup-repo` checks names, folders and duplicate installs |
+| "not a valid subagent_type" | Known Cursor issue: the flows fall back to the general-purpose subagent reading the agent file; restart Cursor |
+| The main chat writes code itself | Say "run it in orch-implementer"; check `~/.cursor/agents/orch-*.md` exist |
+| "This step needs Agent mode" | Subagents only start in Agent mode: Shift+Tab, then `next` |
+| Wrong build or test command | `/orch-setup-repo` re-detects them into AGENTS.md |
+
+More: `/orch-help` → troubleshooting.

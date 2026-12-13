@@ -5,6 +5,8 @@ Keep it short: one history line per finished todo.
 
 ```yaml
 ticket: PROJ-123
+flow: tdd
+repo: <absolute repo root>   # every subagent brief carries it; the checker stops if it is not this ticket's git root
 type: story                # story | bugfix (bugfix uses stages bug-repro | bug-root-cause | bug-fix | bug-close | done)
 title: <short story title>
 source: <JIRA link / SRS section / spec file>
@@ -45,7 +47,7 @@ compound:                  # this ticket's compounding ledger
   recalled: []             # learning paths recall surfaced (p02, p07, p15, b2)
   applied: []              # recalled learnings a RESULT says shaped a change
   lessons: []              # lesson drafts written at the moment of correction (lessons/NN-slug.md)
-  captured: []             # what tdd-curator wrote: checks, standards, concepts, learnings
+  captured: []             # what orch-curator wrote: checks, standards, concepts, learnings
 
 openapi: pending           # pending | implemented | deferred
 qualityGate: pending       # pending | pass | fail

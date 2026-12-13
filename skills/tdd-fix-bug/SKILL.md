@@ -5,7 +5,7 @@ description: Fixes a bug test-first on a lighter path than a story - a failing r
 
 # TDD: Fix a bug
 
-**Mode: Agent** (Debug for a hard root cause). Code and test runs happen in subagents, never in this chat: b1 and b3 in **tdd-implementer**, b2 in **tdd-analyst**, b4 in **tdd-verifier**. Four steps, four turns. Briefs: tdd-run-ticket `references/subagents.md`.
+**Mode: Agent** (Debug for a hard root cause). Code and test runs happen in subagents, never in this chat: b1 and b3 in **orch-implementer**, b2 in **orch-analyst**, b4 in **orch-verifier**. Four steps, four turns. Briefs: tdd-run-ticket `references/subagents.md`.
 
 Start every reply with `━━ TDD · <BUG-ID> · Bugfix <n>/4 · <b1-repro | b2-root-cause | b3-fix | b4-close> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
@@ -15,20 +15,20 @@ Start every reply with `━━ TDD · <BUG-ID> · Bugfix <n>/4 · <b1-repro | b2
 
 ## Start
 
-Create `<tdd-docs>/<BUG-ID>/state.md` from the tdd-run-ticket template with `type: bugfix`, `stage: bug-repro`, `nextTodo: b1-repro`, and `bug.md` with sections Report, Reproduction, Root cause, Fix, Regression. Fill Report: expected vs actual, trigger, issue link. Check `docs/solutions/` for a matching note.
+Create `<tdd-docs>/<BUG-ID>/state.md` from the tdd-run-ticket template with `type: bugfix`, `repo:` the absolute git root, `stage: bug-repro`, `nextTodo: b1-repro`, and `bug.md` with sections Report, Reproduction, Root cause, Fix, Regression. Fill Report: expected vs actual, trigger, issue link. Started from `/incident-respond`: link the incident folder in Report and copy its root cause into bug.md, so b2 starts from that evidence. Check `docs/solutions/` for a matching note.
 
-## b1-repro (tdd-implementer)
+## b1-repro (orch-implementer)
 
 Brief `todo: b1-repro`. It adds a regression test, named with the bug id, where existing tests own that behavior, and runs it. It must fail **for the reported reason**; passing means not reproduced. Write the RESULT into bug.md "Reproduction". STOP.
 
-## b2-root-cause (tdd-analyst, or Debug mode)
+## b2-root-cause (orch-analyst, or Debug mode)
 
-First a tdd-curator recall with `work:` the symptoms and module (a recorded lesson may already explain it). Then brief `todo: b2-root-cause`. It returns the causal chain trigger → symptom with file:line per step, the minimal fix, other affected places, and why tests missed it. For an intermittent or environment bug, offer Cursor's **Debug** mode in this chat instead (remove any temporary logging before b3). Write it into bug.md "Root cause" and ask: **fix now** · **diagnosis only** · **escalate**. With Compound Engineering enabled, `/ce-debug` (Diagnosis only) is an alternative.
+First a orch-curator recall with `work:` the symptoms and module (a recorded lesson may already explain it). Then brief `todo: b2-root-cause`. It returns the causal chain trigger → symptom with file:line per step, the minimal fix, other affected places, and why tests missed it. For an intermittent or environment bug, offer Cursor's **Debug** mode in this chat instead (remove any temporary logging before b3). Write it into bug.md "Root cause" and ask: **fix now** · **diagnosis only** · **escalate**. With Compound Engineering enabled, `/ce-debug` (Diagnosis only) is an alternative.
 
-## b3-fix (tdd-implementer)
+## b3-fix (orch-implementer)
 
 Brief `todo: b3-fix`, `answer:` the agreed fix and scope. It makes the smallest change, runs the regression and related tests, and returns the RESULT. Write bug.md "Fix". If the RESULT has a `lesson:`, capture it now so the guard ships with the fix. Ask "Commit this fix?".
 
-## b4-close (tdd-verifier)
+## b4-close (orch-verifier)
 
-Brief `todo: b4-close`: full suite and quality gate. Write bug.md "Regression", set `stage: done`. Capture every draft in `compound.lessons` (tdd-capture-learning); a bug is almost always a corrected belief. Ask "Commit and close?". A PR only on request.
+Brief `todo: b4-close`: full suite and quality gate. Write bug.md "Regression", set `stage: done`. Capture every draft in `compound.lessons` (orch-capture-learning); a bug is almost always a corrected belief. Ask "Commit and close?". A PR only on request.
