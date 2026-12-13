@@ -1,6 +1,6 @@
 ---
 name: tdd-fix-bug
-description: Fixes a bug test-first on a lighter path than a story - a failing regression test reproduces it, the root cause is proven with file:line evidence, a minimal fix turns it GREEN, then regression and the gate run. Use when the user types /tdd-fix-bug or asks to fix a bug with TDD or test-first.
+description: Fixes a bug test-first on a lighter path than a story - a failing regression test reproduces it, the root cause is proven with file:line evidence, a minimal fix turns it GREEN, then regression and the gate run. Use when the user types /tdd-fix-bug, asks to fix a bug test-first, or asks to fix a reported bug or bug ticket (like BUG-123) where the code gives a wrong result and the expected result is known. Not for typos, small edits or production outages.
 ---
 
 # TDD: Fix a bug

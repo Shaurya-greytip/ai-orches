@@ -1,0 +1,144 @@
+{
+ "1": [
+  "orch-recall-learnings"
+ ],
+ "2": [
+  "none"
+ ],
+ "3": [
+  "review-pr"
+ ],
+ "4": [
+  "review-pr"
+ ],
+ "5": [
+  "spike-explore"
+ ],
+ "6": [
+  "spike-explore"
+ ],
+ "7": [
+  "spike-explore"
+ ],
+ "8": [
+  "incident-respond"
+ ],
+ "9": [
+  "review-pr",
+  "none"
+ ],
+ "10": [
+  "incident-respond"
+ ],
+ "11": [
+  "none"
+ ],
+ "12": [
+  "none",
+  "refactor-code"
+ ],
+ "13": [
+  "tdd-run-ticket"
+ ],
+ "14": [
+  "refactor-code"
+ ],
+ "15": [
+  "tdd-run-ticket"
+ ],
+ "16": [
+  "orch-recall-learnings"
+ ],
+ "17": [
+  "orch-handoff-session"
+ ],
+ "18": [
+  "spike-explore"
+ ],
+ "19": [
+  "orch-refresh-learnings"
+ ],
+ "20": [
+  "none"
+ ],
+ "21": [
+  "refactor-code"
+ ],
+ "22": [
+  "refactor-code"
+ ],
+ "23": [
+  "none"
+ ],
+ "24": [
+  "incident-respond"
+ ],
+ "25": [
+  "tdd-run-ticket"
+ ],
+ "26": [
+  "review-pr"
+ ],
+ "27": [
+  "incident-respond"
+ ],
+ "28": [
+  "tdd-fix-bug"
+ ],
+ "29": [
+  "refactor-code"
+ ],
+ "30": [
+  "none"
+ ],
+ "31": [
+  "none"
+ ],
+ "32": [
+  "spike-explore"
+ ],
+ "33": [
+  "tdd-handle-change"
+ ],
+ "34": [
+  "tdd-run-ticket"
+ ],
+ "35": [
+  "review-pr"
+ ],
+ "36": [
+  "none"
+ ],
+ "37": [
+  "incident-respond",
+  "tdd-fix-bug"
+ ],
+ "38": [
+  "orch-capture-learning"
+ ],
+ "39": [
+  "tdd-handle-change"
+ ],
+ "40": [
+  "none"
+ ],
+ "41": [
+  "tdd-fix-bug"
+ ],
+ "42": [
+  "tdd-fix-bug"
+ ],
+ "43": [
+  "none",
+  "tdd-run-ticket"
+ ],
+ "44": [
+  "orch-refresh-learnings"
+ ],
+ "45": [
+  "refactor-code"
+ ],
+ "46": [
+  "orch-handoff-session"
+ ]
+}
