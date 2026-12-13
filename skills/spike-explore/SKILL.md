@@ -68,7 +68,7 @@ Record `worktree` and `branch` in flowData. Every experiment brief carries `work
 
 **s95-learnings (orch-curator).** Capture what the spike proved or disproved that the next person would otherwise re-investigate (a measured fact, a rejected approach and why): `/orch-capture-learning` sweep. Stop.
 
-**s99-dispose (this chat).** Confirm nothing from `spike/<ID>` was merged or cherry-picked into a shared branch. Ask: **delete** (remove the worktree and branch) or **archive** (tag `spike-archive/<ID>` on the branch tip, then remove the worktree and branch). Run the chosen git commands, record `flowData.disposed`, set `stage: done`. Offer next steps: `/tdd-run-ticket` seeded with the findings, or close.
+**s99-dispose (this chat).** Confirm nothing from `spike/<ID>` was merged or cherry-picked into a shared branch. Show `git -C <worktree> status --short` (experiment code is usually uncommitted). Ask: **delete** (`git worktree remove --force` and delete the branch, only after the user confirms that code can go) or **archive** (commit the worktree's files on `spike/<ID>`, tag `spike-archive/<ID>`, then remove the worktree and branch). Run the chosen git commands, record `flowData.disposed`, set `stage: done`. Offer next steps: `/tdd-run-ticket` seeded with the findings, or close.
 
 ## Rules for this flow
 

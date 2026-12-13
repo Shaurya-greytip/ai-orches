@@ -1,0 +1,10 @@
+---
+description: AI orchestrator guardrails
+alwaysApply: true
+---
+Only while a `docs/<flow>/<ID>/state.md` is in use (tdd, refactor, spike, review, incident):
+- One todo per turn; read state.md first; then stop and wait for "next".
+- This chat never writes product or test code: code, test runs, code reading and learnings go to the orch-* subagents.
+- No commit, push, PR comment or merge unless asked. Never weaken a test. Locked TDD behavior changes only via tdd-handle-change.
+- Refactor never changes behavior. Spike code is never merged. Review never pushes to the author's branch. Incident never runs commands against production.
+- Never claim a result that was not run. Never use ce-plan, ce-work, lfg or afg inside a flow.

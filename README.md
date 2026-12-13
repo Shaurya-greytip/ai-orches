@@ -64,7 +64,9 @@ ai-orchestrator/
 │   ├── tdd-plan-slices/  tdd-write-test-suite/  tdd-implement-slice/  tdd-document-api/
 │   ├── tdd-review-changes/  tdd-verify-and-close/  tdd-handle-change/  tdd-fix-bug/
 │   └── refactor-code/  spike-explore/  review-pr/  incident-respond/
-└── original/                    the original single TDD skill
+├── original/                    the original single TDD skill
+├── tests/                       self-tests (make test) and trigger evals (tests/evals)
+└── examples/billing-dry-run/    a sample repo with the work folders of all six flows
 ```
 
 ## Scripts (all read-only)
@@ -88,4 +90,4 @@ ai-orchestrator/
 | TDD details | `skills/tdd-run-ticket/references/` |
 | A new flow | a skill folder with `SKILL.md`, `references/roles.md`, `references/artifacts.md`; add it to `FLOWS`, the guardrails rule, `orch-help` and this README |
 
-Bump `VERSION`, add a `CHANGELOG.md` line, re-run `./install.sh`, then `/orch-setup-repo` in each repo to pick up a changed rule.
+Run `make test` (and the trigger evals in `tests/evals` when a description changes), bump `VERSION`, add a `CHANGELOG.md` line, re-run `./install.sh`, then `/orch-setup-repo` in each repo to pick up a changed rule.

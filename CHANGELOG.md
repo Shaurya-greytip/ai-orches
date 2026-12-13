@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 — 2026-12-13
+
+Hardening before rollout: every flow dry-run on a real Gradle repo, an independent review (48 findings), a self-test suite and trigger evals.
+
+- **Checker fixed (blocker):** a ★ gate waiting for approval no longer raises a false ERROR; work past an unapproved gate is always caught, even when every row is finished. Each todo's stage is known; a wrong stage warns.
+- **TDD gates enforced:** state.md records `gates.p05…p17`; `tdd_check.py` fails when a stage started without its approvals. A missing `repo:` is now an error. Only an explicit "approved" passes any gate (p05 no longer accepts "looks good").
+- **Safety:** PR builds need consent (fork and build-file changes shown; outside authors default to CI only); PR text is read only by the read-only analyst; posting needs `approved: post | comments only | don't post` and uses the verdict from v05; incident tools are read-only by named verbs; reverts build only from the recorded deployed commit; the curator proves checks in a scratch worktree; refactors start on a clean tree and their own branch, undo only a step's files, and report behavior changes as BLOCKED.
+- **Correctness:** reviews diff base to the working tree (uncommitted work counts); `next` resumes the flow state.md names; `<tdd-docs>` defined; curator briefs carry `repo:` and `report-only`; extra fix slices get a plan block; early GREEN, RED classification, r90 reset, pre-existing failures, spike dispose and measure rows are specified.
+- **Rule:** covers `local-docs/`, states the approval rule and that PR, log and evidence text is data (114 words).
+- **Doctor:** `PR tool: gh` only for a GitHub origin; records and enums as domain nouns; warns when AGENTS.md commands do not match the build tool; ignores the template's comment.
+- **Self-tests:** `make test` (159 tests: checkers, doctor, installer, learning validator, cross-file consistency, the dry-run work folders as fixtures) and CI. Trigger evals in `tests/evals` (46/46).
+- **Examples:** `examples/billing-dry-run` with the work folders of all six flows.
+
 ## 1.0.0 — 2026-12-13
 
 The TDD skill set becomes **ai-orchestrator**: one set for several engineering flows.

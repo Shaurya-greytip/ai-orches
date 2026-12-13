@@ -1,0 +1,3 @@
+PagerDuty 2026-12-13T10:06:00Z [TRIGGERED] billing-api 5xx rate 4.1% (threshold 1%) for 5m
+Deploys today: billing-api v2.31.0 at 2026-12-12T17:40Z (includes BILL-88 "cache customer tiers")
+Customer signups: onboarding service created 214 customers since 2026-12-12T18:00Z
