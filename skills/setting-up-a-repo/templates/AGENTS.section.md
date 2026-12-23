@@ -7,6 +7,7 @@
 - Before changing an area, check what we already learned: `docs/solutions/` (frontmatter: module, tags, problem_type), `CONCEPTS.md`, `CODING_STANDARDS.md`.
 - Learning capture: offer <TODO: offer | auto | end-of-ticket> · Compound Engineering: disabled <TODO: or enabled>
 - Default branch: <TODO: main> · PR tool: <TODO: gh | none>
+- Stack: <TODO: java | other> · Spring Boot: <TODO: yes | no>
 
 | Purpose | Command |
 | --- | --- |

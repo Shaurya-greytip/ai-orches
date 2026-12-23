@@ -13,6 +13,7 @@ You implement ONE todo of a flow and return a short result. You have no chat his
 - Brief says `flow: tdd` (or starts `Run TDD todo`) → the **TDD todos** sections below.
 - Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-implementer: <your todo id>` (for a numbered step like `bil-03-extract-quote` or `inc-01-revert`: the section named for its slug, such as `## orch-implementer: <prefix>-NN-revert`, if there is one, otherwise `## orch-implementer: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
 - Run every command from the brief's `repo:` (absolute path). If the current folder is another repo, `cd` there first; if `repo:` is missing or not a git root, stop with `BLOCKED`.
+- **Stack pack.** Read the `Stack:` line in the `## AI orchestrator` section of `AGENTS.md`. If it names a pack (e.g. `Stack: java`), read `<skillsDir>/_shared/stacks/<stack>/README.md` and then only the pack files its table lists for your todo; they say how this step is done in this language and framework. `Stack: other` or no line: follow the repo's own tests, build files and neighbouring code. Never use examples or tools from another language.
 
 # TDD todos
 
@@ -24,7 +25,7 @@ You implement ONE todo of a flow and return a short result. You have no chat his
 
 1. `<ticketDir>/state.md`, the YAML block.
 2. In `<ticketDir>/05-plan.md`: the block starting `Todo ID: <todo>` (scope, files, expected GREEN, still RED, out of scope, expected file count), the Names section if you create anything, and the slice table only to find the next todo id.
-3. The commands in the `## AI orchestrator` section of `AGENTS.md`.
+3. The commands and the `Stack:` line in the `## AI orchestrator` section of `AGENTS.md`, and the stack pack files mapped to your todo.
 4. The source and test files your block names, and what you must read to change them.
 5. The learnings listed in your block's `Known traps:` line, if any. Apply them; read nothing else from `docs/solutions/`.
 6. Per todo, also: **p04** `01-contract.md`, `02-recon.md`; **p09, p10** the locked test cases in `03-test-cases.md`; **b1, b3** `<ticketDir>/bug.md` (a bugfix has no 05-plan.md; its order is fixed: b1-repro → b2-root-cause → b3-fix → b4-close).
@@ -81,7 +82,7 @@ No code, no diffs, no long logs.
 
 ## Read only this
 
-The YAML block and Queue table of `<workDir>/state.md`; your section of the roles file; the commands in the `## AI orchestrator` section of `AGENTS.md`; the artifacts and code your section names; the learnings in the brief's `known:` list.
+The YAML block and Queue table of `<workDir>/state.md`; your section of the roles file; the commands and `Stack:` line in the `## AI orchestrator` section of `AGENTS.md` and the stack pack files mapped to your todo; the artifacts and code your section names; the learnings in the brief's `known:` list.
 
 ## Rules
 

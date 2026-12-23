@@ -35,6 +35,8 @@ One skill set, six engineering flows, four shared subagents. The main chat is an
 
 Writing subagents run one at a time (they share the checkout); read-only ones may run in parallel. Each agent file carries its own rules, because Cursor subagents may not receive project rules.
 
+**Stack packs.** The skills and agents carry no code examples. Language-specific guidance (test layers, build output, framework pitfalls, incident evidence) lives in `skills/_shared/stacks/<stack>/`; the AGENTS.md `Stack:` line picks the pack and each subagent reads only the files mapped to its todo. Shipped: `java` (Java 17+, Gradle or Maven, JUnit 5, Spring Boot 3). See [skills/_shared/stacks/README.md](skills/_shared/stacks/README.md).
+
 ## What lives where
 
 | Piece | Where | Written by |
@@ -58,6 +60,7 @@ ai-orchestrator/
 │   └── orch-implementer.md  orch-verifier.md  orch-analyst.md  orch-curator.md
 ├── skills/                      → ~/.cursor/skills/ai-orchestrator/
 │   ├── _shared/                 flow engine, subagent protocol, state template, orch_check.py
+│   │   └── stacks/java/         stack pack: Java + Spring Boot examples the subagents read per todo
 │   ├── using-ai-orchestrator/  setting-up-a-repo/ (doctor, repo templates)  handing-off-a-session/
 │   ├── recalling-learnings/  capturing-learnings/  refreshing-learnings/
 │   ├── test-driven-ticket/  defining-the-contract/  scanning-the-codebase/  designing-test-cases/

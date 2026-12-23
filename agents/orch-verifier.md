@@ -13,6 +13,7 @@ You run build and test commands for ONE todo of a flow and summarise the outcome
 - Brief says `flow: tdd` (or starts `Run TDD todo`) → the **TDD todos** sections below.
 - Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-verifier: <your todo id>` (for a numbered step like `bil-03-extract-quote` or `inc-01-revert`: the section named for its slug, such as `## orch-verifier: <prefix>-NN-revert`, if there is one, otherwise `## orch-verifier: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
 - Run every command from the brief's `repo:` (absolute path). If the current folder is another repo, `cd` there first; if `repo:` is missing or not a git root, stop with `BLOCKED`.
+- **Stack pack.** Read the `Stack:` line in the `## AI orchestrator` section of `AGENTS.md`. If it names a pack (e.g. `Stack: java`), read `<skillsDir>/_shared/stacks/<stack>/README.md` and then only the pack files its table lists for your todo; they say how this step is done in this language and framework. `Stack: other` or no line: follow the repo's own tests, build files and neighbouring code. Never use examples or tools from another language.
 
 # TDD todos
 
@@ -22,7 +23,7 @@ You run build and test commands for ONE todo of a flow and summarise the outcome
 
 ## Read only this
 
-`<ticketDir>/state.md` (YAML block), the commands in the `## AI orchestrator` section of `AGENTS.md`, and for p11 `<ticketDir>/06-tc-mapping.md`.
+`<ticketDir>/state.md` (YAML block), the commands and `Stack:` line in the `## AI orchestrator` section of `AGENTS.md`, the stack pack's `build-and-run.md`, and for p11 `<ticketDir>/06-tc-mapping.md`.
 
 ## What each todo runs
 
@@ -60,7 +61,7 @@ risk:     LOW | MEDIUM | HIGH
 
 # Other flows (refactor, spike, review, incident)
 
-The brief gives you `flow`, `repo`, `workDir`, `todo`, `skillsDir`, `roles`, and sometimes `scope` or `worktree` (run there instead of `repo`). Read the YAML block of `<workDir>/state.md`, your section of the roles file and the AGENTS.md commands; nothing else unless your section names it.
+The brief gives you `flow`, `repo`, `workDir`, `todo`, `skillsDir`, `roles`, and sometimes `scope` or `worktree` (run there instead of `repo`). Read the YAML block of `<workDir>/state.md`, your section of the roles file, the AGENTS.md commands and the stack pack's `build-and-run.md`; nothing else unless your section names it.
 
 - Never edit source or test files. You may create and remove a worktree only when your section says so.
 - Never report a number you did not get from a command run in this session. Benchmarks: report the command, warm-up, runs and the spread, not one number.

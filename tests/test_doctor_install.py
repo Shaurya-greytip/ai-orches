@@ -129,6 +129,8 @@ def filled_section(commands):
             line = f"| {m.group(1)} | {commands[m.group(1)]} |"
         elif "<TODO" in line and line.startswith("|"):
             continue                                   # optional rows deleted
+        elif line.startswith("- Stack:"):
+            line = "- Stack: java · Spring Boot: no"
         elif "<TODO" in line:
             line = re.sub(r"\s*<TODO:[^>]*?(?:<[^>]*>[^>]*?)*>", "", line).replace("Committed:", "Committed: yes")
         lines.append(line)
@@ -265,3 +267,59 @@ def test_uninstall_without_terminal_needs_yes(cursor_home):
     code, out = install(cursor_home, "--uninstall")
     assert code == 2 and "--yes" in out
     assert (cursor_home / "skills" / "ai-orchestrator").exists()
+
+
+# --- stack detection --------------------------------------------------------------------------
+
+def test_doctor_detects_java_stack_and_spring_boot(git_repo, cursor_home):
+    install(cursor_home)
+    gradle_repo(git_repo)
+    write(git_repo / "app" / "build.gradle", "plugins { id 'org.springframework.boot' version '3.4.0' }\n")
+    _, out = doctor(git_repo, cursor_home)
+    assert "stack: java, Spring Boot: yes" in out, out
+    assert "- Stack: java · Spring Boot: yes" in out, out
+
+
+def test_doctor_plain_java_is_not_spring(git_repo, cursor_home):
+    install(cursor_home)
+    _, out = doctor(gradle_repo(git_repo), cursor_home)
+    assert "stack: java, Spring Boot: no" in out, out
+
+
+def test_doctor_no_build_file_has_no_pack(git_repo, cursor_home):
+    _, out = doctor(git_repo, cursor_home)
+    assert "stack: other" in out and "- Stack: other" in out, out
+
+
+def set_stack_line(repo, line):
+    text = (repo / "AGENTS.md").read_text()
+    (repo / "AGENTS.md").write_text(re.sub(r"^- Stack:.*$", line, text, flags=re.M))
+
+
+def test_doctor_warns_when_stack_line_missing(git_repo, cursor_home):
+    install(cursor_home)
+    set_up(gradle_repo(git_repo))
+    set_stack_line(git_repo, "")
+    _, out = doctor(git_repo, cursor_home)
+    assert "has no 'Stack:' line" in out, out
+
+
+def test_doctor_fails_on_unknown_stack_pack(git_repo, cursor_home):
+    install(cursor_home)
+    set_up(gradle_repo(git_repo))
+    set_stack_line(git_repo, "- Stack: cobol · Spring Boot: no")
+    code, out = doctor(git_repo, cursor_home)
+    assert code == 1 and "no such stack pack" in out, out
+
+
+def test_doctor_warns_when_stack_line_disagrees(git_repo, cursor_home):
+    install(cursor_home)
+    set_up(gradle_repo(git_repo))
+    set_stack_line(git_repo, "- Stack: java · Spring Boot: yes")
+    _, out = doctor(git_repo, cursor_home)
+    assert "detected 'Stack: java · Spring Boot: no'" in out, out
+
+
+def test_install_ships_the_stack_packs(cursor_home):
+    install(cursor_home)
+    assert (cursor_home / "skills" / "ai-orchestrator" / "_shared" / "stacks" / "java" / "testing.md").is_file()

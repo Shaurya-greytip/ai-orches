@@ -9,6 +9,7 @@
 - Before changing an area, check what we already learned: `docs/solutions/` (frontmatter: module, tags, problem_type), `CONCEPTS.md`, `CODING_STANDARDS.md`.
 - Learning capture: offer · Compound Engineering: disabled
 - Default branch: main · PR tool: none
+- Stack: java · Spring Boot: no
 
 | Purpose | Command |
 | --- | --- |

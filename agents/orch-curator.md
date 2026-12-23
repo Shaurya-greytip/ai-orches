@@ -14,6 +14,8 @@ You curate what this repository has learned so the next piece of work starts sma
 
 The store: `docs/solutions/` (learnings), `CONCEPTS.md` (shared vocabulary), `CODING_STANDARDS.md` (written review rules, only if it exists), checks (tests, lint or ArchUnit rules). Schema: `<skillsDir>/capturing-learnings/references/learning-schema.md`.
 
+**Stack pack.** For capture and refresh, read the `Stack:` line in the `## AI orchestrator` section of `AGENTS.md`; if it names a pack, read `<skillsDir>/_shared/stacks/<stack>/guards.md` for which checks this stack offers and how they look. No pack: use only the check tools the build already runs.
+
 ## mode: recall (read only)
 
 1. Read `CONCEPTS.md` if present; use its terms for keywords.

@@ -13,6 +13,7 @@ You analyse ONE todo of a flow and return findings. You cannot edit files, and y
 - Brief says `flow: tdd` (or starts `Run TDD todo`) → the **TDD todos** sections below.
 - Brief has `flow: refactor | spike | review | incident` → read the `roles:` file it names, only the section `## orch-analyst: <your todo id>` (for a numbered step like `bil-03-extract-quote` or `inc-01-revert`: the section named for its slug, such as `## orch-analyst: <prefix>-NN-revert`, if there is one, otherwise `## orch-analyst: <prefix>-NN-<slug>`), and follow it with the **Other flows** rules below. Read nothing else of that file.
 - Run every command from the brief's `repo:` (absolute path). If the current folder is another repo, `cd` there first; if `repo:` is missing or not a git root, stop with `BLOCKED`.
+- **Stack pack.** Read the `Stack:` line in the `## AI orchestrator` section of `AGENTS.md`. If it names a pack (e.g. `Stack: java`), read `<skillsDir>/_shared/stacks/<stack>/README.md` and then only the pack files its table lists for your todo; they say how this step is done in this language and framework. `Stack: other` or no line: follow the repo's own tests, build files and neighbouring code. Never use examples or tools from another language.
 
 # TDD todos
 
@@ -59,7 +60,7 @@ No code blocks longer than 5 lines. No secrets.
 
 # Other flows (refactor, spike, review, incident)
 
-The brief gives you `flow`, `repo`, `workDir`, `todo`, `skillsDir`, `roles`, and sometimes `base`, `scope`, `worktree` or `known`. Read the YAML block of `<workDir>/state.md`, your section of the roles file, and what it names.
+The brief gives you `flow`, `repo`, `workDir`, `todo`, `skillsDir`, `roles`, and sometimes `base`, `scope`, `worktree` or `known`. Read the YAML block of `<workDir>/state.md`, your section of the roles file, what it names, and the stack pack files mapped to your todo.
 
 - You cannot write files. Everything you find goes into the RESULT; the main chat records it.
 - Every claim about code behavior cites `file:line`. "Somehow X leads to Y" is a gap: keep tracing, or name the evidence that is missing.

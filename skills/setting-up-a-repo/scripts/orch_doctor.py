@@ -15,6 +15,7 @@ from collections import Counter
 # The set this script belongs to: <set>/setting-up-a-repo/scripts/orch_doctor.py
 SET_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TEMPLATES = os.path.join(SET_DIR, "setting-up-a-repo", "templates")
+STACKS = os.path.join(SET_DIR, "_shared", "stacks")
 EXPECTED_AGENTS = ["orch-implementer", "orch-verifier", "orch-analyst", "orch-curator"]
 OLD_AGENTS = ["tdd-implementer", "tdd-verifier", "tdd-analyst", "tdd-curator"]
 # Skill names before 1.2.0 (renamed to descriptive names; see CHANGELOG)
@@ -31,12 +32,17 @@ def set_skills():
             names.append(m.group(1) if m else d)
     return names
 CONFLICTS = {
-    "test-driven-development": "Superpowers",
+    "test-driven-development": "Superpowers or addyosmani agent-skills",
     "writing-plans": "Superpowers",
     "executing-plans": "Superpowers",
     "subagent-driven-development": "Superpowers",
     "brainstorming": "Superpowers",
-    "tdd": "Matt Pocock",
+    "code-review-and-quality": "addyosmani agent-skills",
+    "debugging-and-error-recovery": "addyosmani agent-skills",
+    "incremental-implementation": "addyosmani agent-skills",
+    "planning-and-task-breakdown": "addyosmani agent-skills",
+    "code-simplification": "addyosmani agent-skills",
+    "tdd": "Matt Pocock or Cursor pstack",
     "implement": "Matt Pocock",
     "implement-spec": "Matt Pocock",
     "to-tickets": "Matt Pocock",
@@ -172,6 +178,24 @@ def main(argv):
     else:
         fails.append("no build file found (build.gradle, pom.xml, package.json, pyproject.toml or go.mod) — fill AGENTS.md commands by hand")
 
+    # stack: picks the stack pack the subagents read (skills/_shared/stacks/<stack>/)
+    build_files = gradle_files + (["pom.xml"] if os.path.exists(os.path.join(project, "pom.xml")) else [])
+    for d in sorted(os.listdir(project)):            # modules one level down
+        for f in ("build.gradle", "build.gradle.kts", "pom.xml"):
+            if os.path.isfile(os.path.join(project, d, f)):
+                build_files.append(os.path.join(d, f))
+    all_build = "".join(read(os.path.join(project, f)) or "" for f in build_files)
+    stack = "java" if build_files else "other"
+    spring = "yes" if re.search(r"org\.springframework\.boot|spring-boot", all_build) else "no"
+    if stack == "java":
+        pack = os.path.join(STACKS, stack)
+        if os.path.isdir(pack):
+            oks.append(f"stack: java, Spring Boot: {spring} (stack pack _shared/stacks/java)")
+        else:
+            fails.append("stack pack _shared/stacks/java missing from the installed set — run the set's ./install.sh again")
+    else:
+        info.append("stack: other — no stack pack; subagents follow the repo's own tests and build files")
+
     # tests
     test_dir = os.path.join(project, "src", "test")
     if os.path.isdir(test_dir):
@@ -233,6 +257,13 @@ def main(argv):
         old = sorted({n for n in OLD_SKILL_NAMES if re.search(r"(?<![\w-])/?" + re.escape(n) + r"(?![\w-])", section)})
         if old:
             warns.append(f"AGENTS.md '## AI orchestrator' section uses old skill names ({', '.join(old)}) — /setting-up-a-repo rewrites the Flows line")
+        m = re.search(r"^- Stack:\s*([a-z][\w-]*)(?:.*?Spring Boot:\s*(yes|no))?", section, flags=re.M)
+        if not m:
+            warns.append(f"AGENTS.md '## AI orchestrator' section has no 'Stack:' line — /setting-up-a-repo adds '- Stack: {stack} · Spring Boot: {spring}'")
+        elif m.group(1) != "other" and not os.path.isdir(os.path.join(STACKS, m.group(1))):
+            fails.append(f"AGENTS.md says 'Stack: {m.group(1)}' but the set has no such stack pack (have: {', '.join(sorted(d for d in os.listdir(STACKS) if os.path.isdir(os.path.join(STACKS, d))))}, or other)")
+        elif m.group(1) != stack or (stack == "java" and m.group(2) and m.group(2) != spring):
+            warns.append(f"AGENTS.md says 'Stack: {m.group(1)}{' · Spring Boot: ' + m.group(2) if m.group(2) else ''}' but the doctor detected 'Stack: {stack} · Spring Boot: {spring}'")
         expect = {"Gradle": r"gradle", "Maven": r"mvn", "Node": r"npm|npx|yarn|pnpm", "Python": r"pytest|python", "Go module": r"\bgo "}
         tool = next((k for k in expect if any(m.startswith(k) for m in oks)), None)
         rows = re.findall(r"^\|\s*(Compile|Scoped tests|All tests|Quality gate)\s*\|\s*(.*?)\s*\|\s*$", section, flags=re.M)
@@ -377,6 +408,7 @@ def main(argv):
         print("\nDetected commands for AGENTS.md:")
         for k, v in cmds.items():
             print(f"  {k:<17} {v}")
+    print(f"\nDetected stack line for AGENTS.md:\n  - Stack: {stack} · Spring Boot: {spring if stack == 'java' else 'no'}")
     print(f"\n{len(fails)} fail, {len(warns)} warn")
     return 1 if fails else 0
 

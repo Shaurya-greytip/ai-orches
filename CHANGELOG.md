@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 — 2026-12-14
+
+**Stack packs: language-specific references, Java (Spring Boot 3) first.** The skills, rules and agents stay language-neutral; everything that depends on the language lives in one pack per stack under `skills/_shared/stacks/<stack>/`, so a Java team never reads another language's examples. Idea taken from addyosmani/agent-skills ("discover the stack first") and its shared `references/`, kept smaller and loaded per todo.
+
+- **New: `skills/_shared/stacks/java/`**: `testing.md` (layer choice with `@WebMvcTest` / `@DataJpaTest` / `@SpringBootTest`, TC IDs in `@DisplayName`, RED for the right reason, Clock, Awaitility), `build-and-run.md` (Gradle and Maven shapes, reading surefire reports, structural vs behavioral failures, flaky tests, JMH), `code-design.md`, `review-checklist.md` (Java, Spring and security pitfalls), `refactoring.md` (hand-safe steps, Spring wiring traps, equivalence), `incident.md` (stack traces, HikariCP, OOM, Flyway, read-only actuator, mitigation options), `api-docs.md` (springdoc-openapi, ProblemDetail), `guards.md` (ArchUnit rules for captures). The pack README maps each todo to the one or two files its subagent reads.
+- **AGENTS.md section** gains `- Stack: <java | other> · Spring Boot: <yes | no>`. `/setting-up-a-repo` fills it from the doctor.
+- **Subagents** read the `Stack:` line and only the pack files mapped to their todo; `other` means follow the repo's own code, never another language's examples. The curator reads `guards.md` when it captures.
+- **Doctor** detects the stack (root and one-level module build files; Spring Boot from `org.springframework.boot`), prints the line to write, warns when the line is missing or disagrees, fails when it names a pack the set does not have. Competing-skill check now also knows addyosmani agent-skills and Cursor pstack names.
+- **No other-language examples**: the PR build-file list and the container image hint are now Java-only; a new test fails if npm, jest, pytest, go test or non-Java code fences appear in any skill, rule or agent.
+- Tests: 189 (new `tests/test_stacks.py`, stack cases in the doctor tests).
+
 ## 1.2.0 — 2026-12-14
 
 **Skills renamed to descriptive names, superpowers style.** The set had three naming schemes (`orch-*`, `tdd-*`, and names like `review-pr`); `tdd-*` no longer fit a set with six flows. Every skill now says what it is or does in plain words, with no prefix. Behavior is unchanged.
