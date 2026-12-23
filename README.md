@@ -8,7 +8,7 @@ One skill set, six engineering flows, four shared subagents. The main chat is an
 
 | Situation | Type | What you get |
 | --- | --- | --- |
-| New behavior from a story or spec | `/test-driven-ticket PROJ-123` | locked test cases, the whole suite RED first, then code slice by slice to GREEN |
+| New behavior from a story or spec | `/test-driven-ticket PROJ-123` | five phases (Understand → Test cases → Plan and RED → Build → Close): locked test cases, the whole suite RED first, then code slice by slice to GREEN |
 | A bug with clear expected behavior | `/fixing-bugs-test-first BUG-456` | failing regression test, proven root cause, minimal fix |
 | Same behavior, better structure | `/safe-refactoring <target> <goal>` | characterization tests, small named refactoring steps, every test GREEN after each, an equivalence review |
 | Not sure it works, or which option wins | `/time-boxed-spike <question>` | time-boxed experiments in a throwaway worktree, findings with evidence, a recommendation |
@@ -42,7 +42,7 @@ Writing subagents run one at a time (they share the checkout); read-only ones ma
 
 | Piece | Where | Written by |
 | --- | --- | --- |
-| 23 skills | `~/.cursor/skills/ai-orchestrator/` | `install.sh`, once per machine; replaced on re-run |
+| 21 skills | `~/.cursor/skills/ai-orchestrator/` | `install.sh`, once per machine; replaced on re-run |
 | 4 subagents | `~/.cursor/agents/orch-*.md` | `install.sh`; only these four are replaced |
 | Guardrails rule (always on, ~115 words) | `.cursor/rules/orch-guardrails.mdc` | `/setting-up-a-repo`; updated when the set changes |
 | Naming rule | `.cursor/rules/naming-conventions.mdc` | `/setting-up-a-repo` once, then yours |
@@ -64,8 +64,8 @@ ai-orchestrator/
 │   │   └── stacks/java/         stack pack: Java + Spring Boot examples the subagents read per todo
 │   ├── what-to-do/  using-ai-orchestrator/  setting-up-a-repo/ (doctor, repo templates)  handing-off-a-session/
 │   ├── recalling-learnings/  capturing-learnings/  refreshing-learnings/
-│   ├── test-driven-ticket/  defining-the-contract/  scanning-the-codebase/  designing-test-cases/
-│   ├── planning-slices/  writing-failing-tests/  implementing-a-slice/  documenting-the-api/
+│   ├── test-driven-ticket/      phases/ (1-understand), references, tdd_check.py
+│   ├── designing-test-cases/  planning-slices/  writing-failing-tests/  implementing-a-slice/  documenting-the-api/
 │   ├── reviewing-ticket-changes/  verifying-and-closing/  handling-requirement-changes/  fixing-bugs-test-first/
 │   └── safe-refactoring/  time-boxed-spike/  reviewing-pull-requests/  incident-response/
 ├── original/                    the original single TDD skill

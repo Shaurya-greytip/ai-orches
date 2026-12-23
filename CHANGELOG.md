@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.0 — 2026-12-23
+
+**A TDD story is five phases, and you type one command.** 23 entries in Cursor's `/` menu were too many to know what to do with, and 15 of them were internal steps. Cursor's editor cannot hide a skill from that menu, so the steps become files inside `test-driven-ticket/phases/`, one phase per release. Target: 8 commands.
+
+| Phase | Steps | Folded |
+| --- | --- | --- |
+| 1 Understand | p01, p02 | **this release** (`defining-the-contract`, `scanning-the-codebase`) |
+| 2 Test cases | p03–p06 | next |
+| 3 Plan and RED | p07–p11 | planned |
+| 4 Build | the slices | planned |
+| 5 Close | p12–p18 | planned |
+
+- Every TDD reply now says `Phase n of 5 <name>` instead of `Stage n/10`, and the last reply of a phase says what you have and what the next phase does. `/what-to-do` shows the phase and groups its lists by phase.
+- The work, the todo ids, the gates, the artifacts and state.md are unchanged, so open tickets carry on. `stage:` values in state.md are the checker's and stay as they are.
+- Fixed: a new state.md said the next step was p02 before p01 had run, so `next` in a fresh chat could skip the contract.
+- The two templates moved to `test-driven-ticket/references/`.
+
+**Upgrading:** `./install.sh`, restart Cursor. Typed `/defining-the-contract` or `/scanning-the-codebase` before? Use `next`, or `proceed to p01-contract`.
+
 ## 1.4.0 — 2026-12-23
 
 **`/what-to-do`, and TDD steps that no longer lean on Compound Engineering.**

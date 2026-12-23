@@ -1,13 +1,13 @@
 ---
 name: designing-test-cases
-description: TDD stage 3 (p03 to p06). Decides where behavior is tested, drafts every Given/When/Then test case up front, runs the approval gate and locks the approved set. Use when test-driven-ticket hands off p03-test-strategy, p04-test-cases, p05-tc-review-gate or p06-tc-lock.
+description: TDD phase 2 (p03 to p06). Decides where behavior is tested, drafts every Given/When/Then test case up front, runs the approval gate and locks the approved set. Use when test-driven-ticket hands off p03-test-strategy, p04-test-cases, p05-tc-review-gate or p06-tc-lock.
 ---
 
-# TDD Stage 3: Design and lock the test cases
+# TDD Phase 2: Design and lock the test cases
 
 **Mode: Agent.** p03, p05 and p06 run in this chat; p04 drafting runs in **orch-implementer**, the p05 lens review in **orch-analyst** (briefs: test-driven-ticket `references/subagents.md`). No production or test code in this stage.
 
-Start every reply with `━━ TDD · <TICKET> · Stage 3/10 Test cases · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+Start every reply with `━━ TDD · <TICKET> · Phase 2 of 5 Test cases · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** the user explicitly approved the complete list, every contract rule is covered or the gap is accepted, and the set is locked.
 

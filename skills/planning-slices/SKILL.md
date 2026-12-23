@@ -1,13 +1,13 @@
 ---
 name: planning-slices
-description: TDD stages p07-impl-plan and p08-plan-review-gate. After the test lock, writes the dependency-ordered slice plan up front (every slice, its files, its expected GREEN tests), the Names section, and the Cursor plan todos, then runs the plan approval gate. Use when test-driven-ticket hands off p07 or p08.
+description: TDD phase 3 (p07-impl-plan and p08-plan-review-gate). After the test lock, writes the dependency-ordered slice plan up front (every slice, its files, its expected GREEN tests), the Names section, and the Cursor plan todos, then runs the plan approval gate. Use when test-driven-ticket hands off p07 or p08.
 ---
 
-# TDD Stage: Implementation Plan (p07, p08)
+# TDD Phase 3: Implementation Plan (p07, p08)
 
 **Mode: Plan** for p07 (refine the Cursor plan, then save it as 05-plan.md), **Agent** for p08. This chat; nothing is implemented here.
 
-Start every reply with `━━ TDD · <TICKET> · Stage 4/10 Slice plan · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+Start every reply with `━━ TDD · <TICKET> · Phase 3 of 5 Plan and RED · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** the checker passes (table equals todos, every locked TC in exactly one slice) and the user approved the plan.
 

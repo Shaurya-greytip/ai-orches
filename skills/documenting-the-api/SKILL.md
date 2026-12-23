@@ -1,13 +1,13 @@
 ---
 name: documenting-the-api
-description: TDD stage 7 (p12-openapi). Once every locked test case is GREEN, asks whether OpenAPI/Swagger documentation is needed and, if yes, has the orch-implementer subagent add it in the project's existing annotation style. Use when test-driven-ticket hands off p12-openapi.
+description: TDD phase 5 (p12-openapi). Once every locked test case is GREEN, asks whether OpenAPI/Swagger documentation is needed and, if yes, has the orch-implementer subagent add it in the project's existing annotation style. Use when test-driven-ticket hands off p12-openapi.
 ---
 
-# TDD Stage 7: Document the API (p12-openapi)
+# TDD Phase 5: Document the API (p12-openapi)
 
 **Mode: Agent.** The question is asked here; the writing runs in **orch-implementer**.
 
-Start every reply with `━━ TDD · <TICKET> · Stage 7/10 API docs · p12-openapi ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+Start every reply with `━━ TDD · <TICKET> · Phase 5 of 5 Close · p12-openapi ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** state.md says `openapi: implemented` or `openapi: deferred`.
 

@@ -13,21 +13,17 @@ Skill names describe the practice, in plain words and with no prefix (the superp
 | PR review | `/reviewing-pull-requests <number>` | v01 context, v02 recon, v03 build, v04 review, v05 comments ★, v06 post ★, v95, v99 | labelled comments you approved, posted once |
 | Incident | `/incident-response <INC-id>` | i01 triage, i02 evidence, i03 mitigate ★, i04 stabilized, i05 root cause, i06 fix (via fixing-bugs-test-first), i07 postmortem ★, i95, i99 | timeline, mitigation record, root cause, blameless postmortem with owned actions |
 
-## TDD story, in order
+## TDD story, in five phases
 
-| # | Skill | Todos | Runs in | You get |
-| --- | --- | --- | --- | --- |
-| — | `/test-driven-ticket PROJ-123` | start, `next`, `status` | this chat (Plan mode to build the queue) | the todo queue, then each step in turn |
-| 1 | defining-the-contract | p01 | this chat | 01-contract.md (EXPLICIT / INFERRED / UNKNOWN) |
-| 2 | scanning-the-codebase | p02 | orch-analyst | 02-recon.md |
-| 3 | designing-test-cases | p03–p06 ★ | this chat + orch-implementer draft + orch-analyst review | 03-test-cases.md, locked |
-| 4 | planning-slices | p07 (Plan), p08 ★ | this chat | 05-plan.md: every slice, Names, Cursor todos |
-| 5 | writing-failing-tests | preflight, scaffold, p09, p10 ★, p11 ★ | orch-verifier / orch-implementer | full test suite, 06-tc-mapping.md, RED baseline |
-| 6 | implementing-a-slice | one per slice | orch-implementer | code per slice, RESULT block |
-| 7 | documenting-the-api | p12 | ask here, write in orch-implementer | Swagger docs or "deferred" |
-| 8 | reviewing-ticket-changes | p13–p15 | orch-verifier / orch-analyst | regression, traceability, hostile review |
-| 9 | capturing-learnings | every lesson checkpoint + p16 | orch-curator | tests, lint rules, standards, concepts, docs/solutions notes; process retro |
-| 10 | verifying-and-closing | p17 ★, p18 | orch-verifier / this chat | gate results, changelog, final summary |
+You type `/test-driven-ticket PROJ-123` once, then `next`, and `approved` at a ★ gate. Everything in the last two columns happens by itself.
+
+| Phase | You get | Todos | Instructions in |
+| --- | --- | --- | --- |
+| 1 Understand | 01-contract.md (EXPLICIT / INFERRED / UNKNOWN), 02-recon.md | p01, p02 | test-driven-ticket `phases/1-understand.md` |
+| 2 Test cases | 03-test-cases.md, reviewed and locked | p03–p06 ★ | designing-test-cases |
+| 3 Plan and RED | 05-plan.md, the full test suite, 06-tc-mapping.md, the RED baseline | p07 (Plan), p08 ★, preflight, scaffold, p09, p10 ★, p11 ★ | planning-slices, writing-failing-tests |
+| 4 Build | code per slice, tests turning GREEN | one per slice | implementing-a-slice |
+| 5 Close | API docs or "deferred", regression, traceability, hostile review, learnings, gate results, changelog | p12–p16, p17 ★, p18 | documenting-the-api, reviewing-ticket-changes, capturing-learnings, verifying-and-closing |
 
 `/handling-requirement-changes PROJ-123 <what changed>`: a requirement changed after the lock, or a locked test case looks wrong.
 

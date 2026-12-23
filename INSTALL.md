@@ -24,7 +24,7 @@ From the set's folder:
 
 | Puts | Where |
 | --- | --- |
-| 23 skills | `~/.cursor/skills/ai-orchestrator/` (replaced on every run) |
+| 21 skills | `~/.cursor/skills/ai-orchestrator/` (replaced on every run) |
 | 4 subagents | `~/.cursor/agents/orch-implementer.md`, `orch-verifier.md`, `orch-analyst.md`, `orch-curator.md` |
 
 It never touches a repo. It removes the earlier `skills/tdd` set and its `tdd-*` subagents if it finds them, and lists competing TDD skills.

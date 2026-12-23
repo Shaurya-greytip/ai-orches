@@ -43,10 +43,9 @@ SKELETON = ["p01-contract", "p02-recon", "p03-test-strategy", "p04-test-cases", 
             "p07-impl-plan", "p08-plan-review-gate", "p09-test-suite", "p10-tc-mapping", "p11-red-baseline",
             "p12-openapi", "p13-regression", "p14-traceability", "p15-adversarial", "p16-learnings",
             "p17-quality-gate", "p18-changelog"]
-TDD_GROUP = {"p01": "Contract", "p02": "Codebase scan", "p03": "Test cases", "p04": "Test cases", "p05": "Test cases",
-             "p06": "Test cases", "p07": "Slice plan", "p08": "Slice plan", "p09": "Tests and RED", "p10": "Tests and RED",
-             "p11": "Tests and RED", "p12": "API docs", "p13": "Review", "p14": "Review", "p15": "Review",
-             "p16": "Learnings", "p17": "Close", "p18": "Close"}
+PHASES = ["1 Understand", "2 Test cases", "3 Plan and RED", "4 Build", "5 Close"]  # same as test-driven-ticket/SKILL.md
+PHASE_OF = {"p01": 0, "p02": 0, "p03": 1, "p04": 1, "p05": 1, "p06": 1, "p07": 2, "p08": 2, "p09": 2, "p10": 2, "p11": 2,
+            "p12": 4, "p13": 4, "p14": 4, "p15": 4, "p16": 4, "p17": 4, "p18": 4}
 TDD_GATES = {"p05": "03-test-cases.md", "p06": "03-test-cases.md", "p08": "05-plan.md", "p10": "06-tc-mapping.md",
              "p11": "the RED baseline report", "p17": "the quality gate results"}
 BUG_STEPS = [("b1-repro", "Reproduce"), ("b2-root-cause", "Root cause"), ("b3-fix", "Fix"), ("b4-close", "Close")]
@@ -110,7 +109,7 @@ class Item:
             steps, seen_red = [], False
             for t in ids:
                 p = t.split("-")[0]
-                group = TDD_GROUP.get(p) or ("Slices" if seen_red else "Tests and RED")
+                group = PHASES[PHASE_OF.get(p, 3 if seen_red else 2)]  # <prefix>-NN: scaffold before p11, a slice after it
                 seen_red = seen_red or p == "p11"
                 steps.append(Step(t, group, p in TDD_GATES, TDD_GATES.get(p)))
         last = {t: cells for _, t, cells in self.history}
@@ -190,7 +189,7 @@ class Item:
 
 # --- printing ----------------------------------------------------------------------------------
 
-def grouped(steps, mark_next=None):
+def grouped(steps, mark_next=None, slices_unknown=False):
     """One line per group, groups in order of first appearance."""
     order, by = [], {}
     for s in steps:
@@ -198,6 +197,9 @@ def grouped(steps, mark_next=None):
             order.append(s.group)
             by[s.group] = []
         by[s.group].append(s.id + (" ★" if s.gate else "") + ("  ← next" if s is mark_next else ""))
+    if slices_unknown and PHASES[4] in by:
+        order.insert(order.index(PHASES[4]), PHASES[3])
+        by[PHASES[3]] = ["one step per slice, listed once p07-impl-plan has planned them"]
     width = max((len(g) for g in order), default=0)
     return [f"  {g:<{width}}  {', '.join(by[g])}" for g in order]
 
@@ -207,7 +209,8 @@ def headline(item, count):
     parts = [f"Done {done} of {total}", f"Pending {total - done}"]
     if item.slices_unknown:
         parts[1] += " + the slices (planned at p07)"
-    return " · ".join(parts + ([count] if count else []))
+    phase = [f"Phase {item.next.group[0]} of 5: {item.next.group[2:]}"] if item.key == "tdd" and item.next else []
+    return " · ".join(phase + parts + ([count] if count else []))
 
 
 def waiting_line(item):
@@ -233,7 +236,7 @@ def print_item(item, root, full):
             print("\n".join(grouped(done)))
         if pending and not item.finished:
             print("\nPENDING")
-            print("\n".join(grouped(pending, item.next)))
+            print("\n".join(grouped(pending, item.next, item.slices_unknown)))
         print()
     if item.last_done():
         print(f"Last done:       {item.last_done()}")
@@ -273,7 +276,7 @@ def options_for(item, only_one, dirty, root):
             if s.gate or s.group != nxt.group:
                 break
             run.append(s)
-        if only_one and len(run) > 1 and item.key != "bugfix" and (nxt.group == "Slices" or nxt.group == "Refactoring"):
+        if only_one and len(run) > 1 and item.key != "bugfix" and nxt.group in (PHASES[3], "Refactoring"):
             out.append((f"run {run[0].id} to {run[-1].id}", f"run these {len(run)} in a row; stops at the first problem"))
     if only_one and dirty and item.flow in ("tdd", "refactor") and any(s.done for s in item.steps):
         out.append(("commit", f"save the last finished step ({dirty} uncommitted change{'s' if dirty != 1 else ''} in the repo)"))

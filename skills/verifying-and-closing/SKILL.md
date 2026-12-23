@@ -1,13 +1,13 @@
 ---
 name: verifying-and-closing
-description: TDD stage 10 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (the AGENTS.md quality-gate command, e.g. ./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when test-driven-ticket hands off p17 or p18.
+description: TDD phase 5 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (the AGENTS.md quality-gate command, e.g. ./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when test-driven-ticket hands off p17 or p18.
 ---
 
-# TDD Stage 10: Verify and close
+# TDD Phase 5: Verify and close
 
 **Mode: Agent.** p17 runs in **orch-verifier**; p18 in this chat.
 
-Start every reply with `━━ TDD · <TICKET> · Stage 10/10 Verify and close · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+Start every reply with `━━ TDD · <TICKET> · Phase 5 of 5 Close · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** the gate passed, the user approved the commits, and state.md says `done`. Behaviorally complete (all locked TCs GREEN) is not merge-ready until then.
 

@@ -51,7 +51,7 @@ def story(repo, last, nxt, approved, green=0, stage="implementing", drop=(), ext
 def test_mid_slice_shows_done_pending_and_next(git_repo):
     story(git_repo, "lf-02-validation", "lf-03-fee-periods", 5, green=2)
     code, out = ask(git_repo)
-    assert code == 0 and "Done 14 of 23 · Pending 9 · Tests GREEN 2 of 9" in out, out
+    assert code == 0 and "Phase 4 of 5: Build · Done 14 of 23 · Pending 9 · Tests GREEN 2 of 9" in out, out
     assert "lf-02-validation" in section(out, "DONE") and "lf-03" not in section(out, "DONE")
     assert "lf-03-fee-periods  ← next" in section(out, "PENDING"), out
     assert "Waiting on you:  nothing" in out and "Check first" not in out
@@ -77,7 +77,7 @@ def test_skipped_step_is_pending_and_offered_first(git_repo):
 def test_gate_not_shown_yet(git_repo):
     story(git_repo, "p07-impl-plan", "p08-plan-review-gate", 2, stage="planning", drop=["06-tc-mapping.md"])
     _, out = ask(git_repo)
-    assert "Done 7 of 23" in out and re.search(r"1\. next +show p08-plan-review-gate for your review \(05-plan.md\)", out), out
+    assert "Phase 3 of 5: Plan and RED · Done 7 of 23" in out and re.search(r"1\. next +show p08-plan-review-gate for your review \(05-plan.md\)", out), out
 
 
 def test_written_gate_waits_for_approval_and_nothing_after_it_counts(git_repo):
@@ -92,8 +92,17 @@ def test_story_before_the_plan_says_slices_are_unknown(git_repo):
     story(git_repo, "p02-recon", "p03-test-strategy", 0, stage="recon",
           drop=["03-test-cases.md", "04-lock-ledger.md", "05-plan.md", "06-tc-mapping.md"])
     _, out = ask(git_repo)
-    assert "Done 2 of 18 · Pending 16 + the slices (planned at p07)" in out, out
+    assert "Phase 2 of 5: Test cases · Done 2 of 18 · Pending 16 + the slices (planned at p07)" in out, out
     assert "/handling-requirement-changes" not in out and "Tests GREEN" not in out
+
+
+def test_brand_new_ticket_starts_at_p01_with_all_five_phases(git_repo):
+    template = open(os.path.join(SKILLS, "test-driven-ticket", "references", "state-template.md"), encoding="utf-8").read()
+    write(git_repo / "docs/tdd/PROJ-123/state.md", template)
+    _, out = ask(git_repo)
+    assert "Phase 1 of 5: Understand · Done 0 of 18" in out and "p01-contract  ← next" in out, out
+    assert "Check first" not in out and re.search(r"1\. next +run p01-contract", out), out
+    assert [l.split()[0] for l in section(out, "PENDING").splitlines()] == ["1", "2", "3", "4", "5"], out
 
 
 def test_step_sent_back_by_a_review_runs_again(git_repo):
@@ -134,7 +143,7 @@ def test_bug_in_progress(git_repo):
         2026-12-14 | b1-repro | fails for the reported reason
         """)
     _, out = ask(git_repo)
-    assert "BUG-9 · TDD bug · wrong total" in out and "Done 1 of 4 · Pending 3" in out, out
+    assert "BUG-9 · TDD bug · wrong total" in out and "Done 1 of 4 · Pending 3" in out and "Phase" not in out, out
     assert "run b2" not in out.replace("run b2-root-cause", "", 1)
 
 

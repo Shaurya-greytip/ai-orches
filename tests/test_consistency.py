@@ -220,8 +220,8 @@ def test_skill_lists_every_stage(flow):
 
 # --- Compound Engineering stays an add-on -----------------------------------------------------
 
-TDD_STEPS = ["defining-the-contract", "scanning-the-codebase", "designing-test-cases", "planning-slices", "writing-failing-tests",
-             "implementing-a-slice", "documenting-the-api", "reviewing-ticket-changes", "verifying-and-closing",
+TDD_STEPS = ["test-driven-ticket/phases", "designing-test-cases", "planning-slices", "writing-failing-tests", "implementing-a-slice",
+             "documenting-the-api", "reviewing-ticket-changes", "verifying-and-closing",
              "handling-requirement-changes", "fixing-bugs-test-first"]
 
 
@@ -237,3 +237,61 @@ def test_compound_engineering_has_one_conditional_link():
     lines = [l for l in text.splitlines() if "compound-engineering.md" in l]
     assert len(lines) == 1 and "only when AGENTS.md says `Compound Engineering: enabled`" in lines[0]
     assert "Compound Engineering: disabled" in read(SKILLS, "setting-up-a-repo", "templates", "AGENTS.section.md")
+
+
+# --- a TDD story is five phases ---------------------------------------------------------------
+
+TDD = os.path.join(SKILLS, "test-driven-ticket")
+
+
+def phase_table():
+    """{'1 Understand': (todo ids, instructions cell)} from test-driven-ticket/SKILL.md."""
+    rows = re.findall(r"^\| (\d [^|]+?) \| [^|]+ \| ([^|]+) \| ([^|]+) \|$", read(TDD, "SKILL.md"), flags=re.M)
+    return {name: (re.findall(r"`(p\d\d-[a-z-]+)`", todos), where) for name, todos, where in rows}
+
+
+def test_phases_cover_every_todo_once_and_in_order():
+    queue = re.findall(r"`(p\d\d-[a-z-]+)`", read(TDD, "references", "todo-queue.md").split("## Required skeleton")[1].split("## Invalid plan")[0])
+    in_phases = [t for todos, _ in phase_table().values() for t in todos]
+    assert len(phase_table()) == 5 and in_phases == sorted(set(queue)), in_phases
+
+
+def test_what_to_do_uses_the_same_phases():
+    spec = importlib.util.spec_from_file_location("what_to_do", os.path.join(SKILLS, "what-to-do", "scripts", "what_to_do.py"))
+    w = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(w)
+    table = phase_table()
+    assert w.PHASES == list(table)
+    assert {t[:3]: w.PHASES[w.PHASE_OF[t[:3]]] for t in w.SKELETON} == {t[:3]: name for name, (todos, _) in table.items() for t in todos}
+
+
+def test_phase_files_hold_their_todos_and_are_not_skills():
+    files = sorted(os.listdir(os.path.join(TDD, "phases")))
+    assert files and "SKILL.md" not in files
+    for f in files:
+        name = next(n for n in phase_table() if n[0] == f[0])
+        todos, where = phase_table()[name]
+        text = read(TDD, "phases", f)
+        assert f"phases/{f}" in where, f"{f} is not linked from the phase table"
+        assert [t for t in re.findall(r"^## (p\d\d-[a-z-]+)", text, flags=re.M)] == todos, f
+        assert f"Phase {name[0]} of 5 {name[2:]} ·" in text and f"Phase {name[0]} done:" in text, f
+
+
+def test_every_tdd_step_says_its_phase():
+    names = {f"Phase {n[0]} of 5 {n[2:]} ·" for n in phase_table()}
+    for f in glob.glob(os.path.join(SKILLS, "**", "*.md"), recursive=True):
+        text = read(f)
+        assert not re.search(r"Stage \d+/10", text), f"{os.path.relpath(f, SET)} still counts ten stages"
+        for label in re.findall(r"Phase \d of 5 [A-Za-z ]+ ·", text):
+            assert label in names, f"{os.path.relpath(f, SET)}: '{label}'"
+
+
+def test_paths_given_to_subagents_exist():
+    """Subagents open files by '<skillsDir>/...'; a moved file breaks them without any other sign."""
+    seen, missing = 0, []
+    for f in glob.glob(os.path.join(SKILLS, "**", "*.md"), recursive=True) + glob.glob(os.path.join(SET, "agents", "*.md")):
+        for p in re.findall(r"<skillsDir>/([\w./-]+\.(?:md|py))", read(f)):
+            seen += 1
+            if not os.path.isfile(os.path.join(SKILLS, p)):
+                missing.append(f"{os.path.relpath(f, SET)} → {p}")
+    assert seen > 5 and not missing, missing

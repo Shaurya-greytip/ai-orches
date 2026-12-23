@@ -1,13 +1,13 @@
 ---
 name: implementing-a-slice
-description: TDD stage 6. Has the orch-implementer subagent turn one slice's already-written tests from RED to GREEN in its own context, then shows the short RESULT and asks about the commit. Use when the RED baseline is confirmed and the user says next, proceed to a slice id, or run a range of slices.
+description: TDD phase 4. Has the orch-implementer subagent turn one slice's already-written tests from RED to GREEN in its own context, then shows the short RESULT and asks about the commit. Use when the RED baseline is confirmed and the user says next, proceed to a slice id, or run a range of slices.
 ---
 
-# TDD Stage 6: Implement a slice
+# TDD Phase 4: Implement a slice
 
 **Mode: Agent.** The slice is implemented in **orch-implementer**, never in this chat, however small it looks. This chat sends the brief, shows the RESULT, asks about the commit, and stops. Brief, fallback, resume and commits: test-driven-ticket `references/subagents.md`.
 
-Start every reply with `━━ TDD · <TICKET> · Stage 6/10 Slices · <slice id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+Start every reply with `━━ TDD · <TICKET> · Phase 4 of 5 Build · <slice id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** the slice's expected TCs are GREEN, no unexplained files changed, and the user was asked about the commit.
 

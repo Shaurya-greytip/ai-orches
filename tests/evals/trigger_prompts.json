@@ -5,16 +5,12 @@
    "description": "Turns one corrected belief (a failed approach, a real defect a review caught, a wrong assumption) into the strongest form that stops it repeating - a test or lint rule, a coding standard, a CONCEPTS.md term, or a docs/solutions note - via the orch-curator subagent, right after the work that proved it. Use when a RESULT carries a lesson, at p16-learnings, or when you type /capturing-learnings."
   },
   {
-   "name": "defining-the-contract",
-   "description": "TDD stage p01-contract. Reads a JIRA story, SRS or spec and writes the requirement contract with every rule marked EXPLICIT, INFERRED or UNKNOWN. Use when starting the TDD workflow on a ticket, or when test-driven-ticket hands off p01-contract."
-  },
-  {
    "name": "designing-test-cases",
-   "description": "TDD stage 3 (p03 to p06). Decides where behavior is tested, drafts every Given/When/Then test case up front, runs the approval gate and locks the approved set. Use when test-driven-ticket hands off p03-test-strategy, p04-test-cases, p05-tc-review-gate or p06-tc-lock."
+   "description": "TDD phase 2 (p03 to p06). Decides where behavior is tested, drafts every Given/When/Then test case up front, runs the approval gate and locks the approved set. Use when test-driven-ticket hands off p03-test-strategy, p04-test-cases, p05-tc-review-gate or p06-tc-lock."
   },
   {
    "name": "documenting-the-api",
-   "description": "TDD stage 7 (p12-openapi). Once every locked test case is GREEN, asks whether OpenAPI/Swagger documentation is needed and, if yes, has the orch-implementer subagent add it in the project's existing annotation style. Use when test-driven-ticket hands off p12-openapi."
+   "description": "TDD phase 5 (p12-openapi). Once every locked test case is GREEN, asks whether OpenAPI/Swagger documentation is needed and, if yes, has the orch-implementer subagent add it in the project's existing annotation style. Use when test-driven-ticket hands off p12-openapi."
   },
   {
    "name": "fixing-bugs-test-first",
@@ -30,7 +26,7 @@
   },
   {
    "name": "implementing-a-slice",
-   "description": "TDD stage 6. Has the orch-implementer subagent turn one slice's already-written tests from RED to GREEN in its own context, then shows the short RESULT and asks about the commit. Use when the RED baseline is confirmed and the user says next, proceed to a slice id, or run a range of slices."
+   "description": "TDD phase 4. Has the orch-implementer subagent turn one slice's already-written tests from RED to GREEN in its own context, then shows the short RESULT and asks about the commit. Use when the RED baseline is confirmed and the user says next, proceed to a slice id, or run a range of slices."
   },
   {
    "name": "incident-response",
@@ -38,7 +34,7 @@
   },
   {
    "name": "planning-slices",
-   "description": "TDD stages p07-impl-plan and p08-plan-review-gate. After the test lock, writes the dependency-ordered slice plan up front (every slice, its files, its expected GREEN tests), the Names section, and the Cursor plan todos, then runs the plan approval gate. Use when test-driven-ticket hands off p07 or p08."
+   "description": "TDD phase 3 (p07-impl-plan and p08-plan-review-gate). After the test lock, writes the dependency-ordered slice plan up front (every slice, its files, its expected GREEN tests), the Names section, and the Cursor plan todos, then runs the plan approval gate. Use when test-driven-ticket hands off p07 or p08."
   },
   {
    "name": "recalling-learnings",
@@ -54,15 +50,11 @@
   },
   {
    "name": "reviewing-ticket-changes",
-   "description": "TDD stage 8 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when test-driven-ticket hands off any of these todos."
+   "description": "TDD phase 5 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when test-driven-ticket hands off any of these todos."
   },
   {
    "name": "safe-refactoring",
    "description": "Restructures code without changing what it does - agrees the goal and the invariants, pins current behavior with characterization tests, plans small named refactoring steps, runs each in a subagent with every test GREEN, then reviews the diff for equivalence. Use when you type /safe-refactoring, or ask to refactor, restructure, extract, split, rename across modules, untangle or clean up code while keeping its behavior."
-  },
-  {
-   "name": "scanning-the-codebase",
-   "description": "TDD stage 2 (p02-recon). Has the read-only orch-analyst subagent scan the code the ticket will extend, and orch-curator recall what earlier tickets learned about it, in parallel, and records both as 02-recon.md. Use when test-driven-ticket hands off p02-recon."
   },
   {
    "name": "test-driven-ticket",
@@ -74,11 +66,11 @@
   },
   {
    "name": "verifying-and-closing",
-   "description": "TDD stage 10 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (the AGENTS.md quality-gate command, e.g. ./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when test-driven-ticket hands off p17 or p18."
+   "description": "TDD phase 5 (p17-quality-gate, p18-changelog). Has the orch-verifier subagent run the tests, the quality gate (the AGENTS.md quality-gate command, e.g. ./gradlew qualityGate when defined) and optional mutation testing, stops for review and commit, then updates the changelog and posts the final summary. Use when test-driven-ticket hands off p17 or p18."
   },
   {
    "name": "writing-failing-tests",
-   "description": "TDD stage 5 - preflight, scaffold todos, p09-test-suite, p10-tc-mapping, p11-red-baseline. Has subagents create structural scaffolding, write the complete test suite for every locked test case before any business code, map TCs to tests and record the RED baseline. Use when test-driven-ticket hands off any of these todos."
+   "description": "TDD phase 3 - preflight, scaffold todos, p09-test-suite, p10-tc-mapping, p11-red-baseline. Has subagents create structural scaffolding, write the complete test suite for every locked test case before any business code, map TCs to tests and record the RED baseline. Use when test-driven-ticket hands off any of these todos."
   }
  ],
  "prompts": [

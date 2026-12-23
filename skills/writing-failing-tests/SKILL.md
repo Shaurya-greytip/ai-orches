@@ -1,13 +1,13 @@
 ---
 name: writing-failing-tests
-description: TDD stage 5 - preflight, scaffold todos, p09-test-suite, p10-tc-mapping, p11-red-baseline. Has subagents create structural scaffolding, write the complete test suite for every locked test case before any business code, map TCs to tests and record the RED baseline. Use when test-driven-ticket hands off any of these todos.
+description: TDD phase 3 - preflight, scaffold todos, p09-test-suite, p10-tc-mapping, p11-red-baseline. Has subagents create structural scaffolding, write the complete test suite for every locked test case before any business code, map TCs to tests and record the RED baseline. Use when test-driven-ticket hands off any of these todos.
 ---
 
-# TDD Stage 5: Write the test suite and record RED
+# TDD Phase 3: Write the test suite and record RED
 
 **Mode: Agent.** Nothing is implemented in this chat: preflight and p11 run in **orch-verifier**; scaffold todos, p09 and p10 in **orch-implementer**. One todo per turn. Brief, result handling and commits: test-driven-ticket `references/subagents.md`.
 
-Start every reply with `━━ TDD · <TICKET> · Stage 5/10 Test suite and RED · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+Start every reply with `━━ TDD · <TICKET> · Phase 3 of 5 Plan and RED · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** structural failures are 0, every locked TC maps to a test method, and the user confirmed the behavioral RED count.
 

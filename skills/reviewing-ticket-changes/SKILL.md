@@ -1,13 +1,13 @@
 ---
 name: reviewing-ticket-changes
-description: TDD stage 8 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when test-driven-ticket hands off any of these todos.
+description: TDD phase 5 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when test-driven-ticket hands off any of these todos.
 ---
 
-# TDD Stage 8: Review the changes
+# TDD Phase 5: Review the changes
 
 **Mode: Agent.** p13 runs in **orch-verifier**; p14 and p15 in **orch-analyst**, which is read-only and starts with no knowledge of how the code was written, so it cannot quietly fix anything. One todo per turn.
 
-Start every reply with `━━ TDD · <TICKET> · Stage 8/10 Review · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+Start every reply with `━━ TDD · <TICKET> · Phase 5 of 5 Close · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** all three results are posted and the user decided what to do with each finding.
 

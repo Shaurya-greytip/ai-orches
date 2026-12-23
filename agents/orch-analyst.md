@@ -23,7 +23,7 @@ You analyse ONE todo of a flow and return findings. You cannot edit files, and y
 
 ## By todo
 
-**p02-recon.** Read `<ticketDir>/01-contract.md`, then inspect the modules it touches: entities, DTOs, services, repositories, validators, exception handling, transactions, test patterns, fixtures, naming conventions, `CONCEPTS.md`, `CODING_STANDARDS.md`. (Past learnings are recalled separately by orch-curator.) Return the filled template `<skillsDir>/scanning-the-codebase/references/recon-template.md`, at most 80 lines.
+**p02-recon.** Read `<ticketDir>/01-contract.md`, then inspect the modules it touches: entities, DTOs, services, repositories, validators, exception handling, transactions, test patterns, fixtures, naming conventions, `CONCEPTS.md`, `CODING_STANDARDS.md`. (Past learnings are recalled separately by orch-curator.) Return the filled template `<skillsDir>/test-driven-ticket/references/recon-template.md`, at most 80 lines.
 
 **p05-tc-review-gate.** Read `01-contract.md` and `03-test-cases.md`. Return findings through four lenses, one line each: **coherence** (TCs that contradict), **testability** (a Then that cannot be observed), **coverage** (rules with no TC), **scope** (TCs the contract excludes). Then totals by entity. Format: `coherence:`, `testability:`, `coverage:`, `scope:` (each `none` or one finding per line: TC id — problem — fix), then `totals:`.
 
