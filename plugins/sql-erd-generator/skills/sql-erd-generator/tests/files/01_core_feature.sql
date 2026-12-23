@@ -1,0 +1,15 @@
+SET statement_timeout = 0;
+SELECT pg_catalog.set_config('search_path', '', false);
+CREATE TABLE public.account (id integer NOT NULL, "Display Name" character varying(50), "order" int DEFAULT (1 + 2), tags text[] DEFAULT '{}'::text[] NOT NULL, meta jsonb, amount decimal(10,2), ratio double precision, note text DEFAULT E'it\'s; fine');
+CREATE SEQUENCE public.account_id_seq OWNED BY public.account.id;
+ALTER TABLE ONLY public.account ALTER COLUMN id SET DEFAULT nextval('public.account_id_seq'::regclass);
+ALTER TABLE ONLY public.account ADD CONSTRAINT account_pkey PRIMARY KEY (id);
+CREATE TABLE public.invoice (id integer NOT NULL, account_id integer, number text, issued timestamp without time zone, PRIMARY KEY (id), CONSTRAINT number_ok CHECK ((char_length(number) > 3) AND (number <> 'x,y')));
+ALTER TABLE ONLY public.invoice ADD CONSTRAINT invoice_account_id_fkey FOREIGN KEY (account_id) REFERENCES public.account(id) ON UPDATE CASCADE ON DELETE SET NULL DEFERRABLE INITIALLY DEFERRED;
+CREATE TABLE public.audit_log (LIKE public.invoice INCLUDING ALL, changed_at timestamptz(3) DEFAULT now());
+CREATE TABLE public.party (id bigserial PRIMARY KEY, kind text NOT NULL);
+CREATE TABLE public.person (birth date) INHERITS (public.party);
+CREATE FUNCTION public.touch() RETURNS trigger LANGUAGE plpgsql AS $fn$ BEGIN NEW.issued := now(); RETURN NEW; END; $fn$;
+CREATE TABLE public.line (invoice_id int, line_no int, parent_line int, qty numeric, CONSTRAINT line_pk PRIMARY KEY (invoice_id, line_no), FOREIGN KEY (invoice_id) REFERENCES public.invoice ON DELETE CASCADE, FOREIGN KEY (invoice_id, parent_line) REFERENCES public.line (invoice_id, line_no));
+CREATE TABLE public.old_stuff (id int primary key);
+CREATE TABLE public.uses_old (id int primary key, old_id int references public.old_stuff);
