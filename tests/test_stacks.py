@@ -67,7 +67,7 @@ def test_agents_read_the_stack_pack(a):
 
 
 def test_agents_md_template_has_stack_line():
-    text = read(os.path.join(SKILLS, "setting-up-a-repo", "templates", "AGENTS.section.md"))
+    text = read(os.path.join(SKILLS, "setup-repo", "templates", "AGENTS.section.md"))
     assert re.search(r"^- Stack: <TODO: java \| other> · Spring Boot:", text, flags=re.M)
 
 

@@ -1,0 +1,50 @@
+# Phase 1 of 5: Understand
+
+**In:** a story, SRS or spec. **Out:** `01-contract.md` (what the story means) and `02-recon.md` (where it lands in the code). No code changes in this phase.
+
+| Step | What happens | Runs in | You type |
+| --- | --- | --- | --- |
+| `p01-contract` | the requirement becomes a contract: every rule EXPLICIT, INFERRED or UNKNOWN | this chat | answers to the open questions, then `next` |
+| `p02-recon` | the code the ticket will touch is scanned, and past learnings are recalled | orch-analyst + orch-curator | `next` |
+
+**Mode: Agent.** Start every reply with `━━ TDD · <TICKET> · Phase 1 of 5 Understand · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+
+## p01-contract (this chat)
+
+**Done when:** every rule is classified, open questions are listed, and state.md is updated.
+
+**Inputs:** `<tdd-docs>/<TICKET>/state.md`, and the requirement sources: JIRA story or ticket, SRS, technical or API spec, database spec, existing docs, what the user pasted, the existing implementation. If the requirement text is not available, ask the user to paste or attach it. Do not work from the ticket title alone.
+
+1. Read every source. Identify: business objective, functional and technical requirements, existing functionality affected, user workflows, validation rules, business rules, edge cases, error scenarios, data requirements, API requirements, database impact, security and authorization, performance, backward compatibility, entities and aggregates, external dependencies.
+2. Write `01-contract.md` using [../references/contract-template.md](../references/contract-template.md). Use the terms in `CONCEPTS.md`; a term the story uses differently goes in Open Questions.
+3. Classify every rule:
+   - **EXPLICIT**: stated directly in the requirement.
+   - **INFERRED**: strongly supported by existing code or domain behavior. Say what supports it.
+   - **UNKNOWN**: needs a human decision. Put it in Open Questions.
+4. Update state.md: `stage: contract`, `currentTodo: p01-contract`, `nextTodo: p02-recon`, add a history line.
+
+Rules:
+
+- Never turn an UNKNOWN into a business rule without the user's approval.
+- Never invent requirements. Something plausible but unstated is an assumption (A1, A2…) or an open question (Q1, Q2…), not a rule.
+- List what is explicitly out of scope. That list protects the slices later.
+
+Post: business goal (one line), counts (rules, assumptions, open questions), the open questions in full, and anything that looks risky. STOP — ask approval before `p02-recon`. Open questions may stay open until `p05-tc-review-gate` in phase 2, but list them every time.
+
+## p02-recon (orch-analyst + orch-curator)
+
+**Done when:** 02-recon.md lists reuse / modify / create, test patterns, naming conventions and working commands, and any contract adjustments are shown to the user.
+
+1. In **one message**, send orch-analyst the brief for `p02-recon` ([../references/subagents.md](../references/subagents.md)) and orch-curator a recall brief (`recall-lessons`; `work:` the contract's goal, rules and modules). Both are read-only, so they run in parallel. This chat reads no source files.
+2. Write the analyst's filled template ([../references/recon-template.md](../references/recon-template.md)) to `<ticketDir>/02-recon.md`, with the curator's findings under "Relevant learnings". Add the recalled paths to state.md `compound.recalled`.
+3. Update state.md: `stage: recon`, `nextTodo: p03-test-strategy`, history line.
+4. Post: Reuse / Modify / Create (one line each), relevant learnings (one line each), naming conventions found, architectural conflicts, and "Contract adjustments proposed". Never edit 01-contract.md here; the user decides. A rule that a recalled learning supports can become INFERRED, citing it.
+
+## End of the phase
+
+Add these two lines above the Result footer, then STOP:
+
+```text
+Phase 1 done:  <N> rules, <Q> open questions · reuse <…>, create <…>
+Phase 2 next:  Test cases — every behavior written as Given/When/Then, reviewed and locked by you
+```

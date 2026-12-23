@@ -42,4 +42,4 @@ Write each with its blast radius and how to undo it:
 
 ## Root cause (i05, b2)
 
-The causal chain from trigger to symptom, each step with `file:line`, the commit that introduced it, and why the tests missed it (no test at that layer, H2 hid vendor SQL, mocked dependency behaved differently, missing data shape). The fix then goes through `/fixing-bugs-test-first`.
+The causal chain from trigger to symptom, each step with `file:line`, the commit that introduced it, and why the tests missed it (no test at that layer, H2 hid vendor SQL, mocked dependency behaved differently, missing data shape). The fix then goes through `/bug-fix`.

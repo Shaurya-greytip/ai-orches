@@ -2,9 +2,9 @@
 
 | # | Flow · step | Gap | Fix |
 | --- | --- | --- | --- |
-| 1 | setup · doctor | `gh` found but origin is not GitHub; setup step 6 would write `PR tool: gh`, reviewing-pull-requests would then fail on `gh pr view` | doctor checks origin URL; setup writes `gh` only for a GitHub origin with `gh auth status` OK |
+| 1 | setup · doctor | `gh` found but origin is not GitHub; setup step 6 would write `PR tool: gh`, `review-pr` would then fail on `gh pr view` | doctor checks origin URL; setup writes `gh` only for a GitHub origin with `gh auth status` OK |
 | 2 | setup · doctor | entity detection only sees JPA `@Entity`; records/enums-based domains get no CONCEPTS seed | also list records and enums in the main package as candidate nouns |
-| 3 | tdd · start | `<tdd-docs>` is used by test-driven-ticket, define-contract, fix-bug and the brief, but nothing defines it any more (the old AGENTS.md line was replaced) | define it in test-driven-ticket: `docs/tdd`, or `local-docs/tdd` when AGENTS.md says work folders are not committed |
+| 3 | tdd · start | `<tdd-docs>` is used by `feature`, define-contract, fix-bug and the brief, but nothing defines it any more (the old AGENTS.md line was replaced) | define it in `feature`: `docs/tdd`, or `local-docs/tdd` when AGENTS.md says work folders are not committed |
 | 4 | tdd · p05 | gate accepts `Looks good`, `Go ahead`, `Proceed`; every other doc (flow-engine, skill-map, team guide) says only an explicit "approved" passes | one rule for every gate: "approved" (or "yes, approved"); anything else is answered and asked again |
 | 5 | all · rule | guardrails rule only matches `docs/<flow>/<ID>/state.md`; with local work folders (`local-docs/`) it never applies | rule says `docs/` or `local-docs/` |
 | 6 | tdd · p11 | red-baseline-report does not say how a scaffold shell's `UnsupportedOperationException` counts; verifiers can call it structural and block the gate | state it: thrown by a scaffold shell → behavioral RED (not implemented yet); structural = does not compile, load or set up |

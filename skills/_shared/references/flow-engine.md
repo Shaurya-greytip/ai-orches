@@ -1,6 +1,6 @@
 # Flow engine (refactor, spike, review, incident)
 
-Every flow other than TDD runs on these rules. TDD keeps its own, richer engine in `test-driven-ticket`. A flow skill says only what is specific to it: its todos, its gates, its artifacts and the role instructions its subagents read.
+Every flow other than TDD runs on these rules. TDD keeps its own, richer engine in `feature`. A flow skill says only what is specific to it: its todos, its gates, its artifacts and the role instructions its subagents read.
 
 ## The main chat is the orchestrator
 
@@ -66,7 +66,7 @@ Next:    <todo id> · runs in: <this chat | subagent name> — reply "next"<, or
 
 - **Recall** before the work: orch-curator `mode: recall` with the flow's `work:` description; findings go into the flow's recon or context artifact and their paths into `compound.recalled`.
 - **Lesson drafts** the moment a belief is corrected, written by the subagent that saw it (or by this chat for a read-only subagent's `lesson:` line).
-- **Capture** per AGENTS.md `Learning capture:` at the checkpoint, before the commit, and a sweep in the flow's learnings todo: `/capturing-learnings`.
+- **Capture** per AGENTS.md `Learning capture:` at the checkpoint, before the commit, and a sweep in the flow's learnings todo: `/capture-lesson`.
 - **Proof:** the close todo reports `compound` (recalled · applied · lessons · captured).
 
 ## Commits
@@ -79,4 +79,4 @@ A review of your own change (refactor r90, TDD p15) reads `git diff <base>` (bas
 
 ## Handoff
 
-When the chat grows long, or before stopping mid-flow: `/handing-off-a-session <ID>`.
+When the chat grows long, or before stopping mid-flow: `/pause-safely <ID>`.

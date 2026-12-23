@@ -17,7 +17,7 @@ spec = importlib.util.spec_from_file_location("orch_check", ORCH_CHECK)
 orch_check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(orch_check)
 FLOWS = orch_check.FLOWS
-FLOW_SKILL = {"refactor": "safe-refactoring", "spike": "time-boxed-spike", "review": "reviewing-pull-requests", "incident": "incident-response"}
+FLOW_SKILL = {"refactor": "refactor", "spike": "spike", "review": "review-pr", "incident": "incident"}
 AGENTS = ["orch-implementer", "orch-verifier", "orch-analyst", "orch-curator"]
 
 
@@ -78,20 +78,32 @@ def test_relative_links_resolve():
     assert not broken, broken
 
 
+# Commands that belong to Cursor or to a plugin we only mention
+FOREIGN = {"add-plugin", "create-skill", "wtf"}
+
+
 def test_slash_commands_exist():
-    names = set(skill_dirs())
-    missing = set()
+    """Every command a file tells someone to type, in `backticks` or in a code block, is a skill of this set."""
+    names, missing, seen = set(skill_dirs()), set(), 0
     for f in glob.glob(os.path.join(SET, "**", "*.md"), recursive=True) + glob.glob(os.path.join(SET, "**", "*.mdc"), recursive=True):
-        if "/original/" in f or "CHANGELOG" in f:
+        rel = os.path.relpath(f, SET)
+        if rel.startswith("original/") or "CHANGELOG" in f:
             continue
-        for cmd in re.findall(r"(?<![\w/.>])/((?:tdd|orch|refactor|spike|review|incident)-[a-z-]+)", read(f)):
-            if cmd not in names:
-                missing.add(f"{os.path.relpath(f, SET)}: /{cmd}")
-    assert not missing, sorted(missing)
+        for cmd in re.findall(r"(?:(?<![\w)>])`|^\s*)/([a-z]+(?:-[a-z]+)*)(?=[`\s])", read(f), flags=re.M):
+            seen += 1
+            if cmd not in names | FOREIGN and not cmd.startswith("ce-"):
+                missing.add(f"{rel}: /{cmd}")
+    assert seen > 60 and not missing, sorted(missing)
 
 
-OLD = r"tdd-(implementer|verifier|analyst|curator|help|setup-repo|handoff-session|recall-learnings|capture-learning|refresh-learnings)\b|tdd_doctor|tdd_learning_check|Desktop/skill"
-MIGRATION_FILES = {"install.sh", "CHANGELOG.md", "orch_doctor.py", "setting-up-a-repo/SKILL.md", "INSTALL.md"}
+def test_names_are_short():
+    """The pstack way: a name is what you would say out loud, at most three words."""
+    for d in skill_dirs():
+        assert len(d.split("-")) <= 3 and len(d) <= 20, d
+
+
+OLD = r"(?<![\w-])(test-driven-ticket|fixing-bugs-test-first|safe-refactoring|time-boxed-spike|reviewing-pull-requests|incident-response|setting-up-a-repo|using-ai-orchestrator|handing-off-a-session|handling-requirement-changes|recalling-learnings|capturing-learnings|refreshing-learnings|designing-test-cases|planning-slices|writing-failing-tests|implementing-a-slice|documenting-the-api|reviewing-ticket-changes|verifying-and-closing|defining-the-contract|scanning-the-codebase)(?![\w-])|tdd-(implementer|verifier|analyst|curator|help|setup-repo|handoff-session|recall-learnings|capture-learning|refresh-learnings)\b|tdd_doctor|tdd_learning_check|Desktop/skill"
+MIGRATION_FILES = {"install.sh", "CHANGELOG.md", "orch_doctor.py", "setup-repo/SKILL.md", "INSTALL.md"}
 
 
 def test_old_names_only_in_migration_code():
@@ -195,7 +207,7 @@ def test_flow_names_its_engine(flow):
 # --- always-on files stay small ---------------------------------------------------------------
 
 def test_guardrails_rule_is_small_and_covers_every_flow():
-    text = read(SKILLS, "setting-up-a-repo", "templates", "rules", "orch-guardrails.mdc")
+    text = read(SKILLS, "setup-repo", "templates", "rules", "orch-guardrails.mdc")
     body = text.split("---", 2)[2]
     assert len(body.split()) <= 120, f"guardrails rule has {len(body.split())} words; it is in every chat"
     for flow in list(FLOWS) + ["tdd"]:
@@ -203,7 +215,7 @@ def test_guardrails_rule_is_small_and_covers_every_flow():
 
 
 def test_agents_section_is_small():
-    text = read(SKILLS, "setting-up-a-repo", "templates", "AGENTS.section.md")
+    text = read(SKILLS, "setup-repo", "templates", "AGENTS.section.md")
     assert len(re.sub(r"<!--.*?-->", "", text, flags=re.S).split()) <= 220
 
 
@@ -220,32 +232,32 @@ def test_skill_lists_every_stage(flow):
 
 # --- Compound Engineering stays an add-on -----------------------------------------------------
 
-TDD_STEPS = ["test-driven-ticket/phases", "designing-test-cases", "planning-slices", "writing-failing-tests", "implementing-a-slice",
-             "documenting-the-api", "reviewing-ticket-changes", "verifying-and-closing",
-             "handling-requirement-changes", "fixing-bugs-test-first"]
+TDD_STEPS = ["feature/phases", "test-cases", "slice-plan", "red-tests", "build-slice",
+             "api-docs", "review-ticket", "close-ticket",
+             "requirement-changed", "bug-fix"]
 
 
 @pytest.mark.parametrize("d", TDD_STEPS)
 def test_tdd_steps_do_not_depend_on_compound_engineering(d):
     for f in glob.glob(os.path.join(SKILLS, d, "**", "*.md"), recursive=True):
         hit = re.search(r"Compound Engineering|\bce-[a-z]+", read(f))
-        assert not hit, f"{os.path.relpath(f, SET)} names '{hit.group(0)}'; it belongs in test-driven-ticket/references/compound-engineering.md"
+        assert not hit, f"{os.path.relpath(f, SET)} names '{hit.group(0)}'; it belongs in feature/references/compound-engineering.md"
 
 
 def test_compound_engineering_has_one_conditional_link():
-    text = read(SKILLS, "test-driven-ticket", "SKILL.md")
+    text = read(SKILLS, "feature", "SKILL.md")
     lines = [l for l in text.splitlines() if "compound-engineering.md" in l]
     assert len(lines) == 1 and "only when AGENTS.md says `Compound Engineering: enabled`" in lines[0]
-    assert "Compound Engineering: disabled" in read(SKILLS, "setting-up-a-repo", "templates", "AGENTS.section.md")
+    assert "Compound Engineering: disabled" in read(SKILLS, "setup-repo", "templates", "AGENTS.section.md")
 
 
 # --- a TDD story is five phases ---------------------------------------------------------------
 
-TDD = os.path.join(SKILLS, "test-driven-ticket")
+TDD = os.path.join(SKILLS, "feature")
 
 
 def phase_table():
-    """{'1 Understand': (todo ids, instructions cell)} from test-driven-ticket/SKILL.md."""
+    """{'1 Understand': (todo ids, instructions cell)} from feature/SKILL.md."""
     rows = re.findall(r"^\| (\d [^|]+?) \| [^|]+ \| ([^|]+) \| ([^|]+) \|$", read(TDD, "SKILL.md"), flags=re.M)
     return {name: (re.findall(r"`(p\d\d-[a-z-]+)`", todos), where) for name, todos, where in rows}
 

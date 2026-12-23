@@ -5,7 +5,7 @@ import pytest
 
 from conftest import LEARNING_CHECK, SKILLS, TDD_CHECK, py, write
 
-TEMPLATE = os.path.join(SKILLS, "test-driven-ticket", "references", "state-template.md")
+TEMPLATE = os.path.join(SKILLS, "feature", "references", "state-template.md")
 
 
 def ticket(git_repo, repo_line=None, stage=None):

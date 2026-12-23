@@ -57,7 +57,7 @@ def test_mid_slice_shows_done_pending_and_next(git_repo):
     assert "Waiting on you:  nothing" in out and "Check first" not in out
     assert re.search(r"1\. next +run lf-03-fee-periods", out)
     assert "run lf-03-fee-periods to lf-04-gold-exemption" in out
-    assert "/handling-requirement-changes PROJ-42" in out
+    assert "/requirement-changed PROJ-42" in out
 
 
 def test_green_count_that_history_does_not_support_is_flagged(git_repo):
@@ -93,11 +93,11 @@ def test_story_before_the_plan_says_slices_are_unknown(git_repo):
           drop=["03-test-cases.md", "04-lock-ledger.md", "05-plan.md", "06-tc-mapping.md"])
     _, out = ask(git_repo)
     assert "Phase 2 of 5: Test cases · Done 2 of 18 · Pending 16 + the slices (planned at p07)" in out, out
-    assert "/handling-requirement-changes" not in out and "Tests GREEN" not in out
+    assert "/requirement-changed" not in out and "Tests GREEN" not in out
 
 
 def test_brand_new_ticket_starts_at_p01_with_all_five_phases(git_repo):
-    template = open(os.path.join(SKILLS, "test-driven-ticket", "references", "state-template.md"), encoding="utf-8").read()
+    template = open(os.path.join(SKILLS, "feature", "references", "state-template.md"), encoding="utf-8").read()
     write(git_repo / "docs/tdd/PROJ-123/state.md", template)
     _, out = ask(git_repo)
     assert "Phase 1 of 5: Understand · Done 0 of 18" in out and "p01-contract  ← next" in out, out
@@ -164,7 +164,7 @@ def test_several_open_items_are_short_and_use_full_commands(git_repo):
                      {"severity": "SEV2", "status": "open"}).replace("id: T-1", "id: INC-1"))
     _, out = ask(git_repo)
     assert out.index("INC-1 · Incident") < out.index("PROJ-42 · TDD story"), "production first"
-    assert "\nDONE" not in out and "/test-driven-ticket PROJ-42" in out and "/incident-response INC-1" in out, out
+    assert "\nDONE" not in out and "/feature PROJ-42" in out and "/incident INC-1" in out, out
     assert not re.search(r"\d\. next ", out), "a bare next is ambiguous with two open items"
     code, one = ask(git_repo, "proj-42")
     assert code == 0 and "\nPENDING" in one and "INC-1" not in one and not re.search(r"\d\. next ", one), one
@@ -180,7 +180,7 @@ def test_uncommitted_work_offers_commit(git_repo):
 
 def test_empty_repo_and_unknown_id(git_repo):
     code, out = ask(git_repo)
-    assert code == 0 and "Nothing is recorded in this repo yet" in out and "/setting-up-a-repo" in out, out
+    assert code == 0 and "Nothing is recorded in this repo yet" in out and "/setup-repo" in out, out
     code, out = ask(git_repo, "NOPE-1")
     assert code == 1 and "No work item 'NOPE-1'" in out
 

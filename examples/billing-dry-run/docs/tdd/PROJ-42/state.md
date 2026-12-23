@@ -66,12 +66,12 @@ commits: []                # e.g. ["a1b2c3d rot-07-validator"]
 
 | File | Written by | Status |
 | --- | --- | --- |
-| 01-contract.md | defining-the-contract | |
-| 02-recon.md | scanning-the-codebase | |
-| 03-test-cases.md | designing-test-cases | |
-| 04-lock-ledger.md | handling-requirement-changes | |
-| 05-plan.md | planning-slices | |
-| 06-tc-mapping.md | writing-failing-tests | |
+| 01-contract.md | phase 1 | |
+| 02-recon.md | phase 1 | |
+| 03-test-cases.md | `test-cases` | |
+| 04-lock-ledger.md | `requirement-changed` | |
+| 05-plan.md | `slice-plan` | |
+| 06-tc-mapping.md | `red-tests` | |
 
 ## History
 

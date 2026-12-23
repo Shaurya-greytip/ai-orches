@@ -8,7 +8,7 @@ The flows and the four subagents are language-neutral. Everything that depends o
 
 ## How a pack is picked
 
-1. `/setting-up-a-repo` detects the stack (the doctor prints `stack: java, Spring Boot: yes|no`) and writes the `Stack:` line into the `## AI orchestrator` section of AGENTS.md.
+1. `/setup-repo` detects the stack (the doctor prints `stack: java, Spring Boot: yes|no`) and writes the `Stack:` line into the `## AI orchestrator` section of AGENTS.md.
 2. Every subagent reads that line. When it names a pack, the subagent reads the pack's `README.md` and then **only** the files its row lists for the todo being run.
 3. `Stack: other` or no line: there is no pack. Follow the repo's own tests, build files and neighbouring code; never fill the gap with examples from another language.
 

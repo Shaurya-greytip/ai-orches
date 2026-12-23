@@ -18,32 +18,32 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.dirname(os.path.dirname(HERE))
-sys.path[:0] = [os.path.join(SKILLS, "_shared", "scripts"), os.path.join(SKILLS, "test-driven-ticket", "scripts")]
+sys.path[:0] = [os.path.join(SKILLS, "_shared", "scripts"), os.path.join(SKILLS, "feature", "scripts")]
 import orch_check  # noqa: E402  (queue table, stages and gates of the four non-TDD flows)
 import tdd_check   # noqa: E402  (plan todos of a TDD ticket)
 
 START = {  # flow key -> (name, command)
-    "tdd": ("TDD story", "/test-driven-ticket"),
-    "bugfix": ("TDD bug", "/fixing-bugs-test-first"),
-    "refactor": ("Refactor", "/safe-refactoring"),
-    "spike": ("Spike", "/time-boxed-spike"),
-    "review": ("PR review", "/reviewing-pull-requests"),
-    "incident": ("Incident", "/incident-response"),
+    "tdd": ("TDD story", "/feature"),
+    "bugfix": ("TDD bug", "/bug-fix"),
+    "refactor": ("Refactor", "/refactor"),
+    "spike": ("Spike", "/spike"),
+    "review": ("PR review", "/review-pr"),
+    "incident": ("Incident", "/incident"),
 }
 NEW_WORK = [
-    ("/test-driven-ticket <TICKET>", "build new behavior from a story"),
-    ("/fixing-bugs-test-first <BUG-ID>", "fix a bug, failing test first"),
-    ("/safe-refactoring <target> <goal>", "better structure, same behavior"),
-    ("/time-boxed-spike <question>", "find out if something can work"),
-    ("/reviewing-pull-requests <number>", "review someone's PR"),
-    ("/incident-response <INC-ID> <symptom>", "production is broken now"),
+    ("/feature <TICKET>", "build new behavior from a story"),
+    ("/bug-fix <BUG-ID>", "fix a bug, failing test first"),
+    ("/refactor <target> <goal>", "better structure, same behavior"),
+    ("/spike <question>", "find out if something can work"),
+    ("/review-pr <number>", "review someone's PR"),
+    ("/incident <INC-ID> <symptom>", "production is broken now"),
 ]
 # A TDD story before its plan exists. The slices are only known once p07 has written 05-plan.md.
 SKELETON = ["p01-contract", "p02-recon", "p03-test-strategy", "p04-test-cases", "p05-tc-review-gate", "p06-tc-lock",
             "p07-impl-plan", "p08-plan-review-gate", "p09-test-suite", "p10-tc-mapping", "p11-red-baseline",
             "p12-openapi", "p13-regression", "p14-traceability", "p15-adversarial", "p16-learnings",
             "p17-quality-gate", "p18-changelog"]
-PHASES = ["1 Understand", "2 Test cases", "3 Plan and RED", "4 Build", "5 Close"]  # same as test-driven-ticket/SKILL.md
+PHASES = ["1 Understand", "2 Test cases", "3 Plan and RED", "4 Build", "5 Close"]  # same as feature/SKILL.md
 PHASE_OF = {"p01": 0, "p02": 0, "p03": 1, "p04": 1, "p05": 1, "p06": 1, "p07": 2, "p08": 2, "p09": 2, "p10": 2, "p11": 2,
             "p12": 4, "p13": 4, "p14": 4, "p15": 4, "p16": 4, "p17": 4, "p18": 4}
 TDD_GATES = {"p05": "03-test-cases.md", "p06": "03-test-cases.md", "p08": "05-plan.md", "p10": "06-tc-mapping.md",
@@ -255,7 +255,7 @@ def options_for(item, only_one, dirty, root):
     go = "next" if only_one else start
     notes = sorted(glob.glob(os.path.join(item.folder, "handoff-*.md")))
     if notes and os.path.getmtime(notes[-1]) >= os.path.getmtime(os.path.join(item.folder, "state.md")):
-        out.append((f"/handing-off-a-session resume {os.path.relpath(notes[-1], root)}", "pick up the notes from the last session"))
+        out.append((f"/pause-safely resume {os.path.relpath(notes[-1], root)}", "pick up the notes from the last session"))
     if item.st.get("lastRun.todo", "none") not in ("none", ""):
         out.append((go, f"see the question from {item.st['lastRun.todo']} again, then answer it"))
     elif nxt is None:
@@ -281,8 +281,8 @@ def options_for(item, only_one, dirty, root):
     if only_one and dirty and item.flow in ("tdd", "refactor") and any(s.done for s in item.steps):
         out.append(("commit", f"save the last finished step ({dirty} uncommitted change{'s' if dirty != 1 else ''} in the repo)"))
     if item.key == "tdd" and item.st.get("tcLock.locked", "false").lower() == "true":
-        out.append((f"/handling-requirement-changes {item.id} <what changed>", "the requirement changed, or a locked test looks wrong"))
-    out.append((f"/handing-off-a-session {item.id}", "stop here and save the context"))
+        out.append((f"/requirement-changed {item.id} <what changed>", "the requirement changed, or a locked test looks wrong"))
+    out.append((f"/pause-safely {item.id}", "stop here and save the context"))
     return out
 
 
@@ -361,7 +361,7 @@ def main(argv):
         print()
     if not want:
         agents = orch_check.read(os.path.join(root, "AGENTS.md")) or ""
-        fresh = [] if "## AI orchestrator" in agents else [("/setting-up-a-repo", "do this first: this repo is not set up yet")]
+        fresh = [] if "## AI orchestrator" in agents else [("/setup-repo", "do this first: this repo is not set up yet")]
         print("OR START SOMETHING NEW" if open_items else "YOU CAN START")
         print_options(fresh + NEW_WORK, n)
     return 0

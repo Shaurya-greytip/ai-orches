@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.6.0 — 2026-12-23
+
+**Short names, the pstack way.** pstack's skills and playbooks are named with what you would say out loud: `how`, `recall`, *bug fix*, *pause safely*. The names here were long and read like chapter titles. Behavior is unchanged.
+
+| Before | Now | From pstack |
+| --- | --- | --- |
+| **The commands that stay** | | |
+| `what-to-do` | `what-to-do` | like `figure-it-out` |
+| `test-driven-ticket` | `feature` | Feature playbook |
+| `fixing-bugs-test-first` | `bug-fix` | Bug fix playbook |
+| `safe-refactoring` | `refactor` | Refactoring playbook |
+| `time-boxed-spike` | `spike` | one plain word, like `swarm`, `arena` |
+| `reviewing-pull-requests` | `review-pr` | |
+| `incident-response` | `incident` | |
+| `setting-up-a-repo` | `setup-repo` | `setup-pstack` |
+| **Helpers** | | |
+| `using-ai-orchestrator` | `orch-help` | `poteto-help` |
+| `handing-off-a-session` | `pause-safely` | Pause safely playbook |
+| `handling-requirement-changes` | `requirement-changed` | |
+| `recalling-learnings` | `recall-lessons` | `recall` |
+| `capturing-learnings` | `capture-lesson` | `reflect` |
+| `refreshing-learnings` | `refresh-lessons` | |
+| **TDD steps (leave the menu as phases 2 to 5 are folded)** | | |
+| `designing-test-cases` | `test-cases` | |
+| `planning-slices` | `slice-plan` | |
+| `writing-failing-tests` | `red-tests` | |
+| `implementing-a-slice` | `build-slice` | |
+| `documenting-the-api` | `api-docs` | |
+| `reviewing-ticket-changes` | `review-ticket` | |
+| `verifying-and-closing` | `close-ticket` | |
+
+- **Names left out on purpose:** `tdd`, `recall`, `reflect`, `prototype` and `review` are already used by pstack, mattpocock-skills or addyosmani agent-skills. None of the new names is.
+- **Not renamed:** the `orch-*` subagents, the scripts, the work folders (`docs/tdd/`, …), `flow:` values and todo ids. Open tickets carry on.
+- The doctor lists the old names it finds in a repo's AGENTS.md. New tests: every command a file tells you to type exists, no old name is left anywhere, and a name is at most three words.
+
+**Upgrading:** `./install.sh`, restart Cursor, then `/setup-repo` once in each repo so its AGENTS.md lists the new names.
+
 ## 1.5.0 — 2026-12-23
 
 **A TDD story is five phases, and you type one command.** 23 entries in Cursor's `/` menu were too many to know what to do with, and 15 of them were internal steps. Cursor's editor cannot hide a skill from that menu, so the steps become files inside `test-driven-ticket/phases/`, one phase per release. Target: 8 commands.

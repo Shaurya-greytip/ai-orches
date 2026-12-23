@@ -1,6 +1,6 @@
 # Running todos in subagents (refactor, spike, review, incident)
 
-TDD has its own version of this file in `test-driven-ticket/references/subagents.md`; the protocol is the same.
+TDD has its own version of this file in `feature/references/subagents.md`; the protocol is the same.
 
 The main chat never writes product or test code, never reads source files and never reads full build or test output. That happens in a subagent with its own context window, and only a short RESULT block (about 15 lines) comes back.
 
@@ -46,7 +46,7 @@ Do not paste artifacts, code, diffs, logs or earlier results into the brief; the
 
 Use the Task tool with `subagent_type` = `orch-implementer`, `orch-verifier`, `orch-analyst` or `orch-curator`.
 
-**Type not available** (a known Cursor issue, or not installed): use the `generalPurpose` subagent and start the brief with `First read <agent file> and follow it exactly.`, giving the resolved path (`$CURSOR_HOME/agents/<name>.md`, normally `~/.cursor/agents/<name>.md`). That subagent has write tools, so for orch-analyst add `You must not create, edit or delete any file.` and run such calls one at a time, never in parallel. Tell the user once that `/setting-up-a-repo` checks the install.
+**Type not available** (a known Cursor issue, or not installed): use the `generalPurpose` subagent and start the brief with `First read <agent file> and follow it exactly.`, giving the resolved path (`$CURSOR_HOME/agents/<name>.md`, normally `~/.cursor/agents/<name>.md`). That subagent has write tools, so for orch-analyst add `You must not create, edit or delete any file.` and run such calls one at a time, never in parallel. Tell the user once that `/setup-repo` checks the install.
 
 **No Task tool at all** (Ask or Plan mode): do not do the work here. Say `This step runs in a subagent and needs Agent mode. Press Shift+Tab to switch to Agent, then reply "next".` and stop.
 
@@ -62,7 +62,7 @@ Writing subagents (orch-implementer, orch-verifier) run **one at a time, in the 
 
 Never open the files a subagent changed to double-check them here. The user reviews the diff in Source Control. If something looks wrong, delegate a check to orch-analyst.
 
-**Read-only subagents cannot write.** When orch-analyst returns a `lesson:` or findings, this chat writes them: the lesson draft to `<workDir>/lessons/<NN-slug>.md` (template: `<skillsDir>/capturing-learnings/references/lesson-draft-template.md`), findings into the flow's artifact.
+**Read-only subagents cannot write.** When orch-analyst returns a `lesson:` or findings, this chat writes them: the lesson draft to `<workDir>/lessons/<NN-slug>.md` (template: `<skillsDir>/capture-lesson/references/lesson-draft-template.md`), findings into the flow's artifact.
 
 ## Batches
 

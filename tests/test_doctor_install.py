@@ -9,7 +9,7 @@ from conftest import DOCTOR, INSTALL, SKILLS, py, run, write
 
 AGENTS = ["orch-implementer", "orch-verifier", "orch-analyst", "orch-curator"]
 N_SKILLS = len([d for d in os.listdir(SKILLS) if os.path.isfile(os.path.join(SKILLS, d, "SKILL.md"))])
-TEMPLATES = os.path.join(SKILLS, "setting-up-a-repo", "templates")
+TEMPLATES = os.path.join(SKILLS, "setup-repo", "templates")
 
 
 @pytest.fixture
@@ -80,7 +80,7 @@ def test_to_harness(tmp_path, cursor_home):
     harness.mkdir()
     code, out = install(cursor_home, "--to-harness", str(harness))
     assert code == 0, out
-    assert (harness / "skills" / "ai-orchestrator" / "using-ai-orchestrator" / "SKILL.md").is_file()
+    assert (harness / "skills" / "ai-orchestrator" / "orch-help" / "SKILL.md").is_file()
     assert (harness / "agents" / "orch-curator.md").is_file()
     assert not cursor_home.exists()
 
@@ -121,7 +121,7 @@ GRADLE = {"Compile": "`./gradlew compileJava compileTestJava`", "Scoped tests": 
 
 
 def filled_section(commands):
-    """The template with every <TODO> answered, as /setting-up-a-repo leaves it."""
+    """The template with every <TODO> answered, as /setup-repo leaves it."""
     lines = []
     for line in open(os.path.join(TEMPLATES, "AGENTS.section.md")).read().splitlines():
         m = re.match(r"^\| (Compile|Scoped tests|All tests|Quality gate) \|", line)
@@ -138,7 +138,7 @@ def filled_section(commands):
 
 
 def set_up(repo, commands=GRADLE):
-    """What /setting-up-a-repo writes after every yes."""
+    """What /setup-repo writes after every yes."""
     rules = repo / ".cursor" / "rules"
     rules.mkdir(parents=True, exist_ok=True)
     shutil.copy(os.path.join(TEMPLATES, "rules", "orch-guardrails.mdc"), rules)
@@ -189,18 +189,18 @@ def test_doctor_flags_old_setup(git_repo, cursor_home):
 def test_doctor_flags_a_skill_installed_twice(git_repo, cursor_home):
     install(cursor_home)
     set_up(gradle_repo(git_repo))
-    write(git_repo / ".cursor" / "skills" / "copy" / "test-driven-ticket" / "SKILL.md", "---\nname: test-driven-ticket\n---\n")
+    write(git_repo / ".cursor" / "skills" / "copy" / "feature" / "SKILL.md", "---\nname: feature\n---\n")
     code, out = doctor(git_repo, cursor_home)
-    assert "skill 'test-driven-ticket' installed 2 times" in out
+    assert "skill 'feature' installed 2 times" in out
 
 
 def test_doctor_flags_old_skill_names_in_agents_md(git_repo, cursor_home):
     install(cursor_home)
     set_up(gradle_repo(git_repo))
     p = git_repo / "AGENTS.md"
-    p.write_text(p.read_text().replace("/test-driven-ticket", "/tdd-run-ticket").replace("/reviewing-pull-requests", "/review-pr"))
+    p.write_text(p.read_text().replace("/feature", "/tdd-run-ticket").replace("/review-pr", "/reviewing-pull-requests"))
     code, out = doctor(git_repo, cursor_home)
-    assert "uses old skill names (review-pr, tdd-run-ticket)" in out
+    assert "uses old skill names (reviewing-pull-requests, tdd-run-ticket)" in out
 
 
 def test_doctor_flags_outdated_rule(git_repo, cursor_home):

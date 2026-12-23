@@ -1,92 +1,92 @@
 {
  "1": [
-  "recalling-learnings"
+  "recall-lessons"
  ],
  "2": [
   "none"
  ],
  "3": [
-  "reviewing-pull-requests"
+  "review-pr"
  ],
  "4": [
-  "reviewing-pull-requests"
+  "review-pr"
  ],
  "5": [
-  "time-boxed-spike"
+  "spike"
  ],
  "6": [
-  "time-boxed-spike"
+  "spike"
  ],
  "7": [
-  "time-boxed-spike"
+  "spike"
  ],
  "8": [
-  "incident-response"
+  "incident"
  ],
  "9": [
-  "reviewing-pull-requests",
+  "review-pr",
   "none"
  ],
  "10": [
-  "incident-response"
+  "incident"
  ],
  "11": [
   "none"
  ],
  "12": [
   "none",
-  "safe-refactoring"
+  "refactor"
  ],
  "13": [
-  "test-driven-ticket"
+  "feature"
  ],
  "14": [
-  "safe-refactoring"
+  "refactor"
  ],
  "15": [
-  "test-driven-ticket"
+  "feature"
  ],
  "16": [
-  "recalling-learnings"
+  "recall-lessons"
  ],
  "17": [
-  "handing-off-a-session"
+  "pause-safely"
  ],
  "18": [
-  "time-boxed-spike"
+  "spike"
  ],
  "19": [
-  "refreshing-learnings"
+  "refresh-lessons"
  ],
  "20": [
   "none"
  ],
  "21": [
-  "safe-refactoring"
+  "refactor"
  ],
  "22": [
-  "safe-refactoring"
+  "refactor"
  ],
  "23": [
   "none"
  ],
  "24": [
-  "incident-response"
+  "incident"
  ],
  "25": [
-  "test-driven-ticket"
+  "feature"
  ],
  "26": [
-  "reviewing-pull-requests"
+  "review-pr"
  ],
  "27": [
-  "incident-response"
+  "incident"
  ],
  "28": [
-  "fixing-bugs-test-first"
+  "bug-fix"
  ],
  "29": [
-  "safe-refactoring"
+  "refactor"
  ],
  "30": [
   "none"
@@ -95,50 +95,50 @@
   "none"
  ],
  "32": [
-  "time-boxed-spike"
+  "spike"
  ],
  "33": [
-  "handling-requirement-changes"
+  "requirement-changed"
  ],
  "34": [
-  "test-driven-ticket"
+  "feature"
  ],
  "35": [
-  "reviewing-pull-requests"
+  "review-pr"
  ],
  "36": [
   "none"
  ],
  "37": [
-  "incident-response",
-  "fixing-bugs-test-first"
+  "incident",
+  "bug-fix"
  ],
  "38": [
-  "capturing-learnings"
+  "capture-lesson"
  ],
  "39": [
-  "handling-requirement-changes"
+  "requirement-changed"
  ],
  "40": [
   "none"
  ],
  "41": [
-  "fixing-bugs-test-first"
+  "bug-fix"
  ],
  "42": [
-  "fixing-bugs-test-first"
+  "bug-fix"
  ],
  "43": [
   "none",
-  "test-driven-ticket"
+  "feature"
  ],
  "44": [
-  "refreshing-learnings"
+  "refresh-lessons"
  ],
  "45": [
-  "safe-refactoring"
+  "refactor"
  ],
  "46": [
-  "handing-off-a-session"
+  "pause-safely"
  ]
 }
