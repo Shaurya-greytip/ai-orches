@@ -29,5 +29,3 @@ Start every reply with `━━ TDD · <TICKET> · Stage 6/10 Slices · <slice id
 ## When all locked TCs are GREEN
 
 Say so and set `nextTodo: p12-openapi`. STOP.
-
-With Compound Engineering enabled, an unclear failure can go to `/ce-debug` (Diagnosis only); the fix still happens in a orch-implementer slice. Never `ce-work`.

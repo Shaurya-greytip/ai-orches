@@ -33,7 +33,7 @@ Post its RESULT (counts per entity and group, uncovered rules). Do not load the 
 ## p05-tc-review-gate ★ (this chat + orch-analyst)
 
 1. Run the checker.
-2. Send orch-analyst the brief for `p05-tc-review-gate`. It reviews 03-test-cases.md against the contract through four lenses: **coherence** (no contradictions), **testability** (every Then observable), **coverage** (every rule has a TC), **scope** (nothing the contract excludes). With Compound Engineering enabled, `/ce-doc-review` on the file can add reviewers.
+2. Send orch-analyst the brief for `p05-tc-review-gate`. It reviews 03-test-cases.md against the contract through four lenses: **coherence** (no contradictions), **testability** (every Then observable), **coverage** (every rule has a TC), **scope** (nothing the contract excludes).
 3. Present: open questions (all answered or explicitly deferred), the lens findings, totals by entity, important risks, and "full list: 03-test-cases.md".
 4. STOP for an explicit "approved". Anything else ("looks good", "go ahead", a question) is answered, and approval asked again. Record it in state.md `gates.p05`.
 

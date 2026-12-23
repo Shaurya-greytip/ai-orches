@@ -323,3 +323,19 @@ def test_doctor_warns_when_stack_line_disagrees(git_repo, cursor_home):
 def test_install_ships_the_stack_packs(cursor_home):
     install(cursor_home)
     assert (cursor_home / "skills" / "ai-orchestrator" / "_shared" / "stacks" / "java" / "testing.md").is_file()
+
+
+def test_doctor_is_fine_with_compound_engineering_installed_but_off(git_repo, cursor_home):
+    install(cursor_home)
+    set_up(git_repo)
+    write(cursor_home / "skills" / "ce-compound" / "SKILL.md", "---\nname: ce-compound\n---\n")
+    _, out = doctor(git_repo, cursor_home)
+    assert "the flows ignore it" in out, out
+    assert not [l for l in out.splitlines() if l.startswith("WARN") and "Compound" in l], out
+
+
+def test_installed_what_to_do_finds_its_helpers(git_repo, cursor_home):
+    """The script borrows the two checkers' readers, so the installed layout must keep them reachable."""
+    install(cursor_home)
+    code, out = py(str(cursor_home / "skills" / "ai-orchestrator" / "what-to-do" / "scripts" / "what_to_do.py"), str(git_repo))
+    assert code == 0 and "Nothing is recorded in this repo yet" in out, out

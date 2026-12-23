@@ -23,7 +23,7 @@ Brief `todo: b1-repro`. It adds a regression test, named with the bug id, where 
 
 ## b2-root-cause (orch-analyst, or Debug mode)
 
-First a orch-curator recall with `work:` the symptoms and module (a recorded lesson may already explain it). Then brief `todo: b2-root-cause`. It returns the causal chain trigger → symptom with file:line per step, the minimal fix, other affected places, and why tests missed it. For an intermittent or environment bug, offer Cursor's **Debug** mode in this chat instead (remove any temporary logging before b3). Write it into bug.md "Root cause" and ask: **fix now** · **diagnosis only** · **escalate**. With Compound Engineering enabled, `/ce-debug` (Diagnosis only) is an alternative.
+First a orch-curator recall with `work:` the symptoms and module (a recorded lesson may already explain it). Then brief `todo: b2-root-cause`. It returns the causal chain trigger → symptom with file:line per step, the minimal fix, other affected places, and why tests missed it. For an intermittent or environment bug, offer Cursor's **Debug** mode in this chat instead (remove any temporary logging before b3). Write it into bug.md "Root cause" and ask: **fix now** · **diagnosis only** · **escalate**.
 
 ## b3-fix (orch-implementer)
 

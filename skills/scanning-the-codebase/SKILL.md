@@ -18,4 +18,4 @@ Start every reply with `━━ TDD · <TICKET> · Stage 2/10 Codebase scan · p0
 3. Update state.md: `stage: recon`, `nextTodo: p03-test-strategy`, history line.
 4. Post: Reuse / Modify / Create (one line each), relevant learnings (one line each), naming conventions found, architectural conflicts, and "Contract adjustments proposed". Never edit 01-contract.md here; the user decides.
 
-With Compound Engineering enabled, `/ce-explain` helps with an unfamiliar area. STOP.
+STOP.

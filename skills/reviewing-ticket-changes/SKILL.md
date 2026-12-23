@@ -25,4 +25,4 @@ First a orch-curator recall (recalling-learnings) with `work:` the files and mod
 
 Post the findings. A finding that exposed a real defect is a lesson: write the analyst's `lesson:` draft to `<ticketDir>/lessons/` (it cannot write) and capture it per policy. A known pattern the diff repeated means that learning did not stop the repeat: say so, so the capture escalates it. Ask which findings to fix. Each accepted fix becomes an extra orch-implementer slice (`<px>-NN-fix-<slug>`, added to 05-plan.md first: test-driven-ticket "Extra slices"); a fix that changes behavior goes through handling-requirement-changes first.
 
-With Compound Engineering enabled, `/ce-code-review` (report-only) can add a second opinion on Pass 2 and `/ce-simplify-code` on the simplifications. Locked tests and safety checks are never simplified away. STOP.
+Locked tests and safety checks are never simplified away. STOP.

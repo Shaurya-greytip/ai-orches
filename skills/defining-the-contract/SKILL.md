@@ -10,7 +10,6 @@ description: TDD stage p01-contract. Reads a JIRA story, SRS or spec and writes 
 Start every reply with `━━ TDD · <TICKET> · Stage 1/10 Contract · p01-contract ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** every rule is classified, open questions are listed, and state.md is updated.
-**With Compound Engineering (optional):** if the idea is still vague, `/ce-brainstorm` first (requirements only) and use its output here.
 
 Goal: understand the requirement and write it down as a contract before anything else happens. No code changes in this stage.
 

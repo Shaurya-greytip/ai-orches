@@ -29,8 +29,8 @@ When a RESULT carries `lesson:`, capture **before** the commit, so the guard shi
 
 The capture always runs in **orch-curator**, so this chat stays small. Which engine it uses:
 
-- **Compound Engineering enabled** (AGENTS.md): `engine: ce`. The curator runs the `ce-compound` skill with `mode:non-interactive` on the lesson draft. CE's engine is the stronger one: overlap finder, session-history probe, grounding validator, packs. If the skill is not available inside the subagent, the curator says so and captures with its own rules.
-- **Not enabled:** `engine: own`, the curator's own condensed version of the same method.
+- **Default:** `engine: own`, the curator's own rules. No other plugin is needed.
+- **Only when AGENTS.md says `Compound Engineering: enabled`:** `engine: ce`. The curator runs the `ce-compound` skill with `mode:non-interactive` on the lesson draft. If that skill is not available inside the subagent, the curator says so and captures with its own rules.
 
 Both write the same `docs/solutions/` schema, so you can switch any time.
 

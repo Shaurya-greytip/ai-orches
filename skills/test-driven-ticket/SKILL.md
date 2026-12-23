@@ -48,9 +48,9 @@ All test cases (reviewed and locked), the whole slice plan, the complete test su
 | 9 | Learnings | `p16-learnings` (and every lesson checkpoint) | capturing-learnings | orch-curator |
 | 10 | Verify and close | `p17-quality-gate` ★, `p18-changelog` | verifying-and-closing | orch-verifier / this chat |
 
-★ = hard gate. **Side doors:** `/using-ai-orchestrator` · `/setting-up-a-repo` · `/fixing-bugs-test-first` · `/handling-requirement-changes` · `/handing-off-a-session` · `/recalling-learnings` · `/capturing-learnings` · `/refreshing-learnings`.
+★ = hard gate. **Side doors:** `/what-to-do` · `/using-ai-orchestrator` · `/setting-up-a-repo` · `/fixing-bugs-test-first` · `/handling-requirement-changes` · `/handing-off-a-session` · `/recalling-learnings` · `/capturing-learnings` · `/refreshing-learnings`.
 
-**Compounding.** Every ticket reads what earlier tickets learned and leaves something behind: recall at p02 (whole ticket), p07 (per slice, as `Known traps`), p15 (against the diff) and bugfix b2; a lesson draft the moment a subagent's belief is corrected; capture at that checkpoint so the guard ships in the same commit; a process retro at p16; refresh now and then. state.md `compound` is the ledger. **Compound Engineering:** [references/compound-engineering.md](references/compound-engineering.md).
+**Compounding.** Every ticket reads what earlier tickets learned and leaves something behind: recall at p02 (whole ticket), p07 (per slice, as `Known traps`), p15 (against the diff) and bugfix b2; a lesson draft the moment a subagent's belief is corrected; capture at that checkpoint so the guard ships in the same commit; a process retro at p16; refresh now and then. state.md `compound` is the ledger. This is the set's own; no other plugin is needed. **Add-on, off by default:** only when AGENTS.md says `Compound Engineering: enabled`, read [references/compound-engineering.md](references/compound-engineering.md); otherwise never mention or use a `ce-` skill.
 
 **Ticket folder.** `<tdd-docs>` is `docs/tdd`, or `local-docs/tdd` when the AGENTS.md `## AI orchestrator` section says work folders are not committed. Every TDD skill and brief uses it; never hard-code `docs/tdd`.
 

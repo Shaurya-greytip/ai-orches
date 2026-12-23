@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.0 — 2026-12-23
+
+**`/what-to-do`, and TDD steps that no longer lean on Compound Engineering.**
+
+- **New: `/what-to-do [<ID>]`.** Ignores the chat and every flow rule, reads each `state.md`, and prints what is done, what is pending, what waits on you, and a numbered list of commands you can type now (continue, approve, commit, requirement changed, hand off, or start something new). Read-only; typed only. Script: `what-to-do/scripts/what_to_do.py`, for all six flows.
+- It says `Check first:` when a state.md contradicts itself: a GREEN count its History does not support, or a next step that jumps over one with no finished record. (`tdd_check.py` does not catch these two yet.)
+- **Compound Engineering is an add-on, not part of the flow.** Eight TDD step skills told the agent when to call a `ce-` skill; none does now. Where CE fits is in one file, `test-driven-ticket/references/compound-engineering.md`, read only when AGENTS.md says `enabled`. A test keeps it that way.
+- **Setup no longer pushes it:** `/setting-up-a-repo` leaves the line at `disabled` even when the plugin is installed, and the doctor stops warning about that. Learning capture uses the set's own rules by default. Repos that say `enabled` keep working as before.
+- `/using-ai-orchestrator` hands "where am I" questions to `/what-to-do`.
+
+**Upgrading:** `./install.sh`, restart Cursor. Open work folders need no change.
+
 ## 1.3.0 — 2026-12-14
 
 **Stack packs: language-specific references, Java (Spring Boot 3) first.** The skills, rules and agents stay language-neutral; everything that depends on the language lives in one pack per stack under `skills/_shared/stacks/<stack>/`, so a Java team never reads another language's examples. Idea taken from addyosmani/agent-skills ("discover the stack first") and its shared `references/`, kept smaller and loaded per todo.

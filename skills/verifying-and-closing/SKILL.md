@@ -23,4 +23,4 @@ Start every reply with `━━ TDD · <TICKET> · Stage 10/10 Verify and close �
 1. Update CHANGELOG per project practice.
 2. Run the merge-ready checklist and post the final summary from [references/final-summary.md](references/final-summary.md); report unchecked items, never hide them.
 3. state.md: `stage: done`.
-4. STOP — ask "Commit the changelog?". A PR only on request: the final summary is its body (with Compound Engineering enabled, `/ce-commit-push-pr` can open it).
+4. STOP — ask "Commit the changelog?". A PR only on request: the final summary is its body.

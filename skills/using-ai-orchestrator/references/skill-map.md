@@ -35,7 +35,8 @@ Skill names describe the practice, in plain words and with no prefix (the superp
 
 | Goal | Skill |
 | --- | --- |
-| Which flow, where am I, what next | `/using-ai-orchestrator` |
+| What is done, what is pending, what can I do now | `/what-to-do` (or `/what-to-do <ID>`) |
+| Which flow fits my situation | `/using-ai-orchestrator` |
 | Set up or re-check a repo | `/setting-up-a-repo` |
 | Pause, hand over, or continue in a new chat | `/handing-off-a-session <ID>` |
 | What do we already know about X? | `/recalling-learnings <topic or module>` |
@@ -55,6 +56,7 @@ The main chat never writes code or reads test output; it sends a short brief and
 
 ## Skills that sound alike
 
+- **what-to-do vs using-ai-orchestrator:** what-to-do lists where every work item stands and every command open to you, from the files alone; using-ai-orchestrator recommends one flow for a situation you describe.
 - **using-ai-orchestrator vs a flow's start command:** help only advises; the start command moves the work.
 - **fixing-bugs-test-first vs incident-response:** a bug with no live impact → fixing-bugs-test-first. Production hurting now → incident-response, which hands its fix to fixing-bugs-test-first once stable.
 - **safe-refactoring vs a TDD story:** if any test's expected value must change, it is not a refactor.
@@ -70,5 +72,6 @@ The main chat never writes code or reads test output; it sends a short brief and
 | `approved` | pass the ★ gate you are at (nothing else counts as approval) |
 | `proceed to <todo id>` | run that todo, if every earlier one is finished |
 | `commit` | commit the last finished todo (named files, RESULT in the body) |
-| `status` | where the work stands |
+| `status` | where the work stands, in four lines, inside a flow |
+| `/what-to-do` | the full list: done, pending, and what you can type now |
 | `run <id> to <id>` | a batch of non-gate todos, one subagent call each; stops at the first problem |

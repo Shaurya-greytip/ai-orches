@@ -10,7 +10,6 @@ description: TDD stages p07-impl-plan and p08-plan-review-gate. After the test l
 Start every reply with `━━ TDD · <TICKET> · Stage 4/10 Slice plan · <todo id> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** the checker passes (table equals todos, every locked TC in exactly one slice) and the user approved the plan.
-**With Compound Engineering (optional):** at p08, `/ce-doc-review` on 05-plan.md. Never `ce-plan`.
 
 Goal: decide the whole route up front. The locked tests define **what** must become GREEN; this plan defines **the order and the slices** that get there. It is a separate artifact with its own review gate.
 
@@ -58,7 +57,7 @@ STOP — tell the user: "Review the plan, then switch to **Agent** mode (Shift+T
 Mode: **Agent**. First record p07 in state.md if it was done in Plan mode, run any `recall pending` recalls and fill those `Known traps:` lines, then run the checker; fix any ERROR before presenting.
 
 Before presenting, review the plan through four lenses and list what you find:
-**coherence** (order and dependencies make sense) · **feasibility** (each slice fits one turn, files exist or are in the Names section) · **coverage** (every locked TC in exactly one slice) · **scope** (nothing outside the contract). If Compound Engineering is enabled, `/ce-doc-review <tdd-docs>/<TICKET>/05-plan.md` can add reviewers; present its findings here, apply nothing without approval.
+**coherence** (order and dependencies make sense) · **feasibility** (each slice fits one turn, files exist or are in the Names section) · **coverage** (every locked TC in exactly one slice) · **scope** (nothing outside the contract).
 
 Present the complete plan for review:
 

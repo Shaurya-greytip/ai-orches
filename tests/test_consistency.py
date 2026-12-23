@@ -216,3 +216,24 @@ def test_skill_lists_every_stage(flow):
         assert f"`{st}`" in line, f"{flow}: stage {st} missing from the Stages line"
     for todo, (_, _, st) in FLOWS[flow]["todos"].items():
         assert f"`{st}`" in line
+
+
+# --- Compound Engineering stays an add-on -----------------------------------------------------
+
+TDD_STEPS = ["defining-the-contract", "scanning-the-codebase", "designing-test-cases", "planning-slices", "writing-failing-tests",
+             "implementing-a-slice", "documenting-the-api", "reviewing-ticket-changes", "verifying-and-closing",
+             "handling-requirement-changes", "fixing-bugs-test-first"]
+
+
+@pytest.mark.parametrize("d", TDD_STEPS)
+def test_tdd_steps_do_not_depend_on_compound_engineering(d):
+    for f in glob.glob(os.path.join(SKILLS, d, "**", "*.md"), recursive=True):
+        hit = re.search(r"Compound Engineering|\bce-[a-z]+", read(f))
+        assert not hit, f"{os.path.relpath(f, SET)} names '{hit.group(0)}'; it belongs in test-driven-ticket/references/compound-engineering.md"
+
+
+def test_compound_engineering_has_one_conditional_link():
+    text = read(SKILLS, "test-driven-ticket", "SKILL.md")
+    lines = [l for l in text.splitlines() if "compound-engineering.md" in l]
+    assert len(lines) == 1 and "only when AGENTS.md says `Compound Engineering: enabled`" in lines[0]
+    assert "Compound Engineering: disabled" in read(SKILLS, "setting-up-a-repo", "templates", "AGENTS.section.md")

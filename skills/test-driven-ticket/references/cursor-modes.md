@@ -4,7 +4,7 @@ Cursor has four modes: **Agent** (full tools, including starting subagents), **A
 
 | Step | Mode | Runs in |
 | --- | --- | --- |
-| `/using-ai-orchestrator`, `status` | Ask or Agent | this chat |
+| `/what-to-do`, `/using-ai-orchestrator`, `status` | Ask or Agent | this chat |
 | `/setting-up-a-repo` | Agent | this chat |
 | New ticket: build the todo queue | **Plan** | this chat |
 | p01, p03, p06 | Agent | this chat |

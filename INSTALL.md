@@ -24,7 +24,7 @@ From the set's folder:
 
 | Puts | Where |
 | --- | --- |
-| 22 skills | `~/.cursor/skills/ai-orchestrator/` (replaced on every run) |
+| 23 skills | `~/.cursor/skills/ai-orchestrator/` (replaced on every run) |
 | 4 subagents | `~/.cursor/agents/orch-implementer.md`, `orch-verifier.md`, `orch-analyst.md`, `orch-curator.md` |
 
 It never touches a repo. It removes the earlier `skills/tdd` set and its `tdd-*` subagents if it finds them, and lists competing TDD skills.
@@ -59,11 +59,11 @@ It runs the doctor, then offers each fix and writes it after your yes: the guard
 /using-ai-orchestrator
 ```
 
-It tells you which flow fits. Each flow's first reply says what it is about to do and what to type next.
+It tells you which flow fits. Later, `/what-to-do` shows what is done, what is pending and what you can type now. Each flow's first reply says what it is about to do and what to type next.
 
-## 6. Optional: Compound Engineering
+## 6. Compound Engineering (you can skip this)
 
-`/add-plugin compound-engineering`, then `/setting-up-a-repo` again. Captures and refreshes then use CE's `ce-compound` engine inside orch-curator. `ce-plan`, `ce-work`, `lfg` and `afg` stay out of every flow (the guardrails rule says so).
+No flow needs it. If you want it as an add-on: `/add-plugin compound-engineering`, then set `Compound Engineering: enabled` in the repo's AGENTS.md. Where it fits is in one file: `skills/test-driven-ticket/references/compound-engineering.md`. Captures and refreshes then use CE's `ce-compound` engine inside orch-curator. Set it back to `disabled` any time.
 
 ## 7. Updating
 

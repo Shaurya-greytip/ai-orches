@@ -43,7 +43,7 @@ Borderline cases: behavior **and** structure must change → refactor first as i
 | The question is about | Use |
 | --- | --- |
 | Which skill does a job, or the difference between two | [references/skill-map.md](references/skill-map.md) |
-| Where am I, what next | Read every `docs/*/*/state.md` (and `local-docs/*/*/state.md`): flow, stage, nextTodo, the key count. Several open → one line each, ask which. Then `git status`. |
+| Where am I, what is done or pending, what next | Follow the what-to-do skill ([../what-to-do/SKILL.md](../what-to-do/SKILL.md)) and show its list instead of this skill's output. |
 | First-time setup or install | `/setting-up-a-repo`; the set's `INSTALL.md` for the one-time machine install |
 | Something broke or behaved oddly | [references/troubleshooting.md](references/troubleshooting.md) |
 | Nothing matches | Ask what they are doing right now: building a story, fixing a bug, restructuring code, exploring a question, reviewing a PR, handling an incident, or handing work over. |

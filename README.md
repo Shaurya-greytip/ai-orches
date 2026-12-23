@@ -14,7 +14,8 @@ One skill set, six engineering flows, four shared subagents. The main chat is an
 | Not sure it works, or which option wins | `/time-boxed-spike <question>` | time-boxed experiments in a throwaway worktree, findings with evidence, a recommendation |
 | Someone else's PR | `/reviewing-pull-requests <number>` | the PR built in a worktree, a five-pass review, labelled comments you edit and approve before anything is posted |
 | Production is hurting | `/incident-response <INC-id> <symptom>` | triage, mitigation options for a human to run, root cause, a fix via fixing-bugs-test-first, a blameless postmortem |
-| Lost | `/using-ai-orchestrator` | the one command to type next |
+| Where am I? | `/what-to-do` | what is done, what is pending, and a numbered list of what you can do now |
+| Which flow fits? | `/using-ai-orchestrator` | the one command to type next |
 
 ## How every flow runs
 
@@ -41,7 +42,7 @@ Writing subagents run one at a time (they share the checkout); read-only ones ma
 
 | Piece | Where | Written by |
 | --- | --- | --- |
-| 22 skills | `~/.cursor/skills/ai-orchestrator/` | `install.sh`, once per machine; replaced on re-run |
+| 23 skills | `~/.cursor/skills/ai-orchestrator/` | `install.sh`, once per machine; replaced on re-run |
 | 4 subagents | `~/.cursor/agents/orch-*.md` | `install.sh`; only these four are replaced |
 | Guardrails rule (always on, ~115 words) | `.cursor/rules/orch-guardrails.mdc` | `/setting-up-a-repo`; updated when the set changes |
 | Naming rule | `.cursor/rules/naming-conventions.mdc` | `/setting-up-a-repo` once, then yours |
@@ -61,7 +62,7 @@ ai-orchestrator/
 ├── skills/                      → ~/.cursor/skills/ai-orchestrator/
 │   ├── _shared/                 flow engine, subagent protocol, state template, orch_check.py
 │   │   └── stacks/java/         stack pack: Java + Spring Boot examples the subagents read per todo
-│   ├── using-ai-orchestrator/  setting-up-a-repo/ (doctor, repo templates)  handing-off-a-session/
+│   ├── what-to-do/  using-ai-orchestrator/  setting-up-a-repo/ (doctor, repo templates)  handing-off-a-session/
 │   ├── recalling-learnings/  capturing-learnings/  refreshing-learnings/
 │   ├── test-driven-ticket/  defining-the-contract/  scanning-the-codebase/  designing-test-cases/
 │   ├── planning-slices/  writing-failing-tests/  implementing-a-slice/  documenting-the-api/
@@ -79,6 +80,7 @@ ai-orchestrator/
 | `setting-up-a-repo/scripts/orch_doctor.py <repo>` | `/setting-up-a-repo` | install, old layout, duplicates, commands (Gradle, Maven, Node, Python, Go), rule version, AGENTS.md section, concepts, standards, learning store, competing skills, gh |
 | `_shared/scripts/orch_check.py <work-dir>` | every resume and gate of refactor, spike, review, incident | repo, queue order, gate approvals, artifacts, history, flow invariants (net GREEN, no behavior change, spike never merged, nothing posted unapproved, severity and owners set) |
 | `test-driven-ticket/scripts/tdd_check.py <ticket-dir>` | every TDD resume and gate | state vs artifacts, repo, TC IDs, lock, slice coverage, mapping, plan vs todos, STOP lines, bug stages |
+| `what-to-do/scripts/what_to_do.py <repo> [<ID>]` | `/what-to-do` | nothing to pass or fail: prints done, pending and the possible commands from every state.md, and says when a state.md contradicts its own history |
 | `capturing-learnings/scripts/learning_check.py <file or dir>` | every capture and refresh | learning schema, cited paths and lines, leftovers, duplicates |
 
 ## Changing the set

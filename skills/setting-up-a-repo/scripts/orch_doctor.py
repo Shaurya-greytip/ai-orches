@@ -389,9 +389,8 @@ def main(argv):
             warns.append(f"competing skill '{name}' ({owner}) at {path} — Cursor loads it too")
     ce = any(n.startswith("ce-") for n in all_found) or os.path.isdir(os.path.join(project, ".compound-engineering"))
     if ce:
-        info.append("Compound Engineering detected — see test-driven-ticket/references/compound-engineering.md")
-        if agents and not re.search(r"Compound Engineering:\**\s*enabled", agents):
-            warns.append("CE is installed but AGENTS.md does not say 'Compound Engineering: enabled' with the guard line")
+        on = bool(agents and re.search(r"Compound Engineering:\**\s*enabled", agents))
+        info.append(f"Compound Engineering plugin found; the flows {'use it as an add-on (AGENTS.md: enabled)' if on else 'ignore it (AGENTS.md does not enable it), which is fine'}")
 
     # python for the checkers
     oks.append(f"python {sys.version.split()[0]} (checkers can run)")

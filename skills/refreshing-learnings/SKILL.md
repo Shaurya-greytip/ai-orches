@@ -28,7 +28,7 @@ A store only compounds while agents can trust it. Stale notes mislead, duplicate
    scope: <blank | module | category>
    ```
 
-   With Compound Engineering enabled, `engine: ce` makes the curator run `ce-compound` with `mode:refresh mode:non-interactive` (that is what `/ce-compound-refresh` forwards to; the old name is deprecated). Otherwise it uses its own rules. You can also run `/ce-compound refresh` yourself; it works on the same store.
+   Default `engine: own`: the curator's own rules. Only when AGENTS.md says `Compound Engineering: enabled`, `engine: ce` makes it run `ce-compound` with `mode:refresh mode:non-interactive` on the same store.
 
 3. Post the curator's RESULT: outcome counts, standards removed or narrowed, one line per doc with its evidence.
 4. Learnings recalled often but never applied (state.md `compound` blocks across every flow's work folders) are worth a closer look: wrong `applies_when`, or no longer useful.
