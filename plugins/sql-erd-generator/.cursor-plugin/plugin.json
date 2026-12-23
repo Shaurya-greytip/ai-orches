@@ -1,0 +1,14 @@
+{
+  "name": "sql-erd-generator",
+  "displayName": "SQL ERD Generator",
+  "version": "1.0.0",
+  "description": "Draws an ERD from PostgreSQL feature scripts and service scripts: replays them in order and writes an interactive HTML page, Mermaid, SVG and PNG.",
+  "author": {
+    "name": "Shauryapst"
+  },
+  "homepage": "https://github.com/Shauryapst/ai-orches/tree/main/plugins/sql-erd-generator",
+  "repository": "https://github.com/Shauryapst/ai-orches",
+  "keywords": ["sql", "postgresql", "erd", "schema", "mermaid", "migrations"],
+  "category": "developer-tools",
+  "skills": "./skills/"
+}

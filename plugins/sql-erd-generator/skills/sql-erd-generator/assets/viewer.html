@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[TITLE]]</title>
+<style>
+:root{color-scheme:light;--page:#eef0f4;--panel:#fff;--ink:#1f2430;--soft:#5d6575;--faint:#7a8292;--line:#d5d9e1;--card:#fff;--edge:#c9ced8;
+--wire:#6b7385;--accent:#2f5fb3;--accent-bg:#e4ecfa;--pk:#9a6700;--uk:#6b7280;--new:#c2255c;--ref:#b35900;--warn-bg:#fff6e0;--warn-ink:#6b4a00;
+--h0:#dbe7fb;--t0:#1d4b99;--a0:#f5f8fd;--h1:#d6eee3;--t1:#17603f;--a1:#f3faf6;--h2:#fbe3d0;--t2:#8f4310;--a2:#fdf8f3;--h3:#e8defa;--t3:#573099;--a3:#f9f6fd;
+--h4:#f9dbe3;--t4:#97274b;--a4:#fdf5f7;--h5:#d3ecf0;--t5:#135d6b;--a5:#f2f9fa;--h6:#f4e8bd;--t6:#6d5406;--a6:#fcfaf0;--h7:#e1e6d3;--t7:#4b5a20;--a7:#f8f9f4;--hx:#e6e7ea;--tx:#4a4f59;--ax:#f7f7f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#14161b;--panel:#1c1f26;--ink:#e6e8ee;--soft:#a9b0bf;--faint:#8b93a4;--line:#333845;--card:#1f232b;--edge:#3b4150;
+--wire:#8d96a9;--accent:#8fb4f5;--accent-bg:#263654;--pk:#e3b341;--uk:#a0a7b5;--new:#ff7aa8;--ref:#f0a35e;--warn-bg:#382d12;--warn-ink:#f0d48a;
+--h0:#24406f;--t0:#cfe0ff;--a0:#181d27;--h1:#1f4d38;--t1:#c3efd9;--a1:#171f1c;--h2:#5e3318;--t2:#ffd9bd;--a2:#211b17;--h3:#443069;--t3:#e2d3ff;--a3:#1d1925;
+--h4:#612a3e;--t4:#ffd0de;--a4:#221a1e;--h5:#1d4b55;--t5:#c2edf5;--a5:#171e20;--h6:#51431a;--t6:#f6e4a8;--a6:#1f1d16;--h7:#3e4823;--t7:#e0ebc0;--a7:#1b1d17;--hx:#383c46;--tx:#d5d8df;--ax:#1a1c21}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:var(--page);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 11px;min-height:34px}
+button:hover{border-color:var(--faint)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:700}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+h1{font-size:18px;margin:0;line-height:1.25}
+header p{margin:2px 0 0;color:var(--soft);font-size:13px}
+.names{flex:1 1 260px;min-width:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pair{display:flex}
+.pair button:first-child{border-radius:7px 0 0 7px}
+.pair button:last-child{border-radius:0 7px 7px 0;margin-left:-1px}
+.find{position:relative}
+#find{width:210px;max-width:60vw;border:1px solid var(--line);border-radius:7px;background:var(--page);padding:6px 10px;min-height:34px}
+#hits{position:absolute;z-index:5;top:38px;left:0;width:310px;max-width:86vw;max-height:330px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.18);padding:4px}
+#hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 9px}
+#hits button:hover,#hits button.on{background:var(--accent-bg)}
+#hits small{color:var(--faint);display:block}
+#hits p{margin:8px;color:var(--soft)}
+#mods{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+#mods button{min-height:30px;padding:4px 10px;border-radius:15px;font-size:13px}
+#mods button.off{opacity:.55;text-decoration:line-through}
+#mods i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+main{flex:1;min-height:0;display:flex}
+#stage{flex:1;min-width:0;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+#canvas{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}
+.zoom button{min-width:36px;font-weight:700}
+.legend{position:absolute;left:14px;bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12px;color:var(--soft);display:flex;gap:14px;flex-wrap:wrap;max-width:calc(100% - 200px)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend svg{width:34px;height:12px;overflow:visible}
+aside{width:350px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:16px}
+aside h2{font-size:16px;margin:0 0 2px;overflow-wrap:anywhere}
+aside h3{font-size:13px;margin:20px 0 6px}
+aside p{margin:4px 0;color:var(--soft)}
+aside ul,aside ol{margin:0;padding:0;list-style:none}
+aside li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+aside li small{color:var(--faint);display:block}
+aside ol li{display:flex;gap:9px}
+aside ol li b{color:var(--faint);font-weight:400;min-width:18px;text-align:right}
+aside .checks li{background:var(--warn-bg);color:var(--warn-ink);border:0;border-radius:7px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+aside .go{border:0;background:none;color:var(--accent);padding:0;min-height:0;text-align:left;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.colrow{display:flex;justify-content:space-between;gap:10px}
+.colrow>span:last-child{color:var(--faint);text-align:right;flex:none;max-width:55%}
+.tag{font-size:10.5px;font-weight:700;margin-left:5px;color:var(--accent)}
+.tag.PK{color:var(--pk)}.tag.ref{color:var(--ref)}.tag.UK{color:var(--uk)}.tag.new{color:var(--new)}
+#close{float:right}
+svg text{font-family:Arial,Helvetica,sans-serif}
+.card{fill:var(--card);stroke:var(--edge)}.title{font-size:13px;font-weight:700}.col{font-size:12px;fill:var(--ink)}.opt{fill:var(--soft)}
+.type{font-size:11px;fill:var(--faint);text-anchor:end}.key{font-size:9.5px;font-weight:700}.pk{fill:var(--pk)}.fk{fill:var(--accent)}.uk{fill:var(--uk)}
+.note{font-size:11px;fill:var(--faint);font-style:italic}.new{fill:var(--new)}
+.link path,.link circle{fill:none;stroke:var(--wire);stroke-width:1.4}.link .ring{fill:var(--card)}.link .join{fill:var(--wire);stroke:none}.link .hit{stroke:transparent;stroke-width:11;pointer-events:stroke}
+.guess path:not(.hit),.guess circle{stroke:var(--ref)}.guess .join{fill:var(--ref);stroke:none}.ref{fill:var(--ref)}.guess .line{stroke-dasharray:6 4}.missing .card{stroke-dasharray:5 4}
+.area text{font-size:16px;font-weight:700}
+.c0 .head{fill:var(--h0)}.c0 .title,.area.c0 text{fill:var(--t0)}.area.c0 rect{fill:var(--a0);stroke:var(--h0)}
+.c1 .head{fill:var(--h1)}.c1 .title,.area.c1 text{fill:var(--t1)}.area.c1 rect{fill:var(--a1);stroke:var(--h1)}
+.c2 .head{fill:var(--h2)}.c2 .title,.area.c2 text{fill:var(--t2)}.area.c2 rect{fill:var(--a2);stroke:var(--h2)}
+.c3 .head{fill:var(--h3)}.c3 .title,.area.c3 text{fill:var(--t3)}.area.c3 rect{fill:var(--a3);stroke:var(--h3)}
+.c4 .head{fill:var(--h4)}.c4 .title,.area.c4 text{fill:var(--t4)}.area.c4 rect{fill:var(--a4);stroke:var(--h4)}
+.c5 .head{fill:var(--h5)}.c5 .title,.area.c5 text{fill:var(--t5)}.area.c5 rect{fill:var(--a5);stroke:var(--h5)}
+.c6 .head{fill:var(--h6)}.c6 .title,.area.c6 text{fill:var(--t6)}.area.c6 rect{fill:var(--a6);stroke:var(--h6)}
+.c7 .head{fill:var(--h7)}.c7 .title,.area.c7 text{fill:var(--t7)}.area.c7 rect{fill:var(--a7);stroke:var(--h7)}
+.cx .head{fill:var(--hx)}.cx .title,.area.cx text{fill:var(--tx)}.area.cx rect{fill:var(--ax);stroke:var(--hx)}
+.table{cursor:pointer}
+.picked .table:not(.near),.picked .link:not(.near){opacity:.16}
+.picked .link.near path:not(.hit),.picked .link.near .ring,.link:hover path:not(.hit),.link:hover .ring{stroke-width:2.4}.picked .link.near:not(.guess) path:not(.hit),.picked .link.near:not(.guess) .ring,.link:not(.guess):hover path:not(.hit){stroke:var(--accent)}.picked .link.near:not(.guess) .join{fill:var(--accent)}
+.table.chosen .card{stroke:var(--accent);stroke-width:2.5}
+.table:focus{outline:none}.table:focus-visible .card{stroke:var(--accent);stroke-width:2.5}
+[hidden],.gone{display:none!important}
+@media (max-width:760px){main{flex-direction:column}aside{width:auto;border-left:0;border-top:1px solid var(--line);max-height:42vh}.legend{display:none}#find{width:100%;max-width:none}.find{flex:1 1 100%}header{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="names"><h1>[[TITLE]]</h1><p>[[CAPTION]]</p></div>
+  <div class="tools">
+    <div class="find"><input id="find" type="search" placeholder="Find a table or column" aria-label="Find a table or column" autocomplete="off"><div id="hits" hidden></div></div>
+    <div class="pair" role="group" aria-label="Columns"><button id="v-all">All columns</button><button id="v-keys">Keys only</button></div>
+    <button id="guess" aria-pressed="true">Undeclared links</button>
+    <button id="svg">Download SVG</button><button id="png">Download PNG</button>
+  </div>
+  <div id="mods" role="group" aria-label="Modules"></div>
+</header>
+<main>
+  <div id="stage">
+    <svg id="canvas" role="img" aria-label="Entity relationship diagram"><g id="move"><g id="all">[[VIEW_ALL]]</g><g id="keys">[[VIEW_KEYS]]</g></g></svg>
+    <div class="legend">
+      <span><svg class="link"><path class="line" d="M0 6H34M27 1V11M22 1V11M0 1L10 6L0 11"/></svg>one to many</span>
+      <span><svg class="link guess"><path class="line" d="M0 6H34"/></svg>"ref": found from the name, not a foreign key</span>
+      <span><svg style="width:8px"><circle class="new" cx="4" cy="6" r="3"/></svg>added or changed by a service script</span>
+    </div>
+    <div class="zoom"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+  </div>
+  <aside id="side" tabindex="-1"></aside>
+</main>
+<script>
+const D = [[DATA]], LIGHT = [[LIGHT_CSS]];
+const $ = id => document.getElementById(id), stage = $('stage'), move = $('move'), side = $('side');
+const byId = new Map(D.tables.map(t => [t.id, t]));
+const colour = m => { const i = D.modules.indexOf(m); return m && i >= 0 ? i % 8 : 'x'; };
+const pretty = m => { m = (m || 'Outside this set').replace(/_/g, ' '); return m[0].toUpperCase() + m.slice(1); };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+let view = D.view, off = new Set(), guess = true, chosen = null, at = {x: 0, y: 0, k: 1}, moved = false;
+
+/* ---- view */
+const layer = () => $(view);
+const put = () => move.setAttribute('transform', `translate(${at.x} ${at.y}) scale(${at.k})`);
+function frame(x, y, w, h, most = 1.25) {
+  const W = stage.clientWidth, H = stage.clientHeight, m = 36;
+  at.k = Math.max(.04, Math.min(most, (W - m) / w, (H - m - 30) / h));
+  at.x = (W - w * at.k) / 2 - x * at.k; at.y = (H - 30 - h * at.k) / 2 - y * at.k; put();
+}
+function fit() {
+  const a = Object.entries(D.areas[view]).filter(([m]) => !off.has(m)).map(([, v]) => v);
+  if (!a.length) return;
+  const x = Math.min(...a.map(v => v[0])), y = Math.min(...a.map(v => v[1]));
+  frame(x, y, Math.max(...a.map(v => v[0] + v[2])) - x, Math.max(...a.map(v => v[1] + v[3])) - y);
+}
+function zoom(f, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2) {
+  const k = Math.max(.04, Math.min(4, at.k * f)); f = k / at.k;
+  at = {k, x: cx - (cx - at.x) * f, y: cy - (cy - at.y) * f}; put();
+}
+function setView(v) {
+  view = v;
+  for (const n of ['all', 'keys']) { $(n).classList.toggle('gone', n !== v); $('v-' + n).setAttribute('aria-pressed', n === v); }
+  mark(); fit();
+}
+function mark() {
+  const g = layer(), near = new Set([chosen]);
+  g.classList.toggle('picked', !!chosen);
+  for (const l of g.querySelectorAll('.link')) {
+    const {c, p} = l.dataset, hide = off.has(byId.get(c).module) || off.has(byId.get(p).module) || (!guess && l.classList.contains('guess'));
+    l.classList.toggle('gone', hide);
+    const on = !!chosen && !hide && (c === chosen || p === chosen);
+    l.classList.toggle('near', on);
+    if (on) { near.add(c); near.add(p); }
+  }
+  for (const t of g.querySelectorAll('.table')) {
+    t.classList.toggle('gone', off.has(t.dataset.m));
+    t.classList.toggle('near', near.has(t.dataset.t));
+    t.classList.toggle('chosen', t.dataset.t === chosen);
+  }
+  for (const a of g.querySelectorAll('.area')) a.classList.toggle('gone', off.has(a.dataset.m));
+}
+function show(id, travel) {
+  chosen = id; const t = byId.get(id);
+  if (t && off.has(t.module)) { off.delete(t.module); chips(); }
+  mark(); panel();
+  if (travel && t) {
+    const node = [...layer().querySelectorAll('.table')].find(n => n.dataset.t === id);
+    const [, x, y] = node.getAttribute('transform').match(/translate\(([-\d.]+) ([-\d.]+)\)/).map(Number), b = node.getBBox();
+    at.k = Math.max(at.k, .8); at.x = stage.clientWidth / 2 - (x + b.width / 2) * at.k; at.y = stage.clientHeight / 2 - (y + b.height / 2) * at.k; put();
+  }
+}
+
+/* ---- side panel */
+const jump = (id, text) => el('button', {className: 'go', onclick: () => show(id, true)}, text || byId.get(id).title);
+const list = (tag, items, cls = '') => el(tag, {className: cls}, ...items);
+function panel() {
+  side.replaceChildren(); side.scrollTop = 0;
+  const t = byId.get(chosen);
+  if (!t) return overview();
+  side.append(el('button', {id: 'close', onclick: () => show(null)}, 'Close'), el('h2', {}, t.title),
+    el('p', {}, t.missing ? 'Used by these scripts, but not created in this set' : `${pretty(t.module)} · created in ${t.origin}`));
+  if (t.comment) side.append(el('p', {}, t.comment));
+  if (t.partitions) side.append(el('p', {}, `${t.partitions} partitions`));
+  side.append(el('h3', {}, `Columns (${t.columns.length})`), list('ul', t.columns.map(c => {
+    const name = el('span', {}, c.name, ...c.keys.map(k => el('span', {className: 'tag ' + k}, k)), c.changedByService ? el('span', {className: 'tag new'}, 'service') : null);
+    const facts = [c.required ? 'required' : 'optional', c.default && 'default ' + c.default, c.identity && 'identity', c.generated && 'computed',
+      c.values && 'one of ' + c.values.join(', '), c.script !== t.origin && c.script && 'from ' + c.script].filter(Boolean).join(' · ');
+    return el('li', {}, el('div', {className: 'colrow'}, name, el('span', {}, c.type || 'not known')), el('small', {}, facts), c.comment ? el('small', {}, c.comment) : null);
+  })));
+  const out = t.links.filter(l => byId.has(l.to)), into = D.tables.flatMap(o => o.links.filter(l => l.to === t.id && o.id !== t.id).map(l => [o, l]));
+  const how = l => l.declared ? (l.onDelete ? 'on delete ' + l.onDelete : '') : 'not declared: ' + l.reason;
+  if (out.length) side.append(el('h3', {}, 'Points to'), list('ul', out.map(l => el('li', {}, l.columns.join(', ') + ' → ', jump(l.to), el('small', {}, how(l))))));
+  if (into.length) side.append(el('h3', {}, `Used by (${into.length})`), list('ul', into.map(([o, l]) => el('li', {}, jump(o.id), '.' + l.columns.join(', '), el('small', {}, how(l))))));
+  if (t.unique.length) side.append(el('h3', {}, 'Unique together'), list('ul', t.unique.map(u => el('li', {}, u.join(', ')))));
+  if (t.history.length > 1) side.append(el('h3', {}, 'History'), list('ul', t.history.map(h => el('li', {}, h.text, el('small', {}, `${h.file}, line ${h.line}`)))));
+}
+function overview() {
+  const c = D.counts;
+  side.append(el('h2', {}, 'About this diagram'), el('p', {}, `Links declared as foreign keys: ${c.declared}. Links found from column names: ${c.guessed}.`),
+    el('p', {}, 'Select a table to see its columns, links and history.'));
+  if (D.checks.length) side.append(el('h3', {}, `To check (${D.checks.length})`), list('ul', D.checks.map(t => el('li', {}, t)), 'checks'));
+  side.append(el('h3', {}, 'Scripts, in the order they were applied'), list('ol', D.scripts.map((s, i) => el('li', {}, el('b', {}, i + 1), el('span', {}, s.file, el('small', {}, `${pretty(s.module)}, ${s.kind}`))))));
+}
+
+/* ---- modules, search */
+function chips() {
+  const mods = D.modules.filter(m => m in D.areas[view]);
+  $('mods').hidden = mods.length < 2;
+  $('mods').replaceChildren(...mods.map(m => {
+    const n = D.tables.filter(t => t.module === m).length, dot = el('i'); dot.style.background = `var(--t${colour(m)})`;
+    const b = el('button', {className: off.has(m) ? 'off' : '', title: 'Click to hide or show. Double-click to see only this module.'}, dot, `${pretty(m)} ${n}`);
+    b.setAttribute('aria-pressed', !off.has(m));
+    b.onclick = () => { off.has(m) ? off.delete(m) : off.add(m); if (off.size === mods.length) off.clear(); chips(); mark(); fit(); };
+    b.ondblclick = () => { off = new Set(mods.filter(o => o !== m)); chips(); mark(); fit(); };
+    return b;
+  }), ...(off.size ? [el('button', {onclick: () => { off.clear(); chips(); mark(); fit(); }}, 'Show all')] : []));
+}
+const find = $('find'), hits = $('hits'); let pick = 0;
+function search() {
+  const q = find.value.trim().toLowerCase(); hits.hidden = !q; if (!q) return;
+  const found = [];
+  for (const t of D.tables) {
+    if (t.title.toLowerCase().includes(q)) found.push([t.title.toLowerCase().startsWith(q) ? 0 : 1, t, pretty(t.module)]);
+    else { const c = t.columns.filter(c => c.name.toLowerCase().includes(q)); if (c.length) found.push([2, t, 'column ' + c.slice(0, 3).map(c => c.name).join(', ')]); }
+  }
+  found.sort((a, b) => a[0] - b[0]); pick = 0;
+  hits.replaceChildren(...(found.length ? found.slice(0, 40).map(([, t, note], i) => el('button', {className: i ? '' : 'on', onclick: () => { hits.hidden = true; show(t.id, true); }}, t.title, el('small', {}, note))) : [el('p', {}, 'No table or column has this name.')]));
+}
+find.oninput = find.onfocus = search;
+find.onkeydown = e => {
+  const all = [...hits.querySelectorAll('button')];
+  if (e.key === 'Escape') { hits.hidden = true; return; }
+  if (e.key === 'Enter' && all[pick]) all[pick].click();
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && all.length) { e.preventDefault(); all[pick].classList.remove('on'); pick = (pick + (e.key === 'ArrowDown' ? 1 : all.length - 1)) % all.length; all[pick].classList.add('on'); all[pick].scrollIntoView({block: 'nearest'}); }
+};
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) hits.hidden = true; });
+
+/* ---- pan, zoom */
+const down = new Map(); let span = 0;
+stage.addEventListener('pointerdown', e => { if (e.target.closest('.zoom,.legend')) return; down.set(e.pointerId, [e.clientX, e.clientY]); moved = false; span = 0; });
+window.addEventListener('pointermove', e => {
+  const old = down.get(e.pointerId); if (!old) return;
+  const dx = e.clientX - old[0], dy = e.clientY - old[1];
+  if (!moved && Math.hypot(dx, dy) < 4) return;
+  moved = true; stage.classList.add('drag'); down.set(e.pointerId, [e.clientX, e.clientY]);
+  if (down.size === 1) { at.x += dx; at.y += dy; put(); }
+  else { const [a, b] = [...down.values()], s = Math.hypot(a[0] - b[0], a[1] - b[1]), r = stage.getBoundingClientRect(); if (span) zoom(s / span, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); span = s; }
+});
+for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, e => { down.delete(e.pointerId); span = 0; stage.classList.remove('drag'); });
+stage.addEventListener('wheel', e => { e.preventDefault(); const r = stage.getBoundingClientRect();
+  if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) >= 40 && !e.deltaX) zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX - r.left, e.clientY - r.top);
+  else { at.x -= e.deltaX; at.y -= e.deltaY; put(); } }, {passive: false});
+$('canvas').addEventListener('click', e => { if (moved) return; const t = e.target.closest('.table'); show(t ? t.dataset.t : null); });
+for (const t of document.querySelectorAll('.table')) { t.tabIndex = 0; t.setAttribute('role', 'button'); t.setAttribute('aria-label', 'Table ' + byId.get(t.dataset.t).title);
+  t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(t.dataset.t); } }); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && chosen && document.activeElement !== find) show(null); });
+$('in').onclick = () => zoom(1.3); $('out').onclick = () => zoom(1 / 1.3); $('fit').onclick = fit;
+$('v-all').onclick = () => setView('all'); $('v-keys').onclick = () => setView('keys');
+$('guess').onclick = e => { guess = !guess; e.currentTarget.setAttribute('aria-pressed', guess); mark(); };
+
+/* ---- download: what is on screen now, in light colours */
+function picture() {
+  const a = Object.entries(D.areas[view]).filter(([m]) => !off.has(m)).map(([, v]) => v), m = 30;
+  const x = Math.min(...a.map(v => v[0])) - m, y = Math.min(...a.map(v => v[1])) - m;
+  const w = Math.max(...a.map(v => v[0] + v[2])) + m - x, h = Math.max(...a.map(v => v[1] + v[3])) + m - y;
+  const g = layer().cloneNode(true); g.removeAttribute('class');
+  for (const n of g.querySelectorAll('.gone,.hit')) n.remove();
+  for (const n of g.querySelectorAll('[tabindex]')) { n.removeAttribute('tabindex'); n.removeAttribute('role'); }
+  const body = new XMLSerializer().serializeToString(g).replace(/ xmlns="[^"]*"/g, '');
+  return {w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><style>${LIGHT}</style><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>${body}</svg>`};
+}
+function save(blob, name) { const a = el('a', {href: URL.createObjectURL(blob), download: name}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+$('svg').onclick = () => save(new Blob([picture().svg], {type: 'image/svg+xml'}), 'erd.svg');
+$('png').onclick = () => {
+  const p = picture(), k = Math.min(2, 12000 / Math.max(p.w, p.h)), img = new Image();
+  img.onload = () => { const c = el('canvas', {width: p.w * k, height: p.h * k}); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => save(b, 'erd.png')); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(p.svg);
+};
+chips(); panel(); setView(view); addEventListener('resize', fit);
+</script>
+</body>
+</html>

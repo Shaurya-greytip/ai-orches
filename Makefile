@@ -5,8 +5,8 @@ test: lint
 	python3 -m pytest -q tests
 
 lint:
-	@bash -n install.sh
-	@if command -v shellcheck >/dev/null; then shellcheck -S warning install.sh; else echo "shellcheck not installed: skipped"; fi
+	@for f in install.sh plugins/*/install.sh; do bash -n $$f || exit 1; done
+	@if command -v shellcheck >/dev/null; then shellcheck -S warning install.sh plugins/*/install.sh; else echo "shellcheck not installed: skipped"; fi
 	@python3 -m py_compile skills/_shared/scripts/orch_check.py skills/feature/scripts/tdd_check.py \
 		skills/setup-repo/scripts/orch_doctor.py skills/capture-lesson/scripts/learning_check.py \
 		skills/what-to-do/scripts/what_to_do.py
