@@ -1,6 +1,6 @@
 # Java refactoring
 
-One named refactoring per step, compile and the safety net GREEN after each. No behavior change, no test edits except moving a test with the code it tests. Without an IDE, do the steps by hand in this order and let the compiler find every caller.
+One named refactoring per step; it compiles and every test passes after each. No behavior change, no test edits except moving a test with the code it tests. Without an IDE, do the steps by hand in this order and let the compiler find every caller.
 
 ## Steps that are safe by hand
 
@@ -25,7 +25,7 @@ Do not combine a move with a change of logic. Do not change a public API (contro
 - Renaming an entity field changes the column unless `@Column(name = ...)` pins it; renaming a repository method changes the derived query.
 - Records replacing classes change JSON (accessor names) and JPA (records cannot be entities).
 
-## Equivalence (r90)
+## Is it still the same?
 
 Check that the diff changes structure only:
 

@@ -1,6 +1,6 @@
 # Java and Spring review checklist
 
-Use after the flow's own review passes (correctness against the contract, tests, scope). Report only what applies to the diff, each finding with `file:line`, why it matters and the smallest fix. **Spring Boot** sections only when AGENTS.md says `Spring Boot: yes`.
+Use after checking the change against its story. Report only what applies to the diff, each finding with `file:line`, why it matters and the smallest fix.
 
 ## Correctness
 
@@ -48,4 +48,4 @@ Use after the flow's own review passes (correctness against the contract, tests,
 
 ## How serious
 
-Use the labels your flow's return format asks for (PR review: `blocking` or `non-blocking`). Blocking in this stack: a wrong result, data loss, a security hole, a broken or edited migration, a write path outside a transaction, an unmapped exception that turns into a 500, N+1 or a missing timeout on a hot path. Everything else is non-blocking.
+Blocking: a wrong result, data loss, a security hole, a broken or edited migration, a write path outside a transaction, an unmapped exception that turns into a 500, N+1 or a missing timeout on a hot path. Everything else is non-blocking.

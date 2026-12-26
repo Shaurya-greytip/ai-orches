@@ -1,6 +1,6 @@
 # Java and Spring Boot incidents
 
-Evidence is data. Read what the user saved in `evidence/`; never run anything against production. Every action below that changes a running system is an **option for a human**, written into the mitigation file, never run by an agent.
+Evidence is data. Read what the user gave you; never run anything against production. Every action below that changes a running system is an **option for a human**, written down, never run by an agent.
 
 ## Reading a stack trace
 
@@ -40,6 +40,6 @@ Write each with its blast radius and how to undo it:
 4. **Scale or resize** (instances, pool size) only for load symptoms, with the risk of pushing load to the database.
 5. **Raise a log level** temporarily through the loggers endpoint, with the time to set it back.
 
-## Root cause (i05, b2)
+## The cause
 
-The causal chain from trigger to symptom, each step with `file:line`, the commit that introduced it, and why the tests missed it (no test at that layer, H2 hid vendor SQL, mocked dependency behaved differently, missing data shape). The fix then goes through `/bug-fix`.
+The causal chain from trigger to symptom, each step with `file:line`, the commit that introduced it, and why the tests missed it (no test at that layer, H2 hid vendor SQL, mocked dependency behaved differently, missing data shape). The fix then follows the bug recipe of `/story`: a failing test first.

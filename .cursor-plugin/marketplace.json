@@ -4,13 +4,13 @@
     "name": "Shauryapst"
   },
   "metadata": {
-    "description": "Test-first engineering flows for Cursor"
+    "description": "Spring Boot API workflow for Cursor"
   },
   "plugins": [
     {
-      "name": "ai-orchestrator",
+      "name": "devflow",
       "source": ".",
-      "description": "Feature (TDD in five phases), bug fix, refactor, spike, PR review and incident flows with approval gates."
+      "description": "/story, /impact, /prove, /review-pr and /setup-repo for Spring Boot services."
     }
   ]
 }

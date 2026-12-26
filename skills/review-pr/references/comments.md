@@ -1,12 +1,11 @@
 # Review comments: format and posting
 
-## 05-comments.md
+## The draft
 
 ```markdown
 # Review: PR <n> — <title>
 
 Proposed verdict: approve | comment | request changes — <one-line reason>
-Reviewer's verdict: <set at v05>
 
 ## Summary comment
 <2–5 sentences: what the PR does as understood, what is good, the blocking points (if any) as a short list, anything the reviewer did not check>
@@ -37,9 +36,9 @@ Start with the label and decoration, then the point: `issue (blocking): …`, `s
 
 The reviewer chooses. The proposal is only a starting point.
 
-## Posting with gh (v06, after `approved: post` or `approved: comments only`)
+## Posting with gh (only after "post it" or "post as comments only")
 
-One review with all inline comments, so the author gets one notification. Write the payload to `<workDir>/review-payload.json`:
+One review with all inline comments, so the author gets one notification. Write the payload to a temporary file outside the repo:
 
 ```json
 {
@@ -51,12 +50,12 @@ One review with all inline comments, so the author gets one notification. Write 
 }
 ```
 
-`event`: `APPROVE`, `COMMENT` or `REQUEST_CHANGES`, from the reviewer's verdict (or `COMMENT` for "comments only"). Then:
+`event`: `APPROVE`, `COMMENT` or `REQUEST_CHANGES`, from the reviewer's verdict (or `COMMENT` for "post as comments only"). Then:
 
 ```bash
-gh api --method POST "repos/<flowData.repoSlug>/pulls/<n>/reviews" --input "<workDir>/review-payload.json"
+gh api --method POST "repos/<owner>/<repo>/pulls/<n>/reviews" --input "<payload file>"
 ```
 
-A line outside the diff cannot take an inline comment: move it into the summary. Record the returned `html_url` in state.md. Delete the payload file afterwards. Never post twice: if the call fails, show the error and ask before retrying.
+A line outside the diff cannot take an inline comment: move it into the summary. Give the user the returned `html_url`. Delete the payload file afterwards. Never post twice: if the call fails, show the error and ask before retrying.
 
 Without gh: give the summary and each inline comment ready to paste, in order.

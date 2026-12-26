@@ -1,14 +1,23 @@
 {
-  "name": "ai-orchestrator",
-  "displayName": "AI Orchestrator",
-  "version": "1.7.0",
-  "description": "Test-first engineering flows for Cursor: feature (TDD in five phases), bug fix, refactor, spike, PR review and incident, with your approval at every gate and one command that shows where you are.",
+  "name": "devflow",
+  "displayName": "DevFlow",
+  "version": "2.0.0",
+  "description": "Five commands for Spring Boot API work: agree on the contract and every edge case, build in slices with tests, prove it works, and see which other services a change affects.",
   "author": {
     "name": "Shauryapst"
   },
   "homepage": "https://github.com/Shauryapst/ai-orches",
   "repository": "https://github.com/Shauryapst/ai-orches",
-  "keywords": ["tdd", "workflow", "java", "spring-boot", "code-review", "refactoring", "incident", "subagents"],
+  "keywords": [
+    "workflow",
+    "java",
+    "spring-boot",
+    "microservices",
+    "api",
+    "testing",
+    "code-review",
+    "subagents"
+  ],
   "category": "developer-tools",
   "skills": "./skills/",
   "agents": "./agents/"

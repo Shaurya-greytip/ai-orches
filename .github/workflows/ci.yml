@@ -1,4 +1,4 @@
-name: ai-orchestrator self-tests
+name: devflow self-tests
 
 on:
   push:

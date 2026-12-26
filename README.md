@@ -1,99 +1,107 @@
-# ai-orchestrator for Cursor
+# DevFlow
 
-One skill set, six engineering flows, four shared subagents. The main chat is an orchestrator: it talks to you, keeps a `state.md`, stops at gates for your approval, and hands every heavy step to a subagent that returns a short RESULT. Every flow reads what earlier work learned before it starts, and leaves a stronger guard behind when something surprised it.
-
-**Install once per machine** ([INSTALL.md](INSTALL.md)): `./install.sh`, or `./install.sh --plugin` to get it as a Cursor plugin; restart Cursor, then `/setup-repo` in each repo.
-
-## Pick a flow
-
-| Situation | Type | What you get |
-| --- | --- | --- |
-| New behavior from a story or spec | `/feature PROJ-123` | five phases (Understand → Test cases → Plan and RED → Build → Close): locked test cases, the whole suite RED first, then code slice by slice to GREEN |
-| A bug with clear expected behavior | `/bug-fix BUG-456` | failing regression test, proven root cause, minimal fix |
-| Same behavior, better structure | `/refactor <target> <goal>` | characterization tests, small named refactoring steps, every test GREEN after each, an equivalence review |
-| Not sure it works, or which option wins | `/spike <question>` | time-boxed experiments in a throwaway worktree, findings with evidence, a recommendation |
-| Someone else's PR | `/review-pr <number>` | the PR built in a worktree, a five-pass review, labelled comments you edit and approve before anything is posted |
-| Production is hurting | `/incident <INC-id> <symptom>` | triage, mitigation options for a human to run, root cause, a fix via `bug-fix`, a blameless postmortem |
-| Where am I? | `/what-to-do` | what is done, what is pending, and a numbered list of what you can do now |
-| Which flow fits? | `/orch-help` | the one command to type next |
-
-## How every flow runs
-
-- **One todo per turn.** Each reply opens with where you are and closes with exactly what to type next (`next`, or `approved` at a ★ gate).
-- **The main chat never writes code.** Code, test runs, code reading and learning work happen in a subagent with its own context; only a ~15-line RESULT comes back, so long flows stay fast.
-- **★ Gates need the word.** Only an explicit "approved" passes a gate. A checker script runs on every resume and before each gate.
-- **Nothing leaves without you.** No commit, push, PR comment or merge unless asked. Refactors never change behavior, spike code is never merged, reviews never touch the author's branch, and no agent runs commands against production.
-- **It compounds.** Recall before the work, a lesson draft the moment a belief is corrected, capture into the strongest form (a test or lint rule, a coding standard, a concept, a `docs/solutions/` note), refresh about monthly.
-
-## The four subagents
-
-| Subagent | Does | Edits? |
-| --- | --- | --- |
-| `orch-implementer` | code and tests inside one todo's scope | yes, inside the scope |
-| `orch-verifier` | builds, tests, gates, mutation, benchmarks | no source edits |
-| `orch-analyst` | recon, reviews, equivalence, evidence, root cause | no, read-only |
-| `orch-curator` | recall, capture, refresh of learnings | learnings, standards, concepts, checks |
-
-Writing subagents run one at a time (they share the checkout); read-only ones may run in parallel. Each agent file carries its own rules, because Cursor subagents may not receive project rules.
-
-**Stack packs.** The skills and agents carry no code examples. Language-specific guidance (test layers, build output, framework pitfalls, incident evidence) lives in `skills/_shared/stacks/<stack>/`; the AGENTS.md `Stack:` line picks the pack and each subagent reads only the files mapped to its todo. Shipped: `java` (Java 17+, Gradle or Maven, JUnit 5, Spring Boot 3). See [skills/_shared/stacks/README.md](skills/_shared/stacks/README.md).
-
-## What lives where
-
-| Piece | Where | Written by |
-| --- | --- | --- |
-| 21 skills | `~/.cursor/skills/ai-orchestrator/` | `install.sh`, once per machine; replaced on re-run |
-| 4 subagents | `~/.cursor/agents/orch-*.md` | `install.sh`; only these four are replaced |
-| Guardrails rule (always on, ~115 words) | `.cursor/rules/orch-guardrails.mdc` | `/setup-repo`; updated when the set changes |
-| Naming rule | `.cursor/rules/naming-conventions.mdc` | `/setup-repo` once, then yours |
-| `## AI orchestrator` section (commands, policies) | `AGENTS.md` | `/setup-repo`; you own it |
-| Shared vocabulary | `CONCEPTS.md` | `/setup-repo`, then captures |
-| Written review rules (optional) | `CODING_STANDARDS.md` | captures, after real findings |
-| Learning store | `docs/solutions/` | orch-curator |
-| Work folders | `docs/<flow>/<ID>/` (tdd, refactor, spike, review, incident) | each flow |
-
-## Folder map
+Five commands for Cursor that help you change Spring Boot services without surprises.
 
 ```text
-ai-orchestrator/
-├── README.md  INSTALL.md  CHANGELOG.md  VERSION  install.sh
-├── .cursor-plugin/              plugin.json, marketplace.json: the same set as a Cursor plugin
-├── agents/                      → ~/.cursor/agents/
-│   └── orch-implementer.md  orch-verifier.md  orch-analyst.md  orch-curator.md
-├── skills/                      → ~/.cursor/skills/ai-orchestrator/
-│   ├── _shared/                 flow engine, subagent protocol, state template, orch_check.py
-│   │   └── stacks/java/         stack pack: Java + Spring Boot examples the subagents read per todo
-│   ├── what-to-do/  orch-help/  setup-repo/ (doctor, repo templates)  pause-safely/
-│   ├── recall-lessons/  capture-lesson/  refresh-lessons/
-│   ├── feature/                 phases/ (1-understand), references, tdd_check.py
-│   ├── test-cases/  slice-plan/  red-tests/  build-slice/  api-docs/
-│   ├── review-ticket/  close-ticket/  requirement-changed/  bug-fix/
-│   └── refactor/  spike/  review-pr/  incident/
-├── original/                    the original single TDD skill
-├── tests/                       self-tests (make test) and trigger evals (tests/evals)
-└── examples/billing-dry-run/    a sample repo with the work folders of all six flows
+   you say what you want
+            │
+            ▼
+     AGREE on one page  ◄── you approve
+            │
+            ▼
+   BUILD in small slices
+            │
+            ▼
+     PROVE that it works ◄── you approve
 ```
 
-## Scripts (all read-only)
+That is all of it. You decide twice; the work in between runs by itself.
 
-| Script | Run by | Checks |
-| --- | --- | --- |
-| `setup-repo/scripts/orch_doctor.py <repo>` | `/setup-repo` | install, old layout, duplicates, commands (Gradle, Maven, Node, Python, Go), rule version, AGENTS.md section, concepts, standards, learning store, competing skills, gh |
-| `_shared/scripts/orch_check.py <work-dir>` | every resume and gate of refactor, spike, review, incident | repo, queue order, gate approvals, artifacts, history, flow invariants (net GREEN, no behavior change, spike never merged, nothing posted unapproved, severity and owners set) |
-| `feature/scripts/tdd_check.py <ticket-dir>` | every TDD resume and gate | state vs artifacts, repo, TC IDs, lock, slice coverage, mapping, plan vs todos, STOP lines, bug stages |
-| `what-to-do/scripts/what_to_do.py <repo> [<ID>]` | `/what-to-do` | nothing to pass or fail: prints done, pending and the possible commands from every state.md, and says when a state.md contradicts its own history |
-| `capture-lesson/scripts/learning_check.py <file or dir>` | every capture and refresh | learning schema, cited paths and lines, leftovers, duplicates |
+## The idea
 
-## Changing the set
+**Spec the edge, test the behaviour, let tools guard the shape, run it to prove it.**
 
-| Change | Edit |
+- **Spec the edge.** What callers see (paths, fields, status codes, rules) is agreed first, because it is expensive to change later.
+- **Test the behaviour.** Every rule gets tests, written with its slice of code. Bugs always start with a failing test.
+- **Let tools guard the shape.** The compiler, Checkstyle, PMD and SpotBugs find what tools can find. Nobody writes tests for getters.
+- **Run it.** The service is started and called like a client would call it.
+
+## One story, start to end
+
+You type:
+
+```text
+/story PROJ-123 Orders over ₹10,000 need a manager's approval.
+```
+
+**1. It asks what the story forgot.** Is exactly ₹10,000 over the limit? What does the caller see while an order waits?
+
+**2. It shows you one page.** The rules, the contract, and the edge cases:
+
+| Edge case | `POST /orders` |
 | --- | --- |
-| How every non-TDD flow runs (queue, gates, replies) | `skills/_shared/references/flow-engine.md` |
-| What a subagent does in a flow's todo | `skills/<flow>/references/roles.md` |
-| A subagent's own rules or RESULT format | `agents/<name>.md` |
-| A flow's steps | `skills/<flow>/SKILL.md` (and the `FLOWS` table in `orch_check.py`) |
-| What `/setup-repo` writes | `skills/setup-repo/templates/` |
-| TDD details | `skills/feature/references/` |
-| A new flow | a skill folder with `SKILL.md`, `references/roles.md`, `references/artifacts.md`; add it to `FLOWS`, the guardrails rule, `orch-help` and this README |
+| Limits | 9,999.99 → confirmed · 10,000 → confirmed · 10,000.01 → waits |
+| Duplicate | question for you: same request twice, one order or two? |
+| Dates | n/a: no date in this request |
 
-Run `make test` (and the trigger evals in `tests/evals` when a description changes), bump `VERSION` and `.cursor-plugin/plugin.json`, add a `CHANGELOG.md` line, re-run `./install.sh` (or `./install.sh --plugin`), then `/setup-repo` in each repo to pick up a changed rule.
+No box may stay empty. You approve, or correct it.
+
+**3. It builds**, one slice after the other, each with its tests.
+
+**4. It proves.** This is what you can show your manager:
+
+| Story says | Rule | Cases | Ran and passed | Caught a deliberate break |
+| --- | --- | --- | --- | --- |
+| Orders over ₹10,000 need approval | R1 | C1, C2, C3 | 3 of 3 | yes: `>` changed to `>=` |
+
+The last column is the important one. The code was broken on purpose, and a test noticed. A test that never fails protects nothing.
+
+**5. You approve.** It commits or opens a pull request only if you ask.
+
+## The five commands
+
+| Type | When |
+| --- | --- |
+| `/story <anything>` | A story, bug, refactor, question or production problem. Alone, it shows where you are. |
+| `/impact <change>` | "If I rename this field, who breaks?" |
+| `/prove` | "Is this ready?" Also for code you wrote by hand. |
+| `/review-pr <number>` | Someone else's pull request, with the same checks. |
+| `/setup-repo` | Once per service. |
+
+## Many services? Ask `/impact`
+
+Keep your services cloned in one folder. `/impact` reads them and finds who uses what: REST calls, Kafka and RabbitMQ messages, shared tables, shared libraries.
+
+| Service | Where | What happens | How sure |
+| --- | --- | --- | --- |
+| payment-service | `OrderClient.java:10` | **breaks**: it reads `totalAmount` | seen in code |
+| report-service | `SalesReport.java:11` | same table, check the column | seen in code |
+| payment-service | `BankGateway.java:13` | address only known at runtime | **ask the team** |
+
+It never says "no impact". It says what it found, and what it could not follow.
+
+## Start
+
+```bash
+./install.sh
+```
+
+Restart Cursor, open a service, type `/setup-repo`. More: [INSTALL.md](INSTALL.md). To test it on your own machine: [evals/CURSOR_PROMPT.md](evals/CURSOR_PROMPT.md).
+
+## Good to know
+
+- **It cannot prove that every edge case is covered.** Nothing can. It shows every gap and assumption, so you decide.
+- **It never** commits, pushes, posts, touches production, or weakens a test by itself.
+- **Quality tools:** it uses those your build has, and counts only problems your change added. Sonar is optional.
+- **Models:** it asks once which model to use, and never switches by itself.
+
+## What is where
+
+| Folder | Holds |
+| --- | --- |
+| `skills/` | the five commands, and `_shared/` with the Java notes they read |
+| `agents/` | the four helpers: planner, builder, checker, reviewer |
+| `examples/shop/` | three small services and a library to try it on |
+| `evals/` | the test for real Cursor |
+| `tests/` | checks of this repo: `make test` |
+| `original/`, `examples/billing-dry-run/`, `MATURITY.md` | history from version 1 |

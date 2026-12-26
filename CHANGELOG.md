@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.0.0 — 2026-12-26
+
+**DevFlow: five commands instead of 21 skills.** Rebuilt around two questions: do the tests really satisfy the story, and what else does my change affect?
+
+| New | Replaces |
+| --- | --- |
+| `/story` | `feature`, `bug-fix`, `refactor`, `spike`, `incident`, `what-to-do`, `orch-help`, `requirement-changed`, `pause-safely` and the steps of `/feature` |
+| `/impact` | new: who uses this endpoint, field, topic, table or library |
+| `/prove` | `review-ticket`, `close-ticket`, and new checks |
+| `/review-pr` | the same, with the checks of `/prove`; a blocking comment needs a failing test or real output |
+| `/setup-repo` | the same, plus quality tools and checks learned from past mistakes |
+
+- Two approvals for a normal story instead of six. A small change has one.
+- Two files per story instead of eight. An approval stores a fingerprint: change the contract afterwards and it asks again.
+- Every edge-case box is filled, or says why not. A script checks it.
+- Checkstyle, PMD, SpotBugs and JaCoCo are read against the git diff: only new problems count. Sonar is optional.
+- The code is broken on purpose, in a temporary copy, to see whether the tests notice.
+- One question about models, once. Nothing picks a model by itself.
+- No test suite written up front any more: cases are agreed first, test code comes with its slice.
+- Helpers: `devflow-planner`, `devflow-builder`, `devflow-checker`, `devflow-reviewer`.
+- Gone: the lessons store (`docs/solutions/`), `CONCEPTS.md` and `CODING_STANDARDS.md` as part of the flow. Your files stay where they are. A mistake made twice becomes a check instead.
+
+**Tested here:** the scripts on a sample of three Spring Boot services and a library, with planted mistakes (`examples/shop`, `evals/plant.py`). **Not tested yet:** in real Cursor, with Docker, with Sonar, on a real Maven build (only on saved Maven reports).
+
+**Upgrading:** `./install.sh` removes version 1. Then `/setup-repo` in each repo. An unfinished version 1 ticket: finish it with `git checkout v1.7.0 && ./install.sh`, or start again with `/story`.
+
 ## 1.7.0 — 2026-12-23
 
 **Installs as a Cursor plugin, and fixes from the first eval of phase 1.**

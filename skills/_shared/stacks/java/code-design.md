@@ -1,10 +1,10 @@
 # Java code design
 
-Follow the repo first: its package layout, naming rule (`.cursor/rules/naming-conventions.mdc`), `CODING_STANDARDS.md` and the neighbouring classes win over this file. This file says what good looks like when the repo has no opinion, and what recon must note.
+Follow the repo first: its package layout, its written rules and the neighbouring classes win over this file. This file says what good looks like when the repo has no opinion, and what to look for when you read the code.
 
 ## Where things live
 
-| Kind | Usually | Recon notes |
+| Kind | Usually | Note |
 | --- | --- | --- |
 | HTTP entry | `*Controller` with `@RestController` | base path, request and response types, `@Valid`, which service it calls |
 | Use case / business rules | `*Service` (`@Service`) or a domain class | public methods, transactions, which repositories and clients it calls |
@@ -15,7 +15,7 @@ Follow the repo first: its package layout, naming rule (`.cursor/rules/naming-co
 | Outbound calls | `RestClient`, `WebClient`, Feign, messaging templates | timeouts, retries, error mapping |
 | Tests | mirror the main package under `src/test/java` | layers in use, fixtures, base classes, Testcontainers setup |
 
-Recon also notes: the Spring Boot and Java versions (build file), modules, and any ArchUnit rules (they define the allowed dependencies).
+Also note: the Spring Boot and Java versions (build file), modules, and any ArchUnit rules (they define the allowed dependencies).
 
 ## Layers
 
@@ -28,7 +28,7 @@ Controller → service → repository, dependencies pointing inward only. Contro
 - Money in `BigDecimal` with an explicit scale and `RoundingMode`; never `double`. Time in `Instant` (or `LocalDate` for dates) from an injected `Clock`.
 - `Optional` only as a return type; never a field or parameter. Return empty collections, not `null`.
 - Sealed interfaces plus `switch` patterns for closed sets of variants instead of type checks.
-- Small classes with one reason to change; a class growing past ~300 lines is a slice-plan signal, not something to fix mid-slice.
+- Small classes with one reason to change; a class growing past ~300 lines is something to plan for, not to fix in the middle of a slice.
 
 ## Spring Boot
 
@@ -40,6 +40,6 @@ Controller → service → repository, dependencies pointing inward only. Contro
 - **Outbound calls:** explicit connect and read timeouts; map remote errors to domain exceptions at the client boundary.
 - **Events and async:** `@TransactionalEventListener(phase = AFTER_COMMIT)` when the listener must see committed data; `@Async` methods return `CompletableFuture` and log their failures.
 
-## Smallest change (slices and bug fixes)
+## Smallest change
 
 Write the least code the slice's tests need, in the layer those tests target. No speculative interfaces, no new abstraction for one implementation, no renames outside scope. A fix changes the line that is wrong, plus the test that proves it.

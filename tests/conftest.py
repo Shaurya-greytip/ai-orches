@@ -1,58 +1,30 @@
-"""Shared helpers for the ai-orchestrator self-tests. Run: make test (or pytest -q tests)."""
+"""Shared helpers. Run: make test"""
 import os
 import subprocess
 import sys
-import textwrap
+from pathlib import Path
 
-import pytest
-
-SET = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILLS = os.path.join(SET, "skills")
-ORCH_CHECK = os.path.join(SKILLS, "_shared", "scripts", "orch_check.py")
-TDD_CHECK = os.path.join(SKILLS, "feature", "scripts", "tdd_check.py")
-DOCTOR = os.path.join(SKILLS, "setup-repo", "scripts", "orch_doctor.py")
-LEARNING_CHECK = os.path.join(SKILLS, "capture-lesson", "scripts", "learning_check.py")
-INSTALL = os.path.join(SET, "install.sh")
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS = ROOT / "skills"
+sys.path[:0] = [str(SKILLS / "_shared/scripts"), str(SKILLS / "prove/scripts"), str(SKILLS / "story/scripts"), str(ROOT / "evals")]
+sys.dont_write_bytecode = True
 
 
-def run(cmd, cwd=None, env=None):
-    e = dict(os.environ)
-    e.update(env or {})
-    r = subprocess.run(cmd, cwd=cwd, env=e, capture_output=True, text=True)
+def run(cmd, cwd=None, **env):
+    r = subprocess.run([str(c) for c in cmd], cwd=cwd, env={**os.environ, **env}, capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
 
 
-def py(script, *args, env=None, cwd=None):
-    return run([sys.executable, script, *args], env=env, cwd=cwd)
+def py(script, *args, **kw):
+    return run([sys.executable, SKILLS / script, *args], **kw)
 
 
-@pytest.fixture
-def git_repo(tmp_path):
-    """An empty git repository; returns its path."""
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    run(["git", "init", "-q", str(repo)])
-    return repo
+def put(root, files):
+    for name, text in files.items():
+        p = Path(root) / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
 
 
-def write(path, text):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(textwrap.dedent(text).lstrip("\n"))
-    return path
-
-
-def flow_state(flow, rows, next_todo, stage, flow_data=None, repo="REPO", prefix="px", batch="none"):
-    """state.md text for a non-TDD flow. rows: [(todo, is_gate, status)]."""
-    fd = "\n".join(f"  {k}: {v}" for k, v in (flow_data or {}).items()) or "  none: none"
-    queue = "\n".join(f"| {i + 1} | {t} | {'★' if g else ''} | x | {s} |" for i, (t, g, s) in enumerate(rows))
-    hist = "\n".join(f"2026-12-13 | {t} | ok" for t, _, s in rows if s.split(":")[0].split()[0] in ("done", "approved"))
-    return (
-        f"# State\n\n```yaml\nflow: {flow}\nid: T-1\nrepo: {repo}\nprefix: {prefix}\nstage: {stage}\n"
-        f"currentTodo: x\nnextTodo: {next_todo}\nbatch: {batch}\nflowData:\n{fd}\ncompound:\n  lessons: []\n```\n\n"
-        f"## Queue\n\n| # | Todo | Gate | Runs in | Status |\n| --- | --- | --- | --- | --- |\n{queue}\n\n## History\n\n{hist}\n"
-    )
-
-
-def progress(spec, upto, gate_status="approved 2026-12-13"):
-    """Rows for a queue spec [(todo, is_gate)] with the first `upto` finished."""
-    return [(t, bool(g), ((gate_status if g else "done") if i < upto else "pending")) for i, (t, g) in enumerate(spec)]
+def git(repo, *a):
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)

@@ -65,7 +65,7 @@ def check(s, stage):
     # story -> rules
     for r in s.sentences:
         to = ids("R", r[2]) + ids("Q", r[2])
-        if not to and not re.match(r"(?i)not testable\W+\w{3,}", r[2]):
+        if not to and not re.match(r"(?i)not testable\W+\w.{4,}", r[2]):
             say(f"{r[0]} becomes nothing: give it a rule, a question, or 'not testable: reason'")
         for x in to:
             if x not in rules and x not in qs:
@@ -104,7 +104,7 @@ def check(s, stage):
                     for x in refs:
                         if x not in cases and x not in qs:
                             say(f"edge cases: {want} / {col} points to {x}, which does not exist")
-                elif VAGUE.match(cell) or not re.match(r"(?i)n/a\W+\w{3,}", cell):
+                elif VAGUE.match(cell) or not re.match(r"(?i)n/a\W+\w.{4,}", cell):
                     say(f"edge cases: {want} / {col} needs a case, a question, or 'n/a: reason'")
         if len(head) < 2:
             say("edge cases: no column for an endpoint, listener or job")
@@ -140,7 +140,7 @@ def check(s, stage):
             if not b:
                 say(f"{r}: no deliberate break was tried")
             for x in b:
-                if not re.match(r"(?i)yes\b|not possible\W+\w{3,}", x[2]):
+                if not re.match(r"(?i)yes\b|not possible\W+\w.{4,}", x[2]):
                     say(f"{r}: the break '{x[1]}' was not caught")
         if approval(s, "proof") != "yes":
             say("the proof is not approved" if approval(s, "proof") == "no" else "proof.md changed after the approval")

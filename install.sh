@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the ai-orchestrator skill set for Cursor, once per machine.
+# Install DevFlow for Cursor, once per machine.
 #
 #   ./install.sh                       skills and subagents into ~/.cursor (or $CURSOR_HOME)
 #   ./install.sh --plugin              the same set as a local Cursor plugin instead (~/.cursor/plugins/local)
@@ -7,17 +7,16 @@
 #   ./install.sh --to-harness <dir>    put the set into a harness repo instead (<dir>/skills, <dir>/agents)
 #   ./install.sh --uninstall [--yes]   remove the set, however it was installed
 #
-# Each repo is then set up from inside Cursor with /setup-repo, which writes that
-# repo's rule, AGENTS.md section, CONCEPTS.md and work folders. This script never touches a repo.
+# Each repo is then set up from inside Cursor with /setup-repo. This script never touches a repo.
 #
-# The skills/ai-orchestrator folder and the four orch-*.md subagents are managed: they are
-# replaced on every run, so edit this set and re-run, never the installed copy.
+# skills/devflow and the four devflow-*.md helpers are replaced on every run, so edit this set
+# and re-run, never the installed copy. Version 1 (skills/ai-orchestrator, orch-*.md) is removed.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 VERSION="$(cat "$HERE/VERSION" 2>/dev/null || echo dev)"
-AGENTS=(orch-implementer orch-verifier orch-analyst orch-curator)
-OLD_AGENTS=(tdd-implementer tdd-verifier tdd-analyst tdd-curator)
+AGENTS=(devflow-planner devflow-builder devflow-checker devflow-reviewer)
+OLD_AGENTS=(orch-implementer orch-verifier orch-analyst orch-curator tdd-implementer tdd-verifier tdd-analyst tdd-curator)
 
 DRY=0; UNINSTALL=0; YES=0; HARNESS=""; PLUGIN=0
 while [[ $# -gt 0 ]]; do
@@ -36,25 +35,31 @@ done
 
 if [[ $PLUGIN -eq 1 && -n "$HARNESS" ]]; then echo "--plugin and --to-harness do not go together" >&2; exit 2; fi
 if [[ -n "$HARNESS" ]]; then BASE="$(cd "$HARNESS" && pwd)"; else BASE="${CURSOR_HOME:-$HOME/.cursor}"; fi
-SKILLS_DEST="$BASE/skills/ai-orchestrator"
+SKILLS_DEST="$BASE/skills/devflow"
 AGENTS_DEST="$BASE/agents"
-PLUGIN_DEST="$BASE/plugins/local/ai-orchestrator"
+PLUGIN_DEST="$BASE/plugins/local/devflow"
 
 run() { if [[ $DRY -eq 1 ]]; then echo "  would: $*"; else "$@"; fi; }
 say() { echo "$@"; }
 
 [[ $DRY -eq 1 ]] && say "Dry run: nothing will change."
-say "Target: $BASE  (ai-orchestrator $VERSION)"
+say "Target: $BASE  (DevFlow $VERSION)"
 
-# Old layout (the earlier "tdd" set): skills/tdd and tdd-*.md subagents
+# Version 1 and the "tdd" set before it. Only folders and files those installers wrote are removed.
 old_layout() {
   if [[ -f "$BASE/skills/tdd/tdd-run-ticket/SKILL.md" ]]; then
-    say "• old set found: $BASE/skills/tdd → removing (replaced by skills/ai-orchestrator)"
+    say "• old set found: $BASE/skills/tdd → removing"
     run rm -rf "$BASE/skills/tdd"
   fi
+  for d in "$BASE/skills/ai-orchestrator" "$BASE/plugins/local/ai-orchestrator"; do
+    if [[ -d "$d" && ( -d "$d/_shared" || -d "$d/skills/_shared" ) ]]; then
+      say "• version 1 found: $d → removing (replaced by DevFlow)"
+      run rm -rf "$d"
+    fi
+  done
   for a in "${OLD_AGENTS[@]}"; do
-    if [[ -f "$AGENTS_DEST/$a.md" ]] && grep -q "TDD" "$AGENTS_DEST/$a.md"; then
-      say "• old subagent $a.md → removing (replaced by orch-*)"
+    if [[ -f "$AGENTS_DEST/$a.md" ]] && grep -qE "TDD|ai-orchestrator" "$AGENTS_DEST/$a.md"; then
+      say "• old subagent $a.md → removing"
       run rm -f "$AGENTS_DEST/$a.md"
     fi
   done
@@ -64,7 +69,7 @@ old_layout() {
 # Cursor loads the plain install and the plugin side by side, so only one may stay.
 remove_plain() {
   [[ -d "$SKILLS_DEST" ]] || return 0
-  say "• plain install found: $SKILLS_DEST and the orch-* subagents → removing"
+  say "• plain install found: $SKILLS_DEST and the devflow-* helpers → removing"
   run rm -rf "$SKILLS_DEST"
   for a in "${AGENTS[@]}"; do run rm -f "$AGENTS_DEST/$a.md"; done
 }
@@ -77,14 +82,14 @@ remove_plugin() {
 if [[ $UNINSTALL -eq 1 ]]; then
   if [[ $DRY -eq 0 && $YES -eq 0 ]]; then
     if [[ ! -t 0 ]]; then echo "Not a terminal: add --yes to uninstall." >&2; exit 2; fi
-    read -r -p "Remove ai-orchestrator (skills, orch-* subagents, local plugin) from $BASE? Repos are left alone. [y/N] " a
+    read -r -p "Remove DevFlow (skills, devflow-* helpers, local plugin) from $BASE? Repos are left alone. [y/N] " a
     [[ "$a" == "y" || "$a" == "Y" ]] || { say "Nothing removed."; exit 0; }
   fi
   run rm -rf "$SKILLS_DEST"
   for a in "${AGENTS[@]}"; do run rm -f "$AGENTS_DEST/$a.md"; done
   remove_plugin
   old_layout
-  say "✓ removed. Each repo keeps its docs, rule and AGENTS.md section; delete .cursor/rules/orch-guardrails.mdc there to switch the rule off."
+  say "✓ removed. Each repo keeps its stories, rule and AGENTS.md section; delete .cursor/rules/devflow.mdc there to switch the rule off."
   exit 0
 fi
 
@@ -122,15 +127,15 @@ fi
 
 # A copy added by URL or from a marketplace is Cursor's to remove
 if [[ -d "$BASE/plugins/cache" ]]; then
-  hit=$(find "$BASE/plugins/cache" -maxdepth 7 -path "*/skills/what-to-do/SKILL.md" 2>/dev/null | head -1 || true)
-  [[ -n "$hit" ]] && say "• ai-orchestrator is also installed as a marketplace plugin (${hit%/skills/*}): remove it in Cursor under Customize, or every command shows twice"
+  hit=$(find "$BASE/plugins/cache" -maxdepth 7 -path "*/skills/*/story_check.py" 2>/dev/null | head -1 || true)
+  [[ -n "$hit" ]] && say "• DevFlow is also installed as a marketplace plugin (${hit%/skills/*}): remove it in Cursor under Customize, or every command shows twice"
 fi
 
 # 3. Skills that compete with these flows
 for d in "$BASE/skills" "$HOME/.claude/skills" "$HOME/.codex/skills"; do
   [[ -d "$d" ]] || continue
   for c in test-driven-development tdd writing-plans executing-plans; do
-    hit=$(find "$d" -maxdepth 3 -type d -name "$c" 2>/dev/null | grep -v "/ai-orchestrator/" | head -1 || true)
+    hit=$(find "$d" -maxdepth 3 -type d -name "$c" 2>/dev/null | grep -v "/devflow/" | head -1 || true)
     [[ -n "$hit" ]] && say "• competing skill: $hit (/setup-repo explains the options)"
   done
 done
@@ -139,9 +144,9 @@ echo
 if [[ -n "$HARNESS" ]]; then
   say "Commit the harness repo and run its install."
   say "If the harness mirrors ~/.cursor/skills with rsync --delete, a separately installed"
-  say "skills/ai-orchestrator would be removed: keep the set in the harness only."
+  say "skills/devflow would be removed: keep the set in the harness only."
 else
-  if [[ $PLUGIN -eq 1 ]]; then say "Check it in Cursor: Customize lists ai-orchestrator. Nothing there? An Enterprise admin has to allow local plugins."; fi
+  if [[ $PLUGIN -eq 1 ]]; then say "Check it in Cursor: Customize lists DevFlow. Nothing there? An Enterprise admin has to allow local plugins."; fi
   say "Restart Cursor. Then in each repo, in Agent mode:  /setup-repo"
-  say "Lost at any point:                                  /what-to-do"
+  say "Where am I, what is next:                           /story"
 fi

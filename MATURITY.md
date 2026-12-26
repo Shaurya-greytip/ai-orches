@@ -1,3 +1,5 @@
+> **About version 1.** DevFlow 2.0.0 replaced the flows below with five commands. What has been tested in 2.0.0 is in [CHANGELOG.md](CHANGELOG.md); it has not been run in real Cursor yet, see [evals/](evals/CURSOR_PROMPT.md).
+
 # Maturity report — ai-orchestrator 1.1.0 (renamed in 1.2.0 and 1.6.0)
 
 > 1.2.0 (14 Dec 2026) renamed every skill to a descriptive name (see CHANGELOG); 1.6.0 (23 Dec 2026) made the names short, and the names below are those. 1.7.0 (23 Dec 2026): trigger evals 60/60 with two blind judges, and a first end-to-end eval of `/feature` phase 1 (`tests/evals/README.md`). The numbers after this line are from 1.2.0. Re-checked after the rename: 163 tests pass, consistency lint clean, install dry-run clean, trigger evals 46/46.
