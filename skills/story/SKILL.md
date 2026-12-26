@@ -11,7 +11,7 @@ Motto: **spec the edge, test the behaviour, let tools guard the shape, run it to
 
 ## Start
 
-- **`/story` with nothing after it, "where was I", "what is next":** run `python3 "<this skill>/scripts/slices.py" where <repo>`, show it as printed, and offer to continue. A number the user picks counts as saying that line, but never as an approval.
+- **`/story` with nothing after it, "where was I", "what is next":** run `python3 "<this skill>/scripts/slices.py" where <repo>`, show it as printed, and offer to continue. In a repo without stories it prints a welcome: show that, start nothing, and wait for the user's request. A number the user picks counts as saying that line, but never as an approval.
 - **`/story <ID>` and its `story.md` exists:** read it, say in one line where it stands, and carry on from `Next`. The file is the memory; a new chat loses nothing.
 - **"The requirement changed":** update the story table first, then rules, cases and slices. Show old → new, and ask for approval again.
 - **"Test-first: <rule or class>"**, or "with TDD" for one small piece: [recipes/test-first.md](recipes/test-first.md).

@@ -11,7 +11,7 @@ Give the answer first, in plain words, then where it comes from (file and line).
 
 `<story skill>` is the `story` folder beside this skill; `D` is `docs/stories/<ID>` (or `local-docs/stories/<ID>`).
 
-**`/devflow-help` with nothing after it:** run `slices.py where <repo>` and show the output as printed. If "working since" is hours old, say that the building chat probably stopped. A line the user picks is for the building chat: give it to them to paste. No terminal (Ask mode) → read the newest unfinished `story.md` and answer the same: doing now, done, left, waiting for you.
+**`/devflow-help` with nothing after it:** run `slices.py where <repo>` and show the output as printed. If "working since" is hours old, say that the building chat probably stopped. A line the user picks is for the building chat: give it to them to paste. No terminal (Ask mode) → read the newest unfinished `story.md` and answer the same: doing now, done, left, waiting for you. No story there → say in one line what DevFlow does, and give one example each of `/story`, `/impact` and `/devflow-help`.
 
 | The question | Get the answer from |
 | --- | --- |

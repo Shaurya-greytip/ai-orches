@@ -14,6 +14,7 @@
 | `/setup-repo` | the same, plus quality tools and checks learned from past mistakes |
 
 - Two approvals for a normal story instead of six. A small change has one. Between them, a report and a stop after every slice; `pace: approvals` removes those stops.
+- A short welcome with examples when you start in a repo that has no stories yet.
 - Step in at any time, in your own words. A clarification is first answered with what it changes: rules, cases, slices.
 - You can ask why a line exists, get the command to debug a case, go back to an earlier slice, take a slice over, or change the flow for your repo.
 - Going back uses hidden local save points. No commit, and your branch and staged files are not touched.

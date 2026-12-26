@@ -37,6 +37,17 @@ from story_check import VAGUE, approval  # noqa: E402
 WHO = {"GIT_AUTHOR_NAME": "devflow", "GIT_AUTHOR_EMAIL": "devflow@localhost", "GIT_COMMITTER_NAME": "devflow", "GIT_COMMITTER_EMAIL": "devflow@localhost"}
 
 
+WELCOME = """Welcome to DevFlow. No stories here yet.
+
+You say what you want. It agrees with you on one page, builds it in small steps with tests,
+and shows you proof that it works. It stops for your yes, and commits nothing unless you ask.
+
+Copy one, and put in your own words:
+- /story GET /orders/{id} returns 500 for an unknown id, it should be 404
+- /impact who uses GET /orders/{id}?
+- /devflow-help which command do I use to review a pull request?"""
+
+
 class Saves:
     def __init__(self, s):
         self.s = s
@@ -217,7 +228,9 @@ def where(repo, only):
     if only:
         found = [s for s in found if s.id.lower() == only.lower()] or sys.exit(f"no story {only} here")
     if not found:
-        print("No stories here yet.\n\nYou can:\n1. /story <what you want>\n2. /devflow-help   not sure where to start")
+        print(WELCOME)
+        if not re.search(r"(?m)^## DevFlow\b", read(os.path.join(repo, "AGENTS.md"))):
+            print("\nFirst time in this repo? Type /setup-repo once. It finds your build and test commands,\nand asks before it writes a file.")
         return
     live = [s for s in found if s.meta.get("status", "").lower() != "done"]
     s = (live or found)[0]

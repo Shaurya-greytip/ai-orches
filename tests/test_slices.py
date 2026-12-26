@@ -196,3 +196,16 @@ def test_a_built_slice_can_be_opened_again(repo):
     assert py(SL, "start", d, "1")[0] == 0
     assert "| 1 | first | C1 | doing |" in (d / "story.md").read_text()
     assert py(SL, "save", d, "1")[0] == 0
+
+
+def test_welcome_in_a_repo_without_stories(tmp_path):
+    code, o = py(SL, "where", tmp_path)
+    assert code == 0 and "Welcome to DevFlow" in o and "- /story " in o and "/setup-repo" in o
+    put(tmp_path, {"AGENTS.md": "# Mine\n\n## DevFlow\n"})
+    o = py(SL, "where", tmp_path)[1]
+    assert "Welcome to DevFlow" in o and "/setup-repo" not in o
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["AGENTS.md"], "it writes nothing"
+
+
+def test_no_welcome_once_there_is_a_story(repo):
+    assert "Welcome" not in py(SL, "where", repo)[1]
