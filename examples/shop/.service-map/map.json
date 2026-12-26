@@ -1,0 +1,502 @@
+{
+ "made": "2026-12-26T21:50",
+ "root": "/Users/shauryapratapsinghtomar/Desktop/skill/ai-orchestrator/examples/shop",
+ "services": [
+  {
+   "name": "order-service",
+   "app": "order-service",
+   "folder": "order-service",
+   "owner": "",
+   "state": {
+    "git": false
+   },
+   "endpoints": [
+    {
+     "method": "POST",
+     "path": "/orders",
+     "at": "order-service/src/main/java/com/acme/shop/order/OrderController.java:23",
+     "types": [
+      "CREATED",
+      "CreateOrderRequest",
+      "HttpStatus",
+      "OrderResponse",
+      "RequestBody",
+      "ResponseStatus",
+      "Valid"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/orders/{}",
+     "at": "order-service/src/main/java/com/acme/shop/order/OrderController.java:29",
+     "types": []
+    }
+   ],
+   "calls": [],
+   "publishes": [
+    {
+     "kind": "Kafka",
+     "name": "order.created",
+     "at": "order-service/src/main/java/com/acme/shop/order/OrderEvents.java:29"
+    }
+   ],
+   "listens": [],
+   "tables": [
+    {
+     "name": "orders",
+     "how": "entity",
+     "at": "order-service/src/main/java/com/acme/shop/order/Order.java:13"
+    },
+    {
+     "name": "orders",
+     "how": "migration",
+     "at": "order-service/src/main/resources/schema.sql:1"
+    }
+   ],
+   "types": {
+    "CreateOrderRequest": [
+     "customer",
+     "totalAmount"
+    ],
+    "LegacyOrderExport": [
+     "unusedCounter"
+    ],
+    "Order": [
+     "id",
+     "customer",
+     "totalAmount",
+     "status"
+    ],
+    "OrderController": [
+     "orders"
+    ],
+    "OrderEvents": [
+     "kafka",
+     "topic",
+     "enabled"
+    ],
+    "OrderResponse": [
+     "id",
+     "customer",
+     "totalAmount",
+     "status"
+    ],
+    "OrderService": [
+     "repository",
+     "events"
+    ]
+   },
+   "provides": [
+    [
+     "com.acme.shop",
+     "order-service"
+    ]
+   ],
+   "uses": [
+    {
+     "group": "com.acme.shop",
+     "artifact": "shop-common",
+     "version": "1.4.0",
+     "at": "order-service/build.gradle:17"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-web",
+     "version": "managed",
+     "at": "order-service/build.gradle:18"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-validation",
+     "version": "managed",
+     "at": "order-service/build.gradle:19"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-data-jpa",
+     "version": "managed",
+     "at": "order-service/build.gradle:20"
+    },
+    {
+     "group": "org.springframework.kafka",
+     "artifact": "spring-kafka",
+     "version": "managed",
+     "at": "order-service/build.gradle:21"
+    },
+    {
+     "group": "org.springdoc",
+     "artifact": "springdoc-openapi-starter-webmvc-ui",
+     "version": "2.8.9",
+     "at": "order-service/build.gradle:22"
+    },
+    {
+     "group": "com.h2database",
+     "artifact": "h2",
+     "version": "managed",
+     "at": "order-service/build.gradle:23"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-test",
+     "version": "managed",
+     "at": "order-service/build.gradle:24"
+    },
+    {
+     "group": "org.junit.platform",
+     "artifact": "junit-platform-launcher",
+     "version": "managed",
+     "at": "order-service/build.gradle:25"
+    }
+   ],
+   "unresolved": [],
+   "port": "8081",
+   "context": "",
+   "db": "jdbc:h2:mem:shop"
+  },
+  {
+   "name": "payment-service",
+   "app": "payment-service",
+   "folder": "payment-service",
+   "owner": "",
+   "state": {
+    "git": false
+   },
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/payments/due/{}",
+     "at": "payment-service/src/main/java/com/acme/shop/payment/PaymentController.java:19",
+     "types": []
+    }
+   ],
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/orders/{}",
+     "at": "payment-service/src/main/java/com/acme/shop/payment/OrderClient.java:10",
+     "types": [],
+     "via": "Feign",
+     "target": "order-service",
+     "url": "http://localhost:8081"
+    }
+   ],
+   "publishes": [],
+   "listens": [
+    {
+     "kind": "Kafka",
+     "name": "order.created",
+     "at": "payment-service/src/main/java/com/acme/shop/payment/OrderCreatedListener.java:14"
+    }
+   ],
+   "tables": [],
+   "types": {
+    "OrderView": [
+     "id",
+     "totalAmount",
+     "status"
+    ],
+    "PaymentController": [
+     "orders"
+    ]
+   },
+   "provides": [
+    [
+     "com.acme.shop",
+     "payment-service"
+    ]
+   ],
+   "uses": [
+    {
+     "group": "org.springframework.cloud",
+     "artifact": "spring-cloud-dependencies",
+     "version": "2025.0.0",
+     "at": "payment-service/build.gradle:12"
+    },
+    {
+     "group": "com.acme.shop",
+     "artifact": "shop-common",
+     "version": "1.4.0",
+     "at": "payment-service/build.gradle:15"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-web",
+     "version": "managed",
+     "at": "payment-service/build.gradle:16"
+    },
+    {
+     "group": "org.springframework.kafka",
+     "artifact": "spring-kafka",
+     "version": "managed",
+     "at": "payment-service/build.gradle:17"
+    },
+    {
+     "group": "org.springframework.cloud",
+     "artifact": "spring-cloud-starter-openfeign",
+     "version": "managed",
+     "at": "payment-service/build.gradle:18"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-test",
+     "version": "managed",
+     "at": "payment-service/build.gradle:19"
+    },
+    {
+     "group": "org.junit.platform",
+     "artifact": "junit-platform-launcher",
+     "version": "managed",
+     "at": "payment-service/build.gradle:20"
+    }
+   ],
+   "unresolved": [
+    {
+     "kind": "REST call",
+     "at": "payment-service/src/main/java/com/acme/shop/payment/BankGateway.java:13",
+     "text": "bankUrl + \"/status/\" + reference"
+    }
+   ],
+   "port": "8082",
+   "context": "",
+   "db": ""
+  },
+  {
+   "name": "report-service",
+   "app": "report-service",
+   "folder": "report-service",
+   "owner": "",
+   "state": {
+    "git": false
+   },
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/reports/orders/total",
+     "at": "report-service/src/main/java/com/acme/shop/report/ReportController.java:16",
+     "types": [
+      "BigDecimal"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/payments/due/{}",
+     "at": "report-service/src/main/java/com/acme/shop/report/PaymentClient.java:18",
+     "types": [
+      "BigDecimal"
+     ],
+     "via": "RestClient",
+     "target": "",
+     "url": "http://payment-service/payments/due/{id}"
+    }
+   ],
+   "publishes": [],
+   "listens": [],
+   "tables": [
+    {
+     "name": "orders",
+     "how": "SQL",
+     "at": "report-service/src/main/java/com/acme/shop/report/SalesReport.java:11"
+    }
+   ],
+   "types": {
+    "PaymentClient": [
+     "http"
+    ],
+    "ReportController": [
+     "sales"
+    ],
+    "SalesReport": [
+     "jdbc"
+    ]
+   },
+   "provides": [
+    [
+     "com.acme.shop",
+     "report-service"
+    ]
+   ],
+   "uses": [
+    {
+     "group": "com.acme.shop",
+     "artifact": "shop-common",
+     "version": "1.2.0",
+     "at": "report-service/build.gradle:13"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-web",
+     "version": "managed",
+     "at": "report-service/build.gradle:14"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-jdbc",
+     "version": "managed",
+     "at": "report-service/build.gradle:15"
+    },
+    {
+     "group": "com.h2database",
+     "artifact": "h2",
+     "version": "managed",
+     "at": "report-service/build.gradle:16"
+    },
+    {
+     "group": "org.springframework.boot",
+     "artifact": "spring-boot-starter-test",
+     "version": "managed",
+     "at": "report-service/build.gradle:17"
+    },
+    {
+     "group": "org.junit.platform",
+     "artifact": "junit-platform-launcher",
+     "version": "managed",
+     "at": "report-service/build.gradle:18"
+    }
+   ],
+   "unresolved": [],
+   "port": "8083",
+   "context": "",
+   "db": "jdbc:h2:mem:shop"
+  },
+  {
+   "name": "shop-common",
+   "app": "shop-common",
+   "folder": "shop-common",
+   "owner": "",
+   "state": {
+    "git": false
+   },
+   "endpoints": [],
+   "calls": [],
+   "publishes": [],
+   "listens": [],
+   "tables": [],
+   "types": {
+    "OrderCreated": [
+     "orderId",
+     "totalAmount"
+    ]
+   },
+   "provides": [
+    [
+     "com.acme.shop",
+     "shop-common"
+    ]
+   ],
+   "uses": [],
+   "unresolved": [],
+   "port": "",
+   "context": "",
+   "db": ""
+  }
+ ],
+ "links": [
+  {
+   "kind": "library",
+   "from": "order-service",
+   "to": "shop-common",
+   "what": "shop-common 1.4.0",
+   "at": "order-service/build.gradle:17",
+   "provider": "",
+   "via": "build file",
+   "types": [],
+   "providerTypes": [],
+   "sure": "seen in code"
+  },
+  {
+   "kind": "REST",
+   "from": "payment-service",
+   "to": "order-service",
+   "what": "GET /orders/{}",
+   "at": "payment-service/src/main/java/com/acme/shop/payment/OrderClient.java:10",
+   "provider": "order-service/src/main/java/com/acme/shop/order/OrderController.java:29",
+   "via": "Feign",
+   "types": [],
+   "providerTypes": [],
+   "sure": "seen in code"
+  },
+  {
+   "kind": "Kafka",
+   "from": "payment-service",
+   "to": "order-service",
+   "what": "order.created",
+   "at": "payment-service/src/main/java/com/acme/shop/payment/OrderCreatedListener.java:14",
+   "provider": "order-service/src/main/java/com/acme/shop/order/OrderEvents.java:29",
+   "via": "listener",
+   "types": [],
+   "providerTypes": [],
+   "sure": "seen in code"
+  },
+  {
+   "kind": "library",
+   "from": "payment-service",
+   "to": "shop-common",
+   "what": "shop-common 1.4.0",
+   "at": "payment-service/build.gradle:15",
+   "provider": "",
+   "via": "build file",
+   "types": [],
+   "providerTypes": [],
+   "sure": "seen in code"
+  },
+  {
+   "kind": "REST",
+   "from": "report-service",
+   "to": "payment-service",
+   "what": "GET /payments/due/{}",
+   "at": "report-service/src/main/java/com/acme/shop/report/PaymentClient.java:18",
+   "provider": "payment-service/src/main/java/com/acme/shop/payment/PaymentController.java:19",
+   "via": "RestClient",
+   "types": [
+    "BigDecimal"
+   ],
+   "providerTypes": [],
+   "sure": "seen in code"
+  },
+  {
+   "kind": "library",
+   "from": "report-service",
+   "to": "shop-common",
+   "what": "shop-common 1.2.0",
+   "at": "report-service/build.gradle:13",
+   "provider": "",
+   "via": "build file",
+   "types": [],
+   "providerTypes": [],
+   "sure": "seen in code"
+  },
+  {
+   "kind": "table",
+   "from": "order-service",
+   "to": "report-service",
+   "what": "orders",
+   "at": "order-service/src/main/java/com/acme/shop/order/Order.java:13",
+   "allAt": [
+    "order-service/src/main/java/com/acme/shop/order/Order.java:13",
+    "order-service/src/main/resources/schema.sql:1"
+   ],
+   "provider": "report-service/src/main/java/com/acme/shop/report/SalesReport.java:11",
+   "via": "entity",
+   "types": [],
+   "providerTypes": [],
+   "sure": "seen in code"
+  },
+  {
+   "kind": "table",
+   "from": "report-service",
+   "to": "order-service",
+   "what": "orders",
+   "at": "report-service/src/main/java/com/acme/shop/report/SalesReport.java:11",
+   "allAt": [
+    "report-service/src/main/java/com/acme/shop/report/SalesReport.java:11"
+   ],
+   "provider": "order-service/src/main/java/com/acme/shop/order/Order.java:13",
+   "via": "SQL",
+   "types": [],
+   "providerTypes": [],
+   "sure": "seen in code"
+  }
+ ]
+}
