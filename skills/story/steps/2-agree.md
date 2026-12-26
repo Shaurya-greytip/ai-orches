@@ -4,7 +4,7 @@ Goal: one page the user can check in three minutes. **Spec the edge:** what call
 
 1. **Story.** Number every sentence. Each becomes rules, a question, or `not testable: reason`. Leave none out: "fast", "secure" and "as before" are questions until they have a number or an example.
 2. **Rules.** One fact each, that can be true or false. A rule nobody wrote down is marked `assumed: why`.
-3. **Contract.** Paths, fields and types, status codes, the error body, who may call it, events sent. For a change, show old → new.
+3. **Contract.** Paths, fields and types, status codes, the error body, who may call it, events sent. For a change, show old → new. Now the exact change is known: go through the first list in `## Impact` again with these fields, codes and events, and say for each service **breaks**, **safe** or **ask the team**.
 4. **Edge cases.** Fill every box of the grid with [../references/edge-cases-api.md](../references/edge-cases-api.md). Unknown → a question with your suggested answer, never a guess.
 5. **Cases.** Each has a rule, an exact input and an exact result. For a limit: just below, exactly at, just above.
 6. **Second list.** Not for a small change. Ask `devflow-reviewer` for its own list of cases. Give it only the story text and the contract, never your cases or your grid. Compare. Add what you missed, and write the differences in `## Second list`.

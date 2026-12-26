@@ -479,12 +479,30 @@ For one story only, say it in the chat: `pace: approvals`.
 
 ## How they fit together
 
+You start with `/story`. It uses `/impact` and `/prove` by itself, when it knows enough:
+
 ```mermaid
-flowchart LR
-    S["/setup-repo<br/>once"] --> I["/impact<br/>who is affected?"] --> T["/story<br/>build it"] --> P["/prove<br/>part of every story"] --> R["/review-pr<br/>someone else's work"]
-    H["/devflow-help<br/>any time, from any chat"] -.-> T
+flowchart TD
+    A["/story: you say what you want"] --> B["Read the story and the code:<br/>which endpoint, event or table is touched?"]
+    B --> C["Impact, first look:<br/>who uses it today?"]
+    C --> D["Contract: the exact change,<br/>old and new"]
+    D --> E["Impact, exact:<br/>who breaks because of it?"]
+    E --> F["You: approve the page,<br/>with the services that break"]
+    F --> G["Build in slices"]
+    G --> H["Prove, with impact again:<br/>did the code change<br/>more than we agreed?"]
+    H --> I["You: approve the proof"]
+    classDef you fill:#ffe08a,stroke:#b8860b,color:#000
+    class A,F,I you
 ```
 
-`/story` already uses `/impact` and `/prove` by itself. Type them only when you need just that part.
+| Impact is checked | What is known then | It answers |
+| --- | --- | --- |
+| after reading the story | the endpoint: `GET /orders/{id}` | payment-service and report-service use it |
+| after the contract | the exact change: `totalAmount` becomes `total` | payment-service breaks, report-service is safe |
+| after the code | the real diff | only the agreed field changed, or something else did too |
+
+**When do I type `/impact` myself?** When you already know the change but have no story: "what if I rename this field?", "who uses this table?", or before you estimate a ticket. If you don't know what would change yet, start with `/story`.
+
+The others stand beside this: `/setup-repo` once per service, `/devflow-help` at any time from any chat, `/review-pr` for someone else's work, and `/prove` alone for code you wrote by hand.
 
 **Always true:** only your clear yes approves · "not run" is never called a pass · nothing runs against production · nothing is committed, pushed or posted unless you ask.

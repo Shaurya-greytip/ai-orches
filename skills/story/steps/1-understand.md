@@ -6,7 +6,7 @@ Goal: know what is wanted, what kind of work it is, and what the code does today
 2. **Pick the kind**, then read its recipe in [../recipes/](../recipes/): new behaviour, bug, refactor, question, incident. Two kinds in one story → two stories.
 3. **Create** `docs/stories/<ID>/story.md` from [../templates/story.md](../templates/story.md) (folder: `Story folder:` in `AGENTS.md`). No ticket number → a short slug.
 4. **Read the code** with `devflow-planner`: the entry point, the rules that exist, the tests that exist, the last commits on those files and why they were made, anything that contradicts the story. It returns facts with `file:line`.
-5. **Who else is affected?** Follow the [impact skill](../../impact/SKILL.md). Skip it only when nothing a caller can see changes, and say so in `## Impact`.
+5. **Who uses this today?** Only now, when the story and the code show which endpoint, event, table or library is touched, follow the [impact skill](../../impact/SKILL.md) for it. The exact change is not known yet, so this is a first list of who **could** be affected. The story does not show what is touched → ask, do not scan for everything. Skip it only when nothing a caller can see changes, and say so in `## Impact`.
 6. **Size it.**
 
 | Size | When |
