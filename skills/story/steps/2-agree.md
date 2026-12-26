@@ -15,7 +15,7 @@ Goal: one page the user can check in three minutes. **Spec the edge:** what call
 python3 "<this skill>/scripts/story_check.py" check docs/stories/<ID> --for agree
 ```
 
-**Stop here (normal size).** Set `Status: agree`. Show: the goal, the contract, the rules with **assumed** ones first, open questions with your suggested answers, services that break, the number of cases, and boxes marked n/a that you are least sure of. Ask the user to approve, or to correct you.
+**Stop here (normal size).** Set `Status: agree` and `Pace` (from "Our way", else `slice`). Show: the goal, the contract, the rules with **assumed** ones first, open questions with your suggested answers, services that break, the number of cases, and boxes marked n/a that you are least sure of. Say that you will stop after every slice, and that `pace: approvals` changes that. Ask the user to approve, or to correct you.
 
 Only a clear yes approves. An answer to one question is not an approval. After a yes, write their answers and `confirmed <date>` into the file, then:
 

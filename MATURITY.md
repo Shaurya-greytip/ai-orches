@@ -1,4 +1,4 @@
-> **About version 1.** DevFlow 2.0.0 replaced the flows below with five commands. What has been tested in 2.0.0 is in [CHANGELOG.md](CHANGELOG.md); it has not been run in real Cursor yet, see [evals/](evals/CURSOR_PROMPT.md).
+> **About version 1.** DevFlow 2.0.0 replaced the flows below. What has been tested in 2.0.0 is in [CHANGELOG.md](CHANGELOG.md); it has not been run in real Cursor yet, see [evals/](evals/CURSOR_PROMPT.md).
 
 # Maturity report — ai-orchestrator 1.1.0 (renamed in 1.2.0 and 1.6.0)
 

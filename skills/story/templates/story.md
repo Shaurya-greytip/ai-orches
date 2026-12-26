@@ -6,6 +6,8 @@
 - Contract approved: no
 - Proof approved: no
 - Branch: <branch> from <base>
+- Pace: slice
+- Working:
 - Next: <the one next step>
 
 ## Goal
@@ -81,3 +83,7 @@
 ## Decisions
 
 <!-- One line each, newest last: date, what was decided, why. -->
+
+## Log
+
+<!-- Written by slices.py. -->

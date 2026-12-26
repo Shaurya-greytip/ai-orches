@@ -5,7 +5,7 @@ import re
 import pytest
 from conftest import ROOT, SKILLS, run
 
-NAMES = ["impact", "prove", "review-pr", "setup-repo", "story"]
+NAMES = ["devflow-help", "impact", "prove", "review-pr", "setup-repo", "story", "tdd", "where-am-i"]
 AGENTS = ["devflow-builder", "devflow-checker", "devflow-planner", "devflow-reviewer"]
 DOCS = sorted([*SKILLS.rglob("*.md"), *SKILLS.rglob("*.mdc"), *(ROOT / "agents").glob("*.md"), *(ROOT / "evals").glob("*.md"), ROOT / "README.md", ROOT / "INSTALL.md"])
 name = lambda p: str(p.relative_to(ROOT))
@@ -16,7 +16,7 @@ def front(p):
     return dict(re.findall(r"^([\w-]+): *(.*)$", m.group(1), re.M))
 
 
-def test_five_skills_and_four_helpers():
+def test_the_skills_and_four_helpers():
     assert sorted(p.parent.name for p in SKILLS.glob("*/SKILL.md")) == NAMES
     assert sorted(p.stem for p in (ROOT / "agents").glob("*.md")) == AGENTS
 
@@ -62,7 +62,7 @@ def test_scripts_and_options_named_in_the_docs_exist(p):
     for s in re.findall(r"([\w]+\.py)\b", t):
         assert list(SKILLS.rglob(s)) or (ROOT / "evals" / s).exists(), s
     for line in t.splitlines():
-        m = re.search(r"(service_map|quality_check|coverage_check|break_check|story_check|doctor)\.py", line)
+        m = re.search(r"(service_map|quality_check|coverage_check|break_check|story_check|slices|doctor)\.py", line)
         if m:
             src = next(SKILLS.rglob(m.group(0))).read_text()
             for o in re.findall(r"(?<=\s)--([a-z]+)\b", line[m.end():].split("|")[0]):
@@ -77,7 +77,7 @@ def test_grid_is_the_same_everywhere():
 
 
 def test_rule_is_short():
-    assert len((SKILLS / "setup-repo/templates/rules/devflow.mdc").read_text().split()) <= 130
+    assert len((SKILLS / "setup-repo/templates/rules/devflow.mdc").read_text().split()) <= 160
 
 
 def test_versions_match():

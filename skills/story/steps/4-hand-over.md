@@ -15,4 +15,5 @@ python3 "<this skill>/scripts/story_check.py" check docs/stories/<ID> --for done
 - **Pull request:** goal, contract change, the proof table, `Not proven`, and the safe order if other services must move first. Show the text before you create it.
 - **The API document:** if the repo keeps one, it matches the contract ([../../_shared/stacks/java/api-docs.md](../../_shared/stacks/java/api-docs.md)).
 - **A lesson:** something went wrong twice, or a check could have caught it → [../../_shared/references/lesson-to-check.md](../../_shared/references/lesson-to-check.md).
+- **Save points:** once the work is committed, offer `slices.py clean docs/stories/<ID>`. They are local, and nothing depends on them any more.
 - **Follow-ups** from `## Decisions`, as new stories.

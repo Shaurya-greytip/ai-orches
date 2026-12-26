@@ -2,17 +2,22 @@
 
 ## 2.0.0 — 2026-12-26
 
-**DevFlow: five commands instead of 21 skills.** Rebuilt around two questions: do the tests really satisfy the story, and what else does my change affect?
+**DevFlow: eight commands instead of 21 skills, three to start with.** Rebuilt around two questions: do the tests really satisfy the story, and what else does my change affect?
 
 | New | Replaces |
 | --- | --- |
-| `/story` | `feature`, `bug-fix`, `refactor`, `spike`, `incident`, `what-to-do`, `orch-help`, `requirement-changed`, `pause-safely` and the steps of `/feature` |
+| `/story` | `feature`, `bug-fix`, `refactor`, `spike`, `incident`, `test-cases`, `requirement-changed`, `pause-safely` and the steps of `/feature` |
+| `/where-am-i` | `what-to-do`, plus what is being worked on right now |
+| `/devflow-help` | `orch-help`, plus questions about a running story from any chat |
+| `/tdd` | `red-tests`: test-first for one rule, without a story |
 | `/impact` | new: who uses this endpoint, field, topic, table or library |
 | `/prove` | `review-ticket`, `close-ticket`, and new checks |
 | `/review-pr` | the same, with the checks of `/prove`; a blocking comment needs a failing test or real output |
 | `/setup-repo` | the same, plus quality tools and checks learned from past mistakes |
 
-- Two approvals for a normal story instead of six. A small change has one.
+- Two approvals for a normal story instead of six. A small change has one. Between them, a report and a stop after every slice; `pace: approvals` removes those stops.
+- You can ask why a line exists, get the command to debug a case, go back to an earlier slice, take a slice over, or change the flow for your repo.
+- Going back uses hidden local save points. No commit, and your branch and staged files are not touched.
 - Two files per story instead of eight. An approval stores a fingerprint: change the contract afterwards and it asks again.
 - Every edge-case box is filled, or says why not. A script checks it.
 - Checkstyle, PMD, SpotBugs and JaCoCo are read against the git diff: only new problems count. Sonar is optional.

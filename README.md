@@ -1,6 +1,6 @@
 # DevFlow
 
-Five commands for Cursor that help you change Spring Boot services without surprises.
+Commands for Cursor that help you change Spring Boot services without surprises.
 
 ```text
    you say what you want
@@ -9,13 +9,13 @@ Five commands for Cursor that help you change Spring Boot services without surpr
      AGREE on one page  ◄── you approve
             │
             ▼
-   BUILD in small slices
+   BUILD in small slices ◄── you see a report after each one
             │
             ▼
      PROVE that it works ◄── you approve
 ```
 
-That is all of it. You decide twice; the work in between runs by itself.
+That is all of it. You decide twice, and look in between as closely as you like.
 
 ## The idea
 
@@ -46,7 +46,18 @@ You type:
 
 No box may stay empty. You approve, or correct it.
 
-**3. It builds**, one slice after the other, each with its tests.
+**3. It builds**, slice by slice, and reports after each one:
+
+```text
+Slice 1 of 2 is done: large orders wait for approval.
+Changed:  ApprovalPolicy.java (+12), 1 new test class
+Cases:    C1, C2, C3 passed. C3 failed first with CONFIRMED.
+Look at:  ApprovalPolicy.java:12, the comparison. This is the risky line.
+Assumed:  nothing
+Next:     slice 2, the answer callers see
+```
+
+Say `next`, or `this is wrong: …`. Want fewer stops? Say `pace: approvals`.
 
 **4. It proves.** This is what you can show your manager:
 
@@ -58,15 +69,40 @@ The last column is the important one. The code was broken on purpose, and a test
 
 **5. You approve.** It commits or opens a pull request only if you ask.
 
-## The five commands
+## The commands
+
+**Three are enough to start:**
 
 | Type | When |
 | --- | --- |
-| `/story <anything>` | A story, bug, refactor, question or production problem. Alone, it shows where you are. |
+| `/story <anything>` | Any work: a story, bug, refactor, experiment or production problem |
+| `/where-am-i` | What is done, what is left, what waits for you, what you can say now |
+| `/devflow-help <question>` | Ask anything, from any chat, without disturbing the work |
+
+**The others, when you need just that:**
+
+| Type | When |
+| --- | --- |
 | `/impact <change>` | "If I rename this field, who breaks?" |
-| `/prove` | "Is this ready?" Also for code you wrote by hand. |
-| `/review-pr <number>` | Someone else's pull request, with the same checks. |
-| `/setup-repo` | Once per service. |
+| `/prove` | "Is this ready?" Also for code you wrote by hand |
+| `/tdd <rule>` | One rule or class, strictly test-first, without a story |
+| `/review-pr <number>` | Someone else's pull request, with the same checks |
+| `/setup-repo` | Once per service |
+
+## You stay in control
+
+| You think | Do this |
+| --- | --- |
+| What is it doing right now? | `/where-am-i`, in this or another chat |
+| I have a question, but don't want to interrupt | Open a second chat: `/devflow-help …`. It only reads. It can leave a note that the building chat picks up at its next stop |
+| Why is this line here? | `/devflow-help why OrderService.java:42` → slice, case, rule, and the sentence in the story |
+| How do I debug this? | `/devflow-help debug C3` → the test, the command, and where to put a breakpoint |
+| This is wrong | `this is wrong: …`. It finds out whether the code, the case or the story is wrong, and shows it with a test before it fixes it |
+| Undo that | `go back to slice 1`. It shows first what would go, and keeps a copy |
+| I'll write this part myself | `I'll do this slice myself`. It checks your code like its own |
+| Our team works differently | One line under "Our way" in `AGENTS.md` |
+
+When it cannot solve something, it stops after three tries and says what is wrong, the evidence, what it tried, and your choices. More: [the guide](skills/devflow-help/references/guide.md).
 
 ## Many services? Ask `/impact`
 
@@ -99,7 +135,7 @@ Restart Cursor, open a service, type `/setup-repo`. More: [INSTALL.md](INSTALL.m
 
 | Folder | Holds |
 | --- | --- |
-| `skills/` | the five commands, and `_shared/` with the Java notes they read |
+| `skills/` | the commands, and `_shared/` with the Java notes they read |
 | `agents/` | the four helpers: planner, builder, checker, reviewer |
 | `examples/shop/` | three small services and a library to try it on |
 | `evals/` | the test for real Cursor |

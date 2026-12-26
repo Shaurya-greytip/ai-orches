@@ -133,8 +133,8 @@ def junit(repo):
     return out
 
 
-def test_labels(repo):
-    """{(simple class, method): label text} from @DisplayName and @ParameterizedTest(name=...). Maven reports only the method name."""
+def test_index(repo):
+    """{(simple class, method): (label text, file, line)} from @DisplayName and @ParameterizedTest(name=...). Maven reports only the method name."""
     out = {}
     for d, dirs, files in os.walk(repo):
         dirs[:] = [x for x in dirs if x not in SKIP and not x.startswith(".")]
@@ -145,8 +145,13 @@ def test_labels(repo):
                 t = read(os.path.join(d, f))
                 for m in re.finditer(r'((?:@\w+(?:\((?:"(?:[^"\\]|\\.)*"|"""(?:.|\n)*?"""|[^()"]|\([^()]*\))*\))?\s*)+)(?:(?:public|private|protected|final|static)\s+)*(?:void|fun)\s+(\w+)', t):
                     if re.search(r"@(\w*Test|TestFactory)\b", m.group(1)):
-                        out[(os.path.splitext(f)[0], m.group(2))] = " ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)))
+                        label = " ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)))
+                        out[(os.path.splitext(f)[0], m.group(2))] = (label, os.path.join(d, f), t.count("\n", 0, m.start(2)) + 1)
     return out
+
+
+def test_labels(repo):
+    return {k: v[0] for k, v in test_index(repo).items()}
 
 
 # --- story.md ----------------------------------------------------------------------------------

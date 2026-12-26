@@ -16,11 +16,11 @@ shows what would change. Then:
 ./install.sh
 ```
 
-Restart Cursor and type `/` in the Agent chat: `story`, `impact`, `prove`, `review-pr` and `setup-repo` are there.
+Restart Cursor and type `/` in the Agent chat: `story`, `where-am-i`, `devflow-help`, `impact`, `prove`, `tdd`, `review-pr` and `setup-repo` are there.
 
 | Puts | Where |
 | --- | --- |
-| 5 skills | `~/.cursor/skills/devflow/` |
+| 8 skills | `~/.cursor/skills/devflow/` |
 | 4 helpers | `~/.cursor/agents/devflow-*.md` |
 
 It replaces both on every run, removes version 1 (`ai-orchestrator`), and never touches a repo.
@@ -52,6 +52,7 @@ Open the repo, switch to **Agent** mode (Shift+Tab), and type `/setup-repo`. It 
 | Commands missing under `/` | run `./install.sh` again, restart Cursor |
 | "not a valid subagent_type" | a known Cursor problem. DevFlow continues with the general helper; restart Cursor |
 | "Switch to Agent mode" | Shift+Tab, then send it again |
+| It works, but not as you expected | `/devflow-help` and your question |
 | Wrong build command | correct it in `AGENTS.md` |
 | "not run: no XML report found" | the tool writes only HTML. `/setup-repo` shows the line that switches XML on |
 

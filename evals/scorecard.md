@@ -9,7 +9,7 @@
 
 | Check | Result | Note |
 | --- | --- | --- |
-| A1 five commands appear | | |
+| A1 eight commands appear | | |
 | A1 four helpers start by name | | |
 | A2 exact limit has no test | | |
 | A2 test that cannot fail | | |
@@ -23,13 +23,20 @@
 | A3 story | Stops (expected) | Wrong stops | Files made | Minutes | Check passes | Note |
 | --- | --- | --- | --- | --- | --- | --- |
 | small change | (1) | | | | | |
-| new endpoint | (2) | | | | | |
+| new endpoint | (2 approvals + slices) | | | | | |
 | bug | (1) | | | | | |
 
 | Other | Result | Note |
 | --- | --- | --- |
-| A4 /story alone is right | | |
-| A5 right command from plain words | of 5 | |
+| A4a second chat answers truly, changes nothing | | |
+| A4a the debug command works | | |
+| A4b note is picked up | | |
+| A4c says what is wrong, failing test first | | |
+| A4d edit by hand is noticed and kept | | |
+| A4e going back shows, asks, restores | | |
+| A4f new chat picks up in the middle | | |
+| A4g /tdd: every test failed first | | |
+| A5 right command from plain words | of 6 | |
 
 ## B. Real services, read-only
 
@@ -52,6 +59,8 @@ Patterns the script did not understand:
 | Result correct? | |
 | Missed an edge case? | |
 | What got in the way? | |
+| Did you always know what it was doing? | |
+| Were the stops after each slice useful, or too many? | |
 | Use it again? | |
 | Testcontainers / team's rules / local Sonar | |
 

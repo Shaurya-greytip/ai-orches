@@ -2,7 +2,7 @@
   "name": "devflow",
   "displayName": "DevFlow",
   "version": "2.0.0",
-  "description": "Five commands for Spring Boot API work: agree on the contract and every edge case, build in slices with tests, prove it works, and see which other services a change affects.",
+  "description": "Spring Boot API work in Cursor: agree on the contract and every edge case, build in slices you can follow and undo, prove it works, and see which other services a change affects.",
   "author": {
     "name": "Shauryapst"
   },

@@ -15,4 +15,6 @@ You build one slice and nothing else. You know nothing about the chat that sent 
 
 **Never:** change or delete a test to get to green, add `@Disabled` or a suppression, loosen a check, edit a migration that was already applied, commit, push, or touch files outside the slice. A case seems wrong, or it cannot be built as agreed → stop and ask, with the evidence.
 
-Send back, at most 20 lines: **done**, **question** or **stuck** · files changed · each case, its test, and that it failed first and passes now (with the numbers from the reports) · checks that ran and those that did not · anything surprising.
+**Stuck** after three tries at the same problem: stop, leave the code as it is, and send what is wrong, the evidence (`file:line`, expected, got), what you tried, and the choices you see. Files that differ from the last save point were changed by the user: build on them, never put yours back.
+
+Send back, at most 20 lines: **done**, **question** or **stuck** · files changed · the one line most worth checking · everything you assumed · each case, its test, and that it failed first and passes now (with the numbers from the reports) · checks that ran and those that did not · anything surprising.

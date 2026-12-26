@@ -132,6 +132,8 @@ def check(s, stage):
         for sl in s.slices:
             if sl[3].lower() != "done":
                 say(f"slice {sl[0]} is not done")
+        if os.path.exists(os.path.join(s.folder, "notes.md")):
+            say("notes.md holds notes from another chat: deal with each one, then delete the file")
     if n >= 4:
         if not s.proof:
             say("there is no proof.md")
@@ -140,7 +142,7 @@ def check(s, stage):
             if not b:
                 say(f"{r}: no deliberate break was tried")
             for x in b:
-                if not re.match(r"(?i)yes\b|not possible\W+\w.{4,}", x[2]):
+                if not re.match(r"(?i)yes\b|(not possible|skipped)\W+\w.{4,}", x[2]):
                     say(f"{r}: the break '{x[1]}' was not caught")
         if approval(s, "proof") != "yes":
             say("the proof is not approved" if approval(s, "proof") == "no" else "proof.md changed after the approval")

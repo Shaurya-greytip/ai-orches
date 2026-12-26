@@ -20,6 +20,7 @@ Several repos open → ask which one. Show the result as it is.
 - **`AGENTS.md`:** add [templates/AGENTS.section.md](templates/AGENTS.section.md), filled with the commands the doctor found. Run Compile, and one small test class, to see that they work here. An old `## AI orchestrator` or `## TDD workflow` section: replace it, and keep its commands. Never invent a command: ask, or delete the row.
 - **Story folder:** ask once: with the code (`docs/stories/`, the team can read why), or only on this machine (`local-docs/stories/`, plus a line in `.gitignore`).
 - **Run it locally:** read the settings of the profile. An address that is not local → write "ask first" and name the kind of system, not the address.
+- **Our way:** ask once whether the team does something differently (whole suite first, how often to stop, a check to leave out). Write each as one line under `### Our way`. "Change how DevFlow works here" → only this part.
 - **The rule:** copy [templates/rules/devflow.mdc](templates/rules/devflow.mdc) to `.cursor/rules/`. Remove the rules of the old version.
 - **Helpers missing, or version 1 still there:** the user runs `install.sh` and restarts Cursor. Do not delete installed skills yourself.
 - **Competing skills:** name them and the choice (remove, or keep and type the DevFlow command). Never touch another tool's files.

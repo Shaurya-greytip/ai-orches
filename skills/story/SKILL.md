@@ -11,9 +11,11 @@ Motto: **spec the edge, test the behaviour, let tools guard the shape, run it to
 
 ## Start
 
-- **`/story` with nothing after it, "where was I", "what is next":** run `python3 "<this skill>/scripts/story_check.py" status <repo>`, show the table, and offer to continue the unfinished one.
+- **`/story` with nothing after it, "where was I", "what is next":** follow [../where-am-i/SKILL.md](../where-am-i/SKILL.md), and offer to continue the unfinished one.
 - **`/story <ID>` and its `story.md` exists:** read it, say in one line where it stands, and carry on from `Next`. The file is the memory; a new chat loses nothing.
 - **"The requirement changed":** update the story table first, then rules, cases and slices. Show old → new, and ask for approval again.
+- **"Only the cases":** steps 1 and 2 up to the case list and the edge cases, then stop. Nothing is built.
+- **Read `### Our way`** in `AGENTS.md`: the team's changes to this flow win over these files, except for the three fixed rules below.
 - **Anything else is new work.** First time on this machine → ask about models once ([../_shared/references/agents.md](../_shared/references/agents.md)). No `## DevFlow` section in `AGENTS.md` → find the commands yourself this time and suggest `/setup-repo`.
 
 ## The route
@@ -22,7 +24,7 @@ Motto: **spec the edge, test the behaviour, let tools guard the shape, run it to
 | --- | --- | --- |
 | 1 Understand | [steps/1-understand.md](steps/1-understand.md), then the recipe | the story is too big, or only the user can answer |
 | 2 Agree | [steps/2-agree.md](steps/2-agree.md) | **always, for a normal story: contract and edge cases** |
-| 3 Build | [steps/3-build.md](steps/3-build.md) | a decision is needed that was not agreed |
+| 3 Build | [steps/3-build.md](steps/3-build.md) | **after every slice, with a report** (the pace can be changed), or a decision is needed |
 | 4 Prove, 5 Hand over | [steps/4-hand-over.md](steps/4-hand-over.md) | **always: the proof** |
 
 | Kind | Recipe | Different from the full route |
@@ -35,12 +37,20 @@ Motto: **spec the edge, test the behaviour, let tools guard the shape, run it to
 
 Read a step's file when you reach it, not before. Between the stops, keep going: do not ask for permission to do the next step.
 
+**Pace**, in `story.md`: `slice` (default) · `approvals` (only the two approvals) · `step` (also when the failing tests are written). The user may change it at any time.
+
+## The user steps in
+
+"This is wrong", "why", "go back", "I'll do it myself", "do it differently", or **you are stuck** → [references/stepping-in.md](references/stepping-in.md). A question in the middle: answer it, then say where you were, and do not lose the place.
+
 ## Rules
 
-- **Two files per story**, `story.md` and `proof.md`. No others.
+- **Two files per story**, `story.md` and `proof.md`. (`notes.md` is a message from another chat: deal with it, then delete it.)
 - **This chat plans and talks. Subagents do the heavy reading, writing and running** ([../_shared/references/agents.md](../_shared/references/agents.md)).
-- **Only a clear yes approves**, and only what was shown. Never run `story_check.py approve` without it.
+- **Fixed, nobody can switch these off:** only a clear yes approves, "not run" is never a pass, nothing runs against production.
+- **Approve** only what was shown. Never run `story_check.py approve` without it.
 - **Never commit, push, open a pull request or post anything** unless the user asks for it.
 - **Never weaken a test, a check or a gate** to get to green.
 - **Say what is true:** "not run" when it was not run, "I assumed" when you did.
+- **Before a helper starts,** say in one line what it does now and roughly what comes back, so nobody wonders what is happening.
 - **Plain words.** Short sentences, the result first, no internal step names. The user should know in ten seconds what happened and what you need from them.
