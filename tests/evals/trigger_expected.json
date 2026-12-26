@@ -101,6 +101,7 @@
   "requirement-changed"
  ],
  "34": [
+  "what-to-do",
   "feature"
  ],
  "35": [
@@ -140,5 +141,47 @@
  ],
  "46": [
   "pause-safely"
+ ],
+ "47": [
+  "what-to-do"
+ ],
+ "48": [
+  "what-to-do"
+ ],
+ "49": [
+  "what-to-do"
+ ],
+ "50": [
+  "orch-help"
+ ],
+ "51": [
+  "setup-repo"
+ ],
+ "52": [
+  "none"
+ ],
+ "53": [
+  "none"
+ ],
+ "54": [
+  "none"
+ ],
+ "55": [
+  "none"
+ ],
+ "56": [
+  "none"
+ ],
+ "57": [
+  "none"
+ ],
+ "58": [
+  "none"
+ ],
+ "59": [
+  "none"
+ ],
+ "60": [
+  "none"
  ]
 }

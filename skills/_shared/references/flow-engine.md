@@ -60,7 +60,7 @@ Next:    <todo id> · runs in: <this chat | subagent name> — reply "next"<, or
 2. Run the checker: `python3 "<skillsDir>/_shared/scripts/orch_check.py" <workDir>`. An ERROR stops the hand-off; show it.
 3. Load the flow's skill and run `nextTodo` as it says.
 
-`<skillsDir>` is the folder that holds this `_shared` folder (normally `~/.cursor/skills/ai-orchestrator`).
+`<skillsDir>` is the folder that holds this `_shared` folder (`~/.cursor/skills/ai-orchestrator`, or the `skills/` folder of the installed plugin).
 
 ## Compounding (all flows)
 

@@ -78,6 +78,25 @@ def skill_dirs(project):
     return [d for d in dirs if os.path.isdir(d)]
 
 
+def plugin_roots():
+    """Installed Cursor plugins: every folder in plugins/local, and the newest copy of each plugin in plugins/cache."""
+    base, newest = os.path.join(CURSOR_HOME, "plugins"), {}
+    for where in ("local", "cache"):
+        top = os.path.join(base, where)
+        for dirpath, dirnames, _ in os.walk(top):
+            if dirpath[len(top):].count(os.sep) > 4:
+                dirnames[:] = []
+            manifest = read(os.path.join(dirpath, ".cursor-plugin", "plugin.json")) or read(os.path.join(dirpath, "plugin.json"))
+            if manifest is None:
+                continue
+            dirnames[:] = []  # a plugin holds no other plugins
+            m = re.search(r'"name"\s*:\s*"([^"]+)"', manifest)
+            key, age = (where, m.group(1) if m else dirpath), os.path.getmtime(dirpath)
+            if key not in newest or age > newest[key][0]:
+                newest[key] = (age, dirpath)
+    return [path for _, path in newest.values()]
+
+
 def find_skills(root, max_depth=4):
     """{skill name: [folders]} under root; a name can appear more than once."""
     found = {}
@@ -308,6 +327,7 @@ def main(argv):
     # subagents (the main chat delegates all code, test runs and reviews to these)
     agent_dirs = [os.path.join(project, ".cursor", "agents"), os.path.join(CURSOR_HOME, "agents"),
                   os.path.join(project, ".claude", "agents"), os.path.join(HOME, ".claude", "agents")]
+    agent_dirs += [os.path.join(p, "agents") for p in plugin_roots()]
     found_agents = {}
     for d in agent_dirs:
         for a in EXPECTED_AGENTS:
@@ -375,7 +395,8 @@ def main(argv):
 
     # skills: ours, and conflicts
     all_found = {}
-    for d in skill_dirs(project):
+    plugin_skills = [d for d in (os.path.join(p, "skills") for p in plugin_roots()) if os.path.isdir(d)]
+    for d in skill_dirs(project) + plugin_skills:
         for name, paths in find_skills(d).items():
             all_found.setdefault(name, []).extend(paths)
     expected = set_skills()
@@ -383,10 +404,16 @@ def main(argv):
     if missing:
         fails.append(f"{len(missing)} skill(s) not where Cursor looks: {', '.join(missing)} — run install.sh, restart Cursor")
     else:
-        oks.append(f"all {len(expected)} ai-orchestrator skills installed")
-    for name in expected:
-        if len(all_found.get(name, [])) > 1:
-            warns.append(f"skill '{name}' installed {len(all_found[name])} times ({', '.join(all_found[name])}) — keep only ~/.cursor/skills/ai-orchestrator")
+        as_plugin = all(any(p.startswith(d + os.sep) for d in plugin_skills) for s in expected for p in all_found[s])
+        oks.append(f"all {len(expected)} ai-orchestrator skills installed" + (" (as a Cursor plugin)" if as_plugin else ""))
+    twice = [n for n in expected if len(all_found.get(n, [])) > 1]
+    if len(twice) > 3:  # the whole set, not one stray copy
+        homes = sorted({os.path.dirname(p) for n in twice for p in all_found[n]})
+        warns.append(f"the set is installed {len(homes)} times ({', '.join(homes)}) — every command shows twice; keep one: "
+                     "./install.sh or ./install.sh --plugin removes the other, a marketplace copy goes in Cursor under Customize")
+    else:
+        for name in twice:
+            warns.append(f"skill '{name}' installed {len(all_found[name])} times ({', '.join(all_found[name])}) — another tool uses the same name, or a stray copy: keep one")
     for d in skill_dirs(project):
         if os.path.isfile(os.path.join(d, "tdd", "tdd-run-ticket", "SKILL.md")):
             warns.append(f"old set at {os.path.join(d, 'tdd')} — re-run install.sh (it removes it) or delete it")

@@ -47,7 +47,7 @@ Do not paste plan text, test cases, code or earlier results into the brief; the 
 
 Use the Task tool with `subagent_type` = `orch-implementer`, `orch-verifier`, `orch-analyst` or `orch-curator` (curator briefs: `recall-lessons`, `capture-lesson`, `refresh-lessons`).
 
-**If that type is not available** (a known Cursor issue, or the agents were not installed): use the `generalPurpose` subagent and start the brief with `First read <agent file> and follow it exactly.`, giving the resolved path (`$CURSOR_HOME/agents/<name>.md`, normally `~/.cursor/agents/<name>.md`). Keep the `flow: tdd` line. For orch-analyst add `You must not create, edit or delete any file.` and never run it in parallel with another call. Tell the user once that `/setup-repo` can fix the install.
+**If that type is not available** (a known Cursor issue, or the agents were not installed): use the `generalPurpose` subagent and start the brief with `First read <agent file> and follow it exactly.`, giving the resolved path (`~/.cursor/agents/<name>.md`; installed as a plugin: `<skillsDir>/../agents/<name>.md`). Keep the `flow: tdd` line. For orch-analyst add `You must not create, edit or delete any file.` and never run it in parallel with another call. Tell the user once that `/setup-repo` can fix the install.
 
 **If the Task tool is not available at all** (Ask or Plan mode): do not do the work here. Say `This step runs in a subagent and needs Agent mode. Press Shift+Tab to switch to Agent, then reply "next".` and stop.
 
@@ -55,7 +55,7 @@ Use the Task tool with `subagent_type` = `orch-implementer`, `orch-verifier`, `o
 
 | status | Do |
 | --- | --- |
-| DONE | Post the RESULT block between the stage header and the footer. Run the checker. Record `applied:` paths in state.md `compound.applied`. If there is a `lesson:`, capture it per AGENTS.md `Learning capture:` (`capture-lesson`) **before** asking "Commit this?", so the guard ships with the change. Stop. |
+| DONE | Post the RESULT block between the header and the footer (p02: post what the phase file lists instead). Run the checker. Record `applied:` paths in state.md `compound.applied`. If there is a `lesson:`, capture it per AGENTS.md `Learning capture:` (`capture-lesson`) **before** asking "Commit this?", so the guard ships with the change. Stop. |
 | NEEDS_DECISION | Show the question to the user. Save the subagent's agent id in state.md `lastRun`. When the user answers, **resume that subagent** with the id and `answer: <reply>` so it keeps its context. |
 | BLOCKED or FAILED | Show it. Suggest the next move (fix slice, `requirement-changed`, environment fix). Stop. |
 

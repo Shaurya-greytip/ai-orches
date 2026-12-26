@@ -339,3 +339,80 @@ def test_installed_what_to_do_finds_its_helpers(git_repo, cursor_home):
     install(cursor_home)
     code, out = py(str(cursor_home / "skills" / "ai-orchestrator" / "what-to-do" / "scripts" / "what_to_do.py"), str(git_repo))
     assert code == 0 and "Nothing is recorded in this repo yet" in out, out
+
+
+# --- Cursor plugin ----------------------------------------------------------------------------
+
+def plugin_dir(cursor_home):
+    return cursor_home / "plugins" / "local" / "ai-orchestrator"
+
+
+def test_plugin_install_is_complete_and_replaces_the_plain_one(cursor_home):
+    install(cursor_home)
+    write(cursor_home / "agents" / "my-own-agent.md", "---\nname: mine\n---\n")
+    code, out = install(cursor_home, "--plugin")
+    assert code == 0 and "plain install found" in out, out
+    p = plugin_dir(cursor_home)
+    assert not p.is_symlink(), "Cursor skips links that point outside plugins/local"
+    assert (p / ".cursor-plugin" / "plugin.json").is_file() and (p / "VERSION").is_file()
+    assert len([d for d in (p / "skills").iterdir() if (d / "SKILL.md").is_file()]) == N_SKILLS
+    assert sorted(f.stem for f in (p / "agents").iterdir()) == sorted(AGENTS)
+    assert not (cursor_home / "skills" / "ai-orchestrator").exists()
+    assert [f.name for f in (cursor_home / "agents").iterdir()] == ["my-own-agent.md"]
+
+
+def test_plain_install_replaces_the_plugin(cursor_home):
+    install(cursor_home, "--plugin")
+    code, out = install(cursor_home)
+    assert code == 0 and "plugin found" in out, out
+    assert not plugin_dir(cursor_home).exists() and (cursor_home / "skills" / "ai-orchestrator" / "feature").is_dir()
+
+
+def test_plugin_rerun_dry_run_and_uninstall(cursor_home):
+    assert install(cursor_home, "--plugin", "--dry-run")[0] == 0 and not cursor_home.exists()
+    install(cursor_home, "--plugin")
+    stray = write(plugin_dir(cursor_home) / "skills" / "old-skill" / "SKILL.md", "---\nname: old-skill\n---\n")
+    install(cursor_home, "--plugin")
+    assert not stray.exists()
+    assert install(cursor_home, "--uninstall", "--yes")[0] == 0 and not plugin_dir(cursor_home).exists()
+
+
+def test_plugin_and_harness_do_not_mix(tmp_path, cursor_home):
+    code, out = install(cursor_home, "--plugin", "--to-harness", str(tmp_path))
+    assert code == 2 and "do not go together" in out
+
+
+def test_doctor_accepts_the_plugin(git_repo, cursor_home):
+    install(cursor_home, "--plugin")
+    set_up(gradle_repo(git_repo))
+    code, out = doctor(git_repo, cursor_home)
+    assert code == 0 and f"all {N_SKILLS} ai-orchestrator skills installed (as a Cursor plugin)" in out, out
+    assert "subagents orch-implementer, orch-verifier, orch-analyst, orch-curator installed" in out and "times" not in out
+
+
+def test_doctor_reports_plugin_plus_plain_install_once(git_repo, cursor_home):
+    install(cursor_home, "--plugin")
+    set_up(gradle_repo(git_repo))
+    shutil.copytree(plugin_dir(cursor_home) / "skills", cursor_home / "skills" / "ai-orchestrator")
+    _, out = doctor(git_repo, cursor_home)
+    assert "the set is installed 2 times" in out and out.count("installed 2 times") == 1, out
+
+
+def test_doctor_counts_only_the_newest_cached_copy(git_repo, cursor_home):
+    install(cursor_home, "--plugin")
+    set_up(gradle_repo(git_repo))
+    for sha in ("aaa", "bbb"):
+        shutil.copytree(plugin_dir(cursor_home), cursor_home / "plugins" / "cache" / "ai-orches" / "ai-orchestrator" / sha)
+    shutil.rmtree(plugin_dir(cursor_home))
+    code, out = doctor(git_repo, cursor_home)
+    assert code == 0 and "times" not in out and "(as a Cursor plugin)" in out, out
+
+
+def test_doctor_sees_competing_skills_inside_plugins(git_repo, cursor_home):
+    install(cursor_home, "--plugin")
+    set_up(gradle_repo(git_repo))
+    other = cursor_home / "plugins" / "cache" / "cursor-public" / "superpowers" / "abc"
+    write(other / ".cursor-plugin" / "plugin.json", '{"name": "superpowers"}')
+    write(other / "skills" / "test-driven-development" / "SKILL.md", "---\nname: test-driven-development\n---\n")
+    _, out = doctor(git_repo, cursor_home)
+    assert "competing skill 'test-driven-development'" in out, out

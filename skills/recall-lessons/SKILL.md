@@ -7,7 +7,7 @@ description: Finds what this repository already learned that applies to a piece 
 
 **Mode: Agent** (the search runs in **orch-curator**, read-only in this mode). Can run **in parallel** with orch-analyst, because neither writes.
 
-Start every reply with `━━ <Flow or Recall> · <ID or "ad hoc"> · Recall · <todo id or "ad hoc"> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
+Called by a flow step: keep that step's header and footer. On its own, start every reply with `━━ <Flow or Recall> · <ID or "ad hoc"> · Recall · <todo id or "ad hoc"> ━━`, then `This step:` and `You get:` lines. End with the Result footer (Done, Files, Checker, Next with mode and where it runs).
 
 **Done when:** the findings (or "nothing relevant") are posted and recorded where the stage needs them.
 

@@ -9,7 +9,7 @@ Cursor has four modes: **Agent** (full tools, including starting subagents), **A
 | New ticket: build the todo queue | **Plan** | this chat |
 | p01, p03, p06 | Agent | this chat |
 | p04 draft, p05 review | Agent | orch-implementer, orch-analyst |
-| p02 recon | Agent | orch-analyst |
+| p02 recon | Agent | orch-analyst + orch-curator |
 | p07 slice plan | **Plan** | this chat |
 | p08 plan gate | Agent | this chat |
 | preflight, scaffold, p09–p11, slices, p12–p15, p17 | Agent | subagents |

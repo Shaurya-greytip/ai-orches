@@ -12,7 +12,7 @@ This overrides the usual "keep the plan to a handful of todos" default. A full s
 2. Never leave a stop only in the markdown body.
 3. The body's slice table and the YAML `todos` array have the **same ids in the same order**.
 4. One todo per agent turn applies from `p01-contract`, not only after RED.
-5. Every todo `content` ends with the literal next id:
+5. Every todo `content` ends with the literal next id (the last one with `STOP — story complete after approval.`):
 
 ```text
 "<id>: <one sentence of scope>. STOP — ask approval before <next-id>."
@@ -72,4 +72,4 @@ todos:
 - [ ] Scaffold, test suite, TC mapping and RED baseline are separate todos.
 - [ ] OpenAPI, regression, traceability, adversarial review and learnings are separate todos.
 - [ ] `p17-quality-gate` and `p18-changelog` are separate, changelog last.
-- [ ] Every `content` ends with `STOP — ask approval before <next-id>`.
+- [ ] Every `content` but the last ends with `STOP — ask approval before <next-id>`.

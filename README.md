@@ -2,7 +2,7 @@
 
 One skill set, six engineering flows, four shared subagents. The main chat is an orchestrator: it talks to you, keeps a `state.md`, stops at gates for your approval, and hands every heavy step to a subagent that returns a short RESULT. Every flow reads what earlier work learned before it starts, and leaves a stronger guard behind when something surprised it.
 
-**Install once per machine** ([INSTALL.md](INSTALL.md)): `./install.sh`, restart Cursor, then `/setup-repo` in each repo.
+**Install once per machine** ([INSTALL.md](INSTALL.md)): `./install.sh`, or `./install.sh --plugin` to get it as a Cursor plugin; restart Cursor, then `/setup-repo` in each repo.
 
 ## Pick a flow
 
@@ -57,6 +57,7 @@ Writing subagents run one at a time (they share the checkout); read-only ones ma
 ```text
 ai-orchestrator/
 ├── README.md  INSTALL.md  CHANGELOG.md  VERSION  install.sh
+├── .cursor-plugin/              plugin.json, marketplace.json: the same set as a Cursor plugin
 ├── agents/                      → ~/.cursor/agents/
 │   └── orch-implementer.md  orch-verifier.md  orch-analyst.md  orch-curator.md
 ├── skills/                      → ~/.cursor/skills/ai-orchestrator/
@@ -95,4 +96,4 @@ ai-orchestrator/
 | TDD details | `skills/feature/references/` |
 | A new flow | a skill folder with `SKILL.md`, `references/roles.md`, `references/artifacts.md`; add it to `FLOWS`, the guardrails rule, `orch-help` and this README |
 
-Run `make test` (and the trigger evals in `tests/evals` when a description changes), bump `VERSION`, add a `CHANGELOG.md` line, re-run `./install.sh`, then `/setup-repo` in each repo to pick up a changed rule.
+Run `make test` (and the trigger evals in `tests/evals` when a description changes), bump `VERSION` and `.cursor-plugin/plugin.json`, add a `CHANGELOG.md` line, re-run `./install.sh` (or `./install.sh --plugin`), then `/setup-repo` in each repo to pick up a changed rule.

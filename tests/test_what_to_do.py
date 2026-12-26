@@ -92,7 +92,7 @@ def test_story_before_the_plan_says_slices_are_unknown(git_repo):
     story(git_repo, "p02-recon", "p03-test-strategy", 0, stage="recon",
           drop=["03-test-cases.md", "04-lock-ledger.md", "05-plan.md", "06-tc-mapping.md"])
     _, out = ask(git_repo)
-    assert "Phase 2 of 5: Test cases · Done 2 of 18 · Pending 16 + the slices (planned at p07)" in out, out
+    assert "Phase 2 of 5: Test cases · Done 2 · Pending 16 + preflight, scaffold and slices" in out, out
     assert "/requirement-changed" not in out and "Tests GREEN" not in out
 
 
@@ -100,9 +100,53 @@ def test_brand_new_ticket_starts_at_p01_with_all_five_phases(git_repo):
     template = open(os.path.join(SKILLS, "feature", "references", "state-template.md"), encoding="utf-8").read()
     write(git_repo / "docs/tdd/PROJ-123/state.md", template)
     _, out = ask(git_repo)
-    assert "Phase 1 of 5: Understand · Done 0 of 18" in out and "p01-contract  ← next" in out, out
+    assert "Phase 1 of 5: Understand · Done 0 · Pending 18" in out and "p01-contract  ← next" in out, out
     assert "Check first" not in out and re.search(r"1\. next +run p01-contract", out), out
     assert [l.split()[0] for l in section(out, "PENDING").splitlines()] == ["1", "2", "3", "4", "5"], out
+
+
+QUESTIONS = """
+## Open questions
+
+- Q1 (waiting for finance): Do GOLD customers get it too?
+- Q2: Do weekends count?
+- Q3 (deferred): Can the 2% change per country?
+- Q4:
+
+## Answered questions
+
+- Q5: Does day 10 count? → yes (user, 2026-12-23) → BR-007
+"""
+
+
+def test_open_questions_wait_on_the_user_until_the_test_case_review(git_repo):
+    """Found by the phase 1 eval: 'Waiting on you: nothing' with eight questions open."""
+    t = story(git_repo, "p02-recon", "p03-test-strategy", 0, stage="recon",
+              drop=["03-test-cases.md", "04-lock-ledger.md", "05-plan.md", "06-tc-mapping.md"])
+    (t / "01-contract.md").write_text("# Contract\n" + QUESTIONS)
+    _, out = ask(git_repo)
+    assert "Waiting on you:  2 open questions in 01-contract.md, to close before p05" in out, out
+    assert "Q1 (waiting for finance): Do GOLD" in out and "Q2: Do weekends count?" in out
+    assert "Q3" not in out and "Q4" not in out and "Q5" not in out, "deferred, empty and answered ones do not wait"
+    assert re.search(r"2\. Q2: <your answer>", out), "offer one the user can answer now, not the one finance has"
+
+
+def test_questions_do_not_show_once_the_test_cases_are_approved(git_repo):
+    t = story(git_repo, "lf-02-validation", "lf-03-fee-periods", 5, green=2)
+    (t / "01-contract.md").write_text("# Contract\n" + QUESTIONS)
+    assert "open question" not in ask(git_repo)[1]
+
+
+def test_empty_contract_template_has_no_open_question(git_repo):
+    t = story(git_repo, "p01-contract", "p02-recon", 0, stage="contract",
+              drop=["02-recon.md", "03-test-cases.md", "04-lock-ledger.md", "05-plan.md", "06-tc-mapping.md"])
+    shutil.copy(os.path.join(SKILLS, "feature", "references", "contract-template.md"), t / "01-contract.md")
+    assert "Waiting on you:  nothing" in ask(git_repo)[1]
+
+
+def test_long_results_are_cut(git_repo):
+    story(git_repo, "lf-02-validation", "lf-03-fee-periods", 5, green=2, extra=f"2026-12-14 | lf-02-validation | DONE {'x' * 300} | 2/9 |\n")
+    assert max(len(l) for l in ask(git_repo)[1].splitlines() if l.startswith("Last done")) < 150
 
 
 def test_step_sent_back_by_a_review_runs_again(git_repo):
@@ -172,7 +216,7 @@ def test_several_open_items_are_short_and_use_full_commands(git_repo):
 
 def test_uncommitted_work_offers_commit(git_repo):
     story(git_repo, "lf-02-validation", "lf-03-fee-periods", 5, green=2)
-    assert re.search(r"\d\. commit +save the last finished step \(\d+ uncommitted", ask(git_repo)[1])
+    assert re.search(r"\d\. commit +save the last finished step \(\d+ changed files", ask(git_repo)[1])
     run(["git", "-C", str(git_repo), "add", "-A"])
     run(["git", "-C", str(git_repo), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"])
     assert not re.search(r"\d\. commit ", ask(git_repo)[1])

@@ -307,3 +307,22 @@ def test_paths_given_to_subagents_exist():
             if not os.path.isfile(os.path.join(SKILLS, p)):
                 missing.append(f"{os.path.relpath(f, SET)} → {p}")
     assert seen > 5 and not missing, missing
+
+
+# --- Cursor plugin ----------------------------------------------------------------------------
+
+def test_plugin_manifest():
+    import json
+    m = json.loads(read(SET, ".cursor-plugin", "plugin.json"))
+    assert m["version"] == read(SET, "VERSION").strip(), "bump .cursor-plugin/plugin.json together with VERSION"
+    assert re.fullmatch(r"[a-z0-9]([a-z0-9.-]*[a-z0-9])?", m["name"])
+    for key in ("skills", "agents"):
+        assert m[key].startswith("./") and os.path.isdir(os.path.join(SET, m[key])), key
+    entry, = json.loads(read(SET, ".cursor-plugin", "marketplace.json"))["plugins"]
+    assert entry["name"] == m["name"] and entry["source"] == "."
+
+
+@pytest.mark.parametrize("d", skill_dirs())
+def test_every_skill_shows_in_the_menu_when_installed_as_a_plugin(d):
+    """Cursor hides a plugin's skills from the / menu when they carry this flag (forum.cursor.com/t/155748)."""
+    assert "disable-model-invocation" not in frontmatter(read(SKILLS, d, "SKILL.md"))

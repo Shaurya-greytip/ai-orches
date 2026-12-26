@@ -75,4 +75,4 @@ commits: []                # e.g. ["a1b2c3d rot-07-validator"]
 
 ## History
 
-<!-- one line per finished todo: date | todo id | result | GREEN x/N | commit -->
+<!-- one line per finished todo: date | todo id | result, under 100 characters | GREEN x/N (– before the lock) | commit -->

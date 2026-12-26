@@ -1,7 +1,6 @@
 ---
 name: orch-help
-description: Help and orientation for the ai-orchestrator skill set. Says which flow fits your situation (TDD story or bug, refactor, spike, PR review, incident), where your open work stands, and the exact command to type next, without running anything. Use when you type /orch-help, ask which skill or flow to use, what comes next, or why a flow misbehaved.
-disable-model-invocation: true
+description: Help with the ai-orchestrator skills themselves: which flow fits a situation (TDD story or bug, refactor, spike, PR review, incident), the exact command that starts it, and why a flow misbehaved. Runs nothing. Use when you type /orch-help, ask which of these skills or flows to use, or how they work.
 ---
 
 # Orchestrator: Help

@@ -1,6 +1,6 @@
 ---
 name: feature
-description: Starts, resumes and drives a TDD ticket (JIRA story, SRS or spec) through the up-front flow - contract, locked test cases, slice plan, full test suite, RED baseline, slices, review, close. Use when the user types /feature, starts a story with TDD, or continues or asks the status of a ticket whose state.md says flow: tdd.
+description: Starts, resumes and drives a TDD ticket (JIRA story, SRS or spec) through the up-front flow - contract, locked test cases, slice plan, full test suite, RED baseline, slices, review, close. Use when the user types /feature, starts a story with TDD, or continues a ticket whose state.md says flow: tdd.
 ---
 
 # TDD: Run a ticket (orchestrator)
@@ -55,13 +55,15 @@ The user types one command, `/feature <TICKET>`, and then `next`. Say **phase** 
 
 1. Mode check: this step works best in **Plan** mode (switch with the SwitchMode tool if available, otherwise ask for Shift+Tab).
 2. Get the requirement source (JIRA via connector if available, SRS, spec, pasted text). Use `CONCEPTS.md` terms. Past learnings are recalled at p02.
-3. Emit the full todo queue as the Cursor plan per [references/todo-queue.md](references/todo-queue.md). Slice ids may be drafts.
-4. Show the route in one line, `1 Understand → 2 Test cases → 3 Plan and RED → 4 Build → 5 Close`, then tell the user: "Review the plan, switch to **Agent** mode, reply `next`. Do not click Build: it would run everything in this chat."
+3. Pick the `slicePrefix`: two to four letters from the title (late fee → `lf`). Emit the full todo queue as the Cursor plan per [references/todo-queue.md](references/todo-queue.md). Slice ids may be drafts.
+4. Use the header `Phase 1 of 5 Understand · plan` for this reply. Show the route in one line, `1 Understand → 2 Test cases → 3 Plan and RED → 4 Build → 5 Close`, then tell the user: "Review the plan, switch to **Agent** mode, reply `next`. Do not click Build: it would run everything in this chat."
 5. In Agent mode: create `<tdd-docs>/<TICKET>/`, copy [references/state-template.md](references/state-template.md) to `state.md`, fill ticket, title, slicePrefix and `repo:` (the absolute git root of the repo this ticket changes). Then open [phases/1-understand.md](phases/1-understand.md) and run p01-contract.
 
 **Stage.** After each todo this chat sets `stage:` in state.md, the checker's finer-grained name for the position (contract, recon, test-design, locked, planning, scaffolding, test-suite, red-baseline, implementing, openapi, review, quality-gate, done). The checker also enforces gates from the plan order, so a stale stage cannot hide a skipped gate.
 
 ## Resume (`next`, `status`, `proceed to <id>`)
+
+No state.md for the ticket yet (the first `next` after the plan, also in a new chat) → run step 5 of "Start a ticket". The draft slice ids are not needed: p07 plans the slices.
 
 1. Read only the YAML block of state.md. Several tickets and none named → list them, ask.
 2. Run the checker: `python3 "<this skill's folder>/scripts/tdd_check.py" <tdd-docs>/<TICKET>`. An ERROR stops the hand-off; show it.

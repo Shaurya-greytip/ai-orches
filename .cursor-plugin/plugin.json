@@ -1,0 +1,15 @@
+{
+  "name": "ai-orchestrator",
+  "displayName": "AI Orchestrator",
+  "version": "1.7.0",
+  "description": "Test-first engineering flows for Cursor: feature (TDD in five phases), bug fix, refactor, spike, PR review and incident, with your approval at every gate and one command that shows where you are.",
+  "author": {
+    "name": "Shauryapst"
+  },
+  "homepage": "https://github.com/Shauryapst/ai-orches",
+  "repository": "https://github.com/Shauryapst/ai-orches",
+  "keywords": ["tdd", "workflow", "java", "spring-boot", "code-review", "refactoring", "incident", "subagents"],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

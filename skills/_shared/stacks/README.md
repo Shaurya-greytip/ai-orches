@@ -21,4 +21,4 @@ The flows and the four subagents are language-neutral. Everything that depends o
 
 ## Adding a pack
 
-Copy `java/` to `<stack>/`, keep the same file names and README table, replace every example, add a row above and teach `orch_doctor.py` to detect it. `tests/test_consistency.py` checks that every pack has the same files and that no pack carries another language's code.
+Copy `java/` to `<stack>/`, keep the same file names and README table, replace every example, add a row above and teach `orch_doctor.py` to detect it. In the set's repo, `tests/test_consistency.py` checks that every pack has the same files and that no pack carries another language's code.

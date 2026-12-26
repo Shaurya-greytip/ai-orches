@@ -70,6 +70,17 @@ def history_lines(text):
     return out
 
 
+def shorten(text, width=100):
+    return text if len(text) <= width else text[:width - 1].rstrip() + "…"
+
+
+def open_questions(folder):
+    """['Q1 (waiting for finance): …'] still open in a story's 01-contract.md; answered and deferred ones do not count."""
+    text = orch_check.section(orch_check.read(os.path.join(folder, "01-contract.md")) or "", "Open questions") or ""
+    found = re.findall(r"^\s*[-*]\s*\**(Q\d+)\**\s*(\([^)]*\))?\**\s*:\**\s*(\S.*)$", text, flags=re.M)
+    return [f"{q}{' ' + note if note else ''}: {ask}" for q, note, ask in found if "deferred" not in note.lower()]
+
+
 def number(value):
     return int(value) if str(value or "").strip().isdigit() else None
 
@@ -95,6 +106,9 @@ class Item:
         if self.readable:
             self.steps = self.tdd_steps() if self.flow == "tdd" else self.queue_steps()
         self.next = self.find_next()
+        # they have to be closed by the test-case review, so until then they wait on the user
+        closed = self.st.get("gates.p05", "").lower().startswith("approved")
+        self.questions = open_questions(folder) if self.key == "tdd" and not self.finished and not closed else []
 
     # --- steps ---------------------------------------------------------------------------------
 
@@ -183,7 +197,7 @@ class Item:
         done = {s.id for s in self.steps if s.done}
         for date, t, cells in reversed(self.history):
             if t in done:
-                return f"{t} — {cells[0]} ({date})" if cells and cells[0] else f"{t} ({date})"
+                return f"{t} — {shorten(cells[0])} ({date})" if cells and cells[0] else f"{t} ({date})"
         return ""
 
 
@@ -207,21 +221,24 @@ def grouped(steps, mark_next=None, slices_unknown=False):
 def headline(item, count):
     done, total = sum(s.done for s in item.steps), len(item.steps)
     parts = [f"Done {done} of {total}", f"Pending {total - done}"]
-    if item.slices_unknown:
-        parts[1] += " + the slices (planned at p07)"
+    if item.slices_unknown:  # a total would be wrong: preflight, scaffold and slices are not in any file yet
+        parts = [f"Done {done}", f"Pending {total - done} + preflight, scaffold and slices (counted once p07 has planned them)"]
     phase = [f"Phase {item.next.group[0]} of 5: {item.next.group[2:]}"] if item.key == "tdd" and item.next else []
     return " · ".join(phase + parts + ([count] if count else []))
 
 
-def waiting_line(item):
-    q = item.st.get("lastRun.todo", "none")
+def waiting_on_you(item):
+    out, q = [], item.st.get("lastRun.todo", "none")
     if q not in ("none", ""):
-        return f"your answer to a question from {q}"
+        out.append(f"your answer to a question from {q}")
     if item.next and item.next.waiting:
-        return f'your "approved" for {item.next.id}' + (f" (read {item.next.read})" if item.next.read else "")
-    if item.next and item.next.blocked:
-        return f"{item.next.id} is blocked; see its History line in state.md"
-    return "nothing"
+        out.append(f'your "approved" for {item.next.id}' + (f" (read {item.next.read})" if item.next.read else ""))
+    elif item.next and item.next.blocked:
+        out.append(f"{item.next.id} is blocked; see its History line in state.md")
+    if item.questions:
+        n = len(item.questions)
+        out.append(f"{n} open question{'s' if n > 1 else ''} in 01-contract.md, to close before p05-tc-review-gate")
+    return out or ["nothing"]
 
 
 def print_item(item, root, full):
@@ -243,7 +260,10 @@ def print_item(item, root, full):
     if not item.finished:
         if not full and item.next:
             print(f"Next:            {item.next.id}" + (" ★" if item.next.gate else ""))
-        print(f"Waiting on you:  {waiting_line(item)}")
+        print("Waiting on you:  " + ("\n" + " " * 17).join(waiting_on_you(item)))
+        if full:
+            for q in item.questions:
+                print(" " * 17 + shorten(q))
     for c in item.checks:
         print(f"Check first:     {c}")
     print(f"From:            {os.path.relpath(os.path.join(item.folder, 'state.md'), root)}")
@@ -278,8 +298,11 @@ def options_for(item, only_one, dirty, root):
             run.append(s)
         if only_one and len(run) > 1 and item.key != "bugfix" and nxt.group in (PHASES[3], "Refactoring"):
             out.append((f"run {run[0].id} to {run[-1].id}", f"run these {len(run)} in a row; stops at the first problem"))
+    if item.questions:
+        yours = next((q for q in item.questions if "(waiting" not in q.split(":")[0]), item.questions[0])
+        out.append((f"{yours.split(':')[0].split()[0]}: <your answer>", "answer an open question; the rule goes into the contract"))
     if only_one and dirty and item.flow in ("tdd", "refactor") and any(s.done for s in item.steps):
-        out.append(("commit", f"save the last finished step ({dirty} uncommitted change{'s' if dirty != 1 else ''} in the repo)"))
+        out.append(("commit", f"save the last finished step ({dirty} changed file{'s' if dirty != 1 else ''} in the repo)"))
     if item.key == "tdd" and item.st.get("tcLock.locked", "false").lower() == "true":
         out.append((f"/requirement-changed {item.id} <what changed>", "the requirement changed, or a locked test looks wrong"))
     out.append((f"/pause-safely {item.id}", "stop here and save the context"))
@@ -296,7 +319,7 @@ def print_options(options, start=1):
 def uncommitted(root):
     env = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
     try:
-        r = subprocess.run(["git", "-C", root, "status", "--porcelain"], capture_output=True, text=True, env=env, timeout=20)
+        r = subprocess.run(["git", "-C", root, "status", "--porcelain", "-uall"], capture_output=True, text=True, env=env, timeout=20)
         return len(r.stdout.splitlines()) if r.returncode == 0 else 0
     except (OSError, subprocess.SubprocessError):
         return 0

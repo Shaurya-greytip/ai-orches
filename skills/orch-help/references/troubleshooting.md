@@ -3,7 +3,8 @@
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | A skill does not show under `/` | Folder name differs from `name:` in SKILL.md, or not installed | `/setup-repo`; re-run `install.sh`; restart Cursor |
-| `/orch-help` or `/setup-repo` never runs by itself | By design (`disable-model-invocation: true`) | Type them |
+| Installed as a plugin, but nothing shows under `/` | Cursor was not reloaded, or an Enterprise admin has local plugins switched off (then Cursor skips the folder silently) | **Developer: Reload Window**; ask the admin for "Allow Local Plugin Imports", or use plain `./install.sh` |
+| Every command shows twice | The plugin and the plain install are both there, or the plugin was also added by URL | `/setup-repo` lists the copies; run `./install.sh --plugin` (or `./install.sh`) again: it removes the other one |
 | The main chat writes code itself | Subagents missing, or the agent skipped delegation | Check `~/.cursor/agents/orch-*.md` exist (`/setup-repo`); say "run it in orch-implementer" |
 | "not a valid subagent_type" | Known Cursor issue with custom subagents | The skill falls back to `generalPurpose` + "read ~/.cursor/agents/<name>.md and follow it"; restart Cursor |
 | "This step needs Agent mode" | Ask and Plan mode cannot start subagents | Shift+Tab to Agent, reply `next` |

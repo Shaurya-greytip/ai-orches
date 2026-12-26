@@ -1,7 +1,6 @@
 ---
 name: setup-repo
-description: Sets up a repository for the ai-orchestrator flows (TDD, refactor, spike, PR review, incident) and re-checks it any time. Writes the guardrails rule, the AGENTS.md section with detected build and test commands, CONCEPTS.md, the naming rule and work folders; checks the installed skills and four subagents, the learning store and competing skills. Use when you type /setup-repo, on a new repo, after updating the set, or when a flow misbehaves.
-disable-model-invocation: true
+description: Sets up a repository for the ai-orchestrator flows (TDD, refactor, spike, PR review, incident) and re-checks it any time. Writes the guardrails rule, the AGENTS.md section with detected build and test commands, CONCEPTS.md, the naming rule and work folders; checks the installed skills and four subagents, the learning store and competing skills. Use when you type /setup-repo, ask to set up or re-check a repo for these flows, or have just updated the set.
 ---
 
 # Orchestrator: Set up the repo (and re-check it)

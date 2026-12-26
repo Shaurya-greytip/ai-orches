@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.7.0 — 2026-12-23
+
+**Installs as a Cursor plugin, and fixes from the first eval of phase 1.**
+
+Plugin:
+
+- `./install.sh --plugin` copies the set to `~/.cursor/plugins/local/ai-orchestrator`. It is a copy because Cursor skips links that point outside that folder. The plain install and the plugin replace each other, since Cursor would load both.
+- `.cursor-plugin/plugin.json` and `marketplace.json`: the repo can be imported as a team marketplace. INSTALL.md section 8 compares the ways to share it.
+- `what-to-do`, `setup-repo` and `orch-help` lost their typed-only flag: Cursor hides a plugin's typed-only skills from the `/` menu. They can now also load when you simply ask ("what's left on PROJ-42?").
+- The doctor finds the set, the subagents and competing skills inside installed plugins, and says once when the set is installed twice.
+
+From the evals (`tests/evals/README.md`):
+
+- `/what-to-do` lists the open questions of a story under "Waiting on you" until the test-case review. It used to say "nothing". It also counts new files one by one, cuts long results, and no longer gives a total before the plan exists.
+- Phase 1 says how your answers are written down, including half an answer and "I have to ask finance" (`Q1 (waiting for finance)`). The contract has an "Answered questions" section.
+- Phase 1 asks you less: questions the code may answer are listed apart and looked up in the scan first.
+- Contradictions removed: who reads code in p01, what to post after p02, build commands nobody was allowed to run, a header claimed by two skills, how to pick the slice prefix, the first `next` in a new chat.
+
+**Upgrading:** `./install.sh` or `./install.sh --plugin`, then restart Cursor. Open tickets carry on.
+
 ## 1.6.0 — 2026-12-23
 
 **Short names, the pstack way.** pstack's skills and playbooks are named with what you would say out loud: `how`, `recall`, *bug fix*, *pause safely*. The names here were long and read like chapter titles. Behavior is unchanged.

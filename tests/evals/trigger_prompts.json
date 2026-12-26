@@ -22,11 +22,15 @@
   },
   {
    "name": "feature",
-   "description": "Starts, resumes and drives a TDD ticket (JIRA story, SRS or spec) through the up-front flow - contract, locked test cases, slice plan, full test suite, RED baseline, slices, review, close. Use when the user types /feature, starts a story with TDD, or continues or asks the status of a ticket whose state.md says flow: tdd."
+   "description": "Starts, resumes and drives a TDD ticket (JIRA story, SRS or spec) through the up-front flow - contract, locked test cases, slice plan, full test suite, RED baseline, slices, review, close. Use when the user types /feature, starts a story with TDD, or continues a ticket whose state.md says flow: tdd."
   },
   {
    "name": "incident",
    "description": "Runs a production incident from first report to postmortem - triage and severity, evidence from logs and recent changes correlated with code, mitigation options for a human to execute, root cause with file:line evidence, the fix test-first via /bug-fix, and a blameless postmortem with owned action items. Agents never run commands against production. Use when you type /incident, or report that production is down, erroring, slow, losing data or paging."
+  },
+  {
+   "name": "orch-help",
+   "description": "Help with the ai-orchestrator skills themselves: which flow fits a situation (TDD story or bug, refactor, spike, PR review, incident), the exact command that starts it, and why a flow misbehaved. Runs nothing. Use when you type /orch-help, ask which of these skills or flows to use, or how they work."
   },
   {
    "name": "pause-safely",
@@ -61,6 +65,10 @@
    "description": "TDD phase 5 (p13-regression, p14-traceability, p15-adversarial). Has subagents run regression, check requirement-to-test-to-code traceability, and do a four-pass hostile review from a fresh, read-only context. Use when /feature hands off any of these todos."
   },
   {
+   "name": "setup-repo",
+   "description": "Sets up a repository for the ai-orchestrator flows (TDD, refactor, spike, PR review, incident) and re-checks it any time. Writes the guardrails rule, the AGENTS.md section with detected build and test commands, CONCEPTS.md, the naming rule and work folders; checks the installed skills and four subagents, the learning store and competing skills. Use when you type /setup-repo, ask to set up or re-check a repo for these flows, or have just updated the set."
+  },
+  {
    "name": "slice-plan",
    "description": "TDD phase 3 (p07-impl-plan and p08-plan-review-gate). After the test lock, writes the dependency-ordered slice plan up front (every slice, its files, its expected GREEN tests), the Names section, and the Cursor plan todos, then runs the plan approval gate. Use when /feature hands off p07 or p08."
   },
@@ -71,6 +79,10 @@
   {
    "name": "test-cases",
    "description": "TDD phase 2 (p03 to p06). Decides where behavior is tested, drafts every Given/When/Then test case up front, runs the approval gate and locks the approved set. Use when /feature hands off p03-test-strategy, p04-test-cases, p05-tc-review-gate or p06-tc-lock."
+  },
+  {
+   "name": "what-to-do",
+   "description": "Shows what is done, what is pending and what you can do now, read straight from each work item's state.md, as a short list of commands to pick from. Changes nothing and starts nothing. Use when you type /what-to-do, or ask what is done, what is left, where a ticket stands, what is waiting on you, or what you can do next."
   }
  ],
  "prompts": [
@@ -257,6 +269,62 @@
   {
    "id": 46,
    "prompt": "This chat is getting really long, hand the refactor over to a fresh chat"
+  },
+  {
+   "id": 47,
+   "prompt": "What's done and what's still pending on PROJ-42?"
+  },
+  {
+   "id": 48,
+   "prompt": "I just opened the laptop and I'm lost. What can I do next in this repo?"
+  },
+  {
+   "id": 49,
+   "prompt": "Is anything waiting on me right now?"
+  },
+  {
+   "id": 50,
+   "prompt": "I have to change a config default and also add a new endpoint. Which of these flows should I use for that?"
+  },
+  {
+   "id": 51,
+   "prompt": "Set this repo up so the team can use the orchestrator flows"
+  },
+  {
+   "id": 52,
+   "prompt": "Add a feature flag newCheckout to application.yml, default off"
+  },
+  {
+   "id": 53,
+   "prompt": "Write the release notes for the new CSV export feature"
+  },
+  {
+   "id": 54,
+   "prompt": "There was a spike in the coverage chart last sprint, make a nicer graph of it"
+  },
+  {
+   "id": 55,
+   "prompt": "Draft an email telling the customer that last week's incident is resolved"
+  },
+  {
+   "id": 56,
+   "prompt": "How does JUnit order test cases inside a @Nested class?"
+  },
+  {
+   "id": 57,
+   "prompt": "Fix the spelling mistakes in our API docs page"
+  },
+  {
+   "id": 58,
+   "prompt": "Change the cron so the nightly report job is paused on weekends"
+  },
+  {
+   "id": 59,
+   "prompt": "Close ticket PROJ-12 in Jira as a duplicate of PROJ-9"
+  },
+  {
+   "id": 60,
+   "prompt": "Suggest a clearer name for this boolean: isFlagSetOk"
   }
  ]
 }

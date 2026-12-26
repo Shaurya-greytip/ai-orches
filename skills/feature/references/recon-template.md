@@ -27,7 +27,9 @@
 
 ## Build and test commands (from AGENTS.md)
 
-| Purpose | Command | Works? |
+<!-- Not run here: preflight runs them in phase 3. Note only what the build files already show, such as a missing jar. -->
+
+| Purpose | Command | Known problem |
 | --- | --- | --- |
 | Compile | | |
 | Scoped tests | | |
@@ -36,7 +38,7 @@
 
 ## Relevant learnings (from orch-curator recall)
 
-<!-- path · insight · which part of this ticket it applies to; or "nothing recorded yet" -->
+<!-- filled in by the main chat; orch-analyst leaves it empty. path · insight · which part of this ticket it applies to; or "nothing recorded yet" -->
 -
 
 ## Plan of attack

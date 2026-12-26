@@ -59,4 +59,10 @@ Status: DRAFT | REVIEWED
 
 ## Open questions
 
+<!-- Only what is still open. Waiting for someone: "- Q1 (waiting for finance): …". Left open on purpose: "- Q1 (deferred): …". -->
 - Q1:
+
+## Answered questions
+
+<!-- "- Q2: <question> → <answer> (user, 2026-12-23) → BR-007" -->
+-

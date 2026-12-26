@@ -1,0 +1,16 @@
+{
+  "name": "ai-orches",
+  "owner": {
+    "name": "Shauryapst"
+  },
+  "metadata": {
+    "description": "Test-first engineering flows for Cursor"
+  },
+  "plugins": [
+    {
+      "name": "ai-orchestrator",
+      "source": ".",
+      "description": "Feature (TDD in five phases), bug fix, refactor, spike, PR review and incident flows with approval gates."
+    }
+  ]
+}

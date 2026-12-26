@@ -46,7 +46,7 @@ Do not paste artifacts, code, diffs, logs or earlier results into the brief; the
 
 Use the Task tool with `subagent_type` = `orch-implementer`, `orch-verifier`, `orch-analyst` or `orch-curator`.
 
-**Type not available** (a known Cursor issue, or not installed): use the `generalPurpose` subagent and start the brief with `First read <agent file> and follow it exactly.`, giving the resolved path (`$CURSOR_HOME/agents/<name>.md`, normally `~/.cursor/agents/<name>.md`). That subagent has write tools, so for orch-analyst add `You must not create, edit or delete any file.` and run such calls one at a time, never in parallel. Tell the user once that `/setup-repo` checks the install.
+**Type not available** (a known Cursor issue, or not installed): use the `generalPurpose` subagent and start the brief with `First read <agent file> and follow it exactly.`, giving the resolved path (`~/.cursor/agents/<name>.md`; installed as a plugin: `<skillsDir>/../agents/<name>.md`). That subagent has write tools, so for orch-analyst add `You must not create, edit or delete any file.` and run such calls one at a time, never in parallel. Tell the user once that `/setup-repo` checks the install.
 
 **No Task tool at all** (Ask or Plan mode): do not do the work here. Say `This step runs in a subagent and needs Agent mode. Press Shift+Tab to switch to Agent, then reply "next".` and stop.
 
