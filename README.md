@@ -71,6 +71,8 @@ The last column is the important one. The code was broken on purpose, and a test
 
 ## The commands
 
+**See every workflow as a picture, with an example: [WORKFLOWS.md](WORKFLOWS.md).**
+
 **Two for every day:**
 
 | Type | When |

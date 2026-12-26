@@ -7,7 +7,7 @@ from conftest import ROOT, SKILLS, run
 
 NAMES = ["devflow-help", "impact", "prove", "review-pr", "setup-repo", "story"]
 AGENTS = ["devflow-builder", "devflow-checker", "devflow-planner", "devflow-reviewer"]
-DOCS = sorted([*SKILLS.rglob("*.md"), *SKILLS.rglob("*.mdc"), *(ROOT / "agents").glob("*.md"), *(ROOT / "evals").glob("*.md"), ROOT / "README.md", ROOT / "INSTALL.md"])
+DOCS = sorted([*SKILLS.rglob("*.md"), *SKILLS.rglob("*.mdc"), *(ROOT / "agents").glob("*.md"), *(ROOT / "evals").glob("*.md"), ROOT / "README.md", ROOT / "WORKFLOWS.md", ROOT / "INSTALL.md"])
 name = lambda p: str(p.relative_to(ROOT))
 
 
