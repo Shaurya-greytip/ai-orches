@@ -164,3 +164,35 @@ def test_clean_only_when_done(repo):
     f = d / "story.md"
     f.write_text(f.read_text().replace("Status: build", "Status: done"))
     assert py(SL, "clean", d)[0] == 0 and not out(repo, "for-each-ref", "refs/devflow")
+
+
+def test_touches_follows_the_page(repo):
+    d, _, _ = two_slices(repo)
+    o = py(SL, "touches", d, "C2")[1]
+    assert "Case C2: 2 → 3 · passed" in o and "C1" in o and "same rule, check it too" in o
+    assert "opened again: slice 1 first; slice 2 second" in o
+    f = d / "story.md"
+    t = f.read_text().replace("| S2 | b | not testable: only background |", "| S2 | b | Q1 |").replace("| R1 | a | S1 |", "| R1 | a | S1 |\n| R2 | b | S2 |")
+    t = t.replace("| C2 | R1 |", "| C2 | R2 |").replace("| Blocking |\n| --- | --- | --- | --- |", "| Blocking |\n| --- | --- | --- | --- |\n| Q1 | what? | | |")
+    f.write_text(t.replace("| 2 | second | C2 | done |", "| 2 | second | C2 | todo |"))
+    before = f.read_text()
+    o = py(SL, "touches", d, "Q1")[1]
+    assert "Rule R2" in o and "Case C2" in o and "Case C1" not in o and "built the new way: slice 2" in o and "Not reached: slice 1" in o
+    assert f.read_text() == before
+    assert "not in story.md: C9" in py(SL, "touches", d, "C9")[1]
+
+
+def test_a_note_left_during_a_slice_is_shown_when_it_ends(repo):
+    d = repo / "docs/stories/P-1"
+    py(SL, "start", d, "1")
+    py(SL, "note", d, "customer means the company")
+    junit_says(repo, one=True)
+    o = py(SL, "save", d, "1")[1]
+    assert "customer means the company" in o and "before anything else" in o
+
+
+def test_a_built_slice_can_be_opened_again(repo):
+    d, _, _ = two_slices(repo)
+    assert py(SL, "start", d, "1")[0] == 0
+    assert "| 1 | first | C1 | doing |" in (d / "story.md").read_text()
+    assert py(SL, "save", d, "1")[0] == 0

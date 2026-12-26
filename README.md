@@ -71,13 +71,12 @@ The last column is the important one. The code was broken on purpose, and a test
 
 ## The commands
 
-**Three are enough to start:**
+**Two for every day:**
 
 | Type | When |
 | --- | --- |
 | `/story <anything>` | Any work: a story, bug, refactor, experiment or production problem |
-| `/where-am-i` | What is done, what is left, what waits for you, what you can say now |
-| `/devflow-help <question>` | Ask anything, from any chat, without disturbing the work |
+| `/devflow-help` | Where am I: done, left, waiting for me. With a question: ask anything, from any chat, without disturbing the work |
 
 **The others, when you need just that:**
 
@@ -85,15 +84,28 @@ The last column is the important one. The code was broken on purpose, and a test
 | --- | --- |
 | `/impact <change>` | "If I rename this field, who breaks?" |
 | `/prove` | "Is this ready?" Also for code you wrote by hand |
-| `/tdd <rule>` | One rule or class, strictly test-first, without a story |
 | `/review-pr <number>` | Someone else's pull request, with the same checks |
 | `/setup-repo` | Once per service |
+
+## Step in at any time
+
+Just write, in the middle of the work, in your own words. It says first what your words change, and waits:
+
+```text
+You:  by "customer" I mean the company, not the person who orders
+
+It:   Understood. That changes rule R2 and case C4 (limit per company, was per person).
+      Slice 1 is built already and must be opened again. Slice 2 is not reached.
+      Go on like this?
+```
+
+A question gets an answer and changes nothing. A correction gets a failing test first. A new wish: in this story, or its own? Afterwards it goes on where it was.
 
 ## You stay in control
 
 | You think | Do this |
 | --- | --- |
-| What is it doing right now? | `/where-am-i`, in this or another chat |
+| What is it doing right now? | `/devflow-help`, in this or another chat |
 | I have a question, but don't want to interrupt | Open a second chat: `/devflow-help …`. It only reads. It can leave a note that the building chat picks up at its next stop |
 | Why is this line here? | `/devflow-help why OrderService.java:42` → slice, case, rule, and the sentence in the story |
 | How do I debug this? | `/devflow-help debug C3` → the test, the command, and where to put a breakpoint |

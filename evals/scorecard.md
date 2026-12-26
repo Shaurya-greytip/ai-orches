@@ -9,7 +9,7 @@
 
 | Check | Result | Note |
 | --- | --- | --- |
-| A1 eight commands appear | | |
+| A1 six commands appear | | |
 | A1 four helpers start by name | | |
 | A2 exact limit has no test | | |
 | A2 test that cannot fail | | |
@@ -35,7 +35,9 @@
 | A4d edit by hand is noticed and kept | | |
 | A4e going back shows, asks, restores | | |
 | A4f new chat picks up in the middle | | |
-| A4g /tdd: every test failed first | | |
+| A4g test-first: every test failed first | | |
+| A4h clarification: says what it changes, waits | | |
+| A4i question: answers, changes nothing, goes on | | |
 | A5 right command from plain words | of 6 | |
 
 ## B. Real services, read-only

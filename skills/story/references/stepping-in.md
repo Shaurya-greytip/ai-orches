@@ -2,6 +2,41 @@
 
 `S` is `python3 "<this skill>/scripts/slices.py"`, `D` the story folder.
 
+## Someone writes in the middle of the work
+
+Say in one line how you understood it, before you do anything. Two readings are possible → ask one short question; do not choose silently.
+
+| It is | Example | Do |
+| --- | --- | --- |
+| **a question** | "why 409 here?" | answer it with evidence. Change nothing. Then: "Going on with slice 2, case C5." |
+| **a clarification** | "by customer I mean the company, not the person" | below |
+| **a correction** | "that's wrong, it must be 409" | "This is wrong", below |
+| **a new wish** | "can it also send an e-mail?" | not part of what was agreed. Offer: into this story (new cases, approval), or a story of its own (my suggestion, if it is useful alone) |
+| **stop** | "wait", "hold on" | stop at once. Say what is half done and whether the code compiles. Do nothing until they say so |
+
+If a helper is running, let it finish its current action or stop it, and look at what it left before you go on. Never throw away a message because work was going on.
+
+## A clarification
+
+1. **Which part of the page is it about?** Find the case, rule, sentence or question, then see what it reaches:
+   `S touches D "R2 C4"`. Look also at what the words themselves change: a term used in several rules reaches all of them.
+2. **Say it back, with its effect, before you change anything:**
+
+   ```text
+   Understood: "customer" is the company, not the person who orders.
+   That changes:  R2, and case C4 (limit per company, was per person)
+   Built already: slice 1 must be opened again. Slice 2 is not reached.
+   The page:      R2 old → new: … 
+   Go on like this?
+   ```
+
+3. **It only explains, and changes no rule, case or contract** → write one line under `## Decisions`, say "nothing built changes", and go on. No approval needed.
+4. **It changes the page** → after the yes, change rule, cases and grid, confirm the assumption it settles, and run `story_check.py approve D contract`: the yes was given for exactly this old → new.
+5. **Then the work:** a slice that was built is opened again with `S start D <slice>`: test first with the new expectation, see it fail, then the code. A slice not built yet is simply built the new way.
+6. Say where the work goes on.
+
+Unclear while **you** build? The same way round: do not guess. Ask one question, with the two readings, an example value for each, and your suggestion. The rest of the slice that does not depend on it may go on.
+
 ## Stuck
 
 Three tries failed, a case contradicts the code, or something is missing that you cannot get. Stop. Write `- Stuck: <one line>` at the top of `story.md`, and say exactly this:

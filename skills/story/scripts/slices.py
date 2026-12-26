@@ -7,6 +7,7 @@ Reads only (safe from any chat, also while another chat is building):
   slices.py why   <story folder> <file:line>   which slice, case, rule and story sentence a line comes from
   slices.py debug <story folder> <C3>          the test of a case: where it is, how to run it, how to debug it
   slices.py back  <story folder> <slice|start> what going back would change
+  slices.py touches <story folder> "C3 R1"     what a clarification of these cases, rules, sentences or questions reaches
 
 Changes the story (only the chat that builds it):
   slices.py start <story folder> <slice>       before a slice. Says if files changed since the last save
@@ -269,6 +270,8 @@ def where(repo, only):
     if done or w:
         c = next((c for c in s.cases), None)
         can += [(f"/devflow-help why <File.java:42>", "why a line is there"), (f"/devflow-help debug {c[0] if c else 'C1'}", "run or debug one case")]
+    if s.slices and st != "done":
+        can.append(("clarify: …", "add or correct something; it says first what that changes"))
     if done:
         can += [("this is wrong: …", "it finds out what is wrong, and shows it with a test"), (f"go back to slice {done[-2][0]}" if len(done) > 1 else "go back to the start", "undo, after showing you what goes")]
     if st == "build":
@@ -325,6 +328,38 @@ def why(s, v, spot):
     if not rules:
         print("  This slice has no cases. Look at Decisions in story.md.")
     print("\nThis is the slice the line came with. If none of these cases needs it, nobody asked for it: say so.")
+
+
+def touches(s, v, what):
+    """Follow sentence -> rule -> case -> slice, so that nobody guesses what a clarification reaches."""
+    said, rules, cases = set(ids("S", what)), set(ids("R", what)), set(ids("C", what))
+    asked = set(ids("Q", what))
+    known = {x[0] for t in (s.sentences, s.rules, s.cases, s.questions) for x in t}
+    lost = sorted((said | rules | cases | asked) - known)
+    if lost or not (said | rules | cases | asked):
+        sys.exit(f"not in story.md: {', '.join(lost)}" if lost else "name cases, rules, sentences or questions, like: C3 R1")
+    said |= {x[0] for x in s.sentences if asked & set(ids("Q", x[2]))}
+    rules |= {x[0] for x in s.rules if said & set(ids("S", x[2]))} | {r for x in s.sentences if x[0] in said for r in ids("R", x[2])}
+    direct = set(cases)
+    cases |= {c[0] for c in s.cases if rules & set(ids("R", c[1]))}
+    near = {c[0] for c in s.cases if set(ids("R", c[1])) & {r for x in s.cases if x[0] in direct for r in ids("R", x[1])}} - cases
+    got, where_ = s.case_tests(v.proj), places(s, v)
+    print("Reaches:")
+    for r in s.rules:
+        if r[0] in rules:
+            print(f"- Rule {r[0]}: {r[1]}")
+    for c in s.cases:
+        if c[0] in cases | near:
+            w = where_.get(c[0], [])
+            print(f"- Case {c[0]}: {c[2]} → {c[3]} · {result(got[c[0]])}" + (f" · {w[0][2]}:{w[0][3]}" if w else "") + (" · same rule, check it too" if c[0] in near else ""))
+    hit = [x for x in s.slices if (cases | near) & set(ids("C", x[2]))]
+    done, todo = [x for x in hit if x[3].lower() == "done"], [x for x in hit if x[3].lower() != "done"]
+    if done:
+        print("Already built, would be opened again: " + "; ".join(f"slice {x[0]} {x[1]}" for x in done))
+    if todo:
+        print("Not finished yet, simply built the new way: " + "; ".join(f"slice {x[0]} {x[1]}" for x in todo))
+    rest = [x[0] for x in s.slices if x not in hit]
+    print("Not reached: " + (f"slice {', '.join(rest)}" if rest else "nothing, every slice is reached") if s.slices else "No slices planned yet.")
 
 
 def debug(s, v, case):
@@ -393,9 +428,14 @@ def save(s, v, name):
     edit(s, lambda t: log(meta(set_slice(t, name, "done"), "Working", ""), f"slice {name} saved: {len(files)} files" + (f", {r[2]} passed" if ids("C", r[2]) else "")))
     s = Story(s.folder)
     report(s, v, name, a, sha)
+    notes = read(os.path.join(s.folder, "notes.md")).strip()
+    if notes:
+        print("\nThe user left this from another chat. Show it, and deal with it before anything else:\n" + notes)
     left = [x for x in s.slices if x[3].lower() != "done"]
     print("\nNext: " + (f"slice {left[0][0]}, {left[0][1]}" if left else "prove it"))
-    if not left:
+    if notes:
+        pass
+    elif not left:
         print("Last slice: no stop here, go on to the proof.")
     elif (s.meta.get("pace") or "slice").lower() == "approvals":
         print("Pace is 'approvals': show this report and go on.")
@@ -442,7 +482,7 @@ def back(s, v, name, yes):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("where", "show", "why", "debug", "start", "save", "back", "note", "clean"))
+    ap.add_argument("command", choices=("where", "show", "why", "debug", "touches", "start", "save", "back", "note", "clean"))
     ap.add_argument("path")
     ap.add_argument("what", nargs="?", default="")
     ap.add_argument("--yes", action="store_true")
@@ -469,7 +509,7 @@ def main():
         sha = v.get(f"slice-{a.what}") or sys.exit(f"slice {a.what} was not saved")
         report(s, v, a.what, v.before(f"slice-{a.what}"), sha, a.diff)
         return
-    {"why": why, "debug": debug, "start": start, "save": save}.get(a.command, lambda *x: back(*x, a.yes))(s, v, a.what)
+    {"why": why, "debug": debug, "touches": touches, "start": start, "save": save}.get(a.command, lambda *x: back(*x, a.yes))(s, v, a.what)
 
 
 if __name__ == "__main__":

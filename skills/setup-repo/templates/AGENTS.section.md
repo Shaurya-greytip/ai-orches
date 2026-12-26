@@ -2,7 +2,7 @@
 
 <!-- Read by the DevFlow commands. Keep it short: this file is in every chat. -->
 
-- Commands: `/story` any work · `/where-am-i` · `/devflow-help` ask anything · `/tdd` · `/impact` who is affected · `/prove` is it ready · `/review-pr`
+- Commands: `/story` any work · `/devflow-help` where am I, ask anything · `/impact` who is affected · `/prove` is it ready · `/review-pr`
 - Default branch: <TODO: main> · Services folder: <TODO: absolute path is personal, write e.g. `..`>
 - Story folder: `docs/stories/` <TODO: or `local-docs/stories/`, ignored by git>
 - Sonar: off <TODO: off | on, with the server address>

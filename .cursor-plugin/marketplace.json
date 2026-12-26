@@ -10,7 +10,7 @@
     {
       "name": "devflow",
       "source": ".",
-      "description": "/story, /where-am-i, /devflow-help, /impact, /prove, /tdd, /review-pr and /setup-repo for Spring Boot services."
+      "description": "/story, /devflow-help, /impact, /prove, /review-pr and /setup-repo for Spring Boot services."
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: story
-description: Takes any piece of Spring Boot or API work from start to proof - a story, new endpoint, bug, refactor, question about the code, experiment or production problem. Agrees on a one-page contract and every edge case with you, builds it slice by slice with tests, then proves it. Use when you type /story, give a ticket number or a user story, ask to add, change, fix, refactor or investigate something in a service, or ask where a story stands and what to do next.
+description: Takes any piece of Spring Boot or API work from start to proof - a story, new endpoint, bug, refactor, question about the code, experiment or production problem. Agrees on a one-page contract and every edge case with you, builds it slice by slice with tests, then proves it. Use when you type /story, give a ticket number or a user story, ask for TDD or test-first, ask to add, change, fix, refactor or investigate something in a service, or ask where a story stands and what to do next.
 ---
 
 # Story: from a request to a proof
@@ -11,9 +11,10 @@ Motto: **spec the edge, test the behaviour, let tools guard the shape, run it to
 
 ## Start
 
-- **`/story` with nothing after it, "where was I", "what is next":** follow [../where-am-i/SKILL.md](../where-am-i/SKILL.md), and offer to continue the unfinished one.
+- **`/story` with nothing after it, "where was I", "what is next":** run `python3 "<this skill>/scripts/slices.py" where <repo>`, show it as printed, and offer to continue. A number the user picks counts as saying that line, but never as an approval.
 - **`/story <ID>` and its `story.md` exists:** read it, say in one line where it stands, and carry on from `Next`. The file is the memory; a new chat loses nothing.
 - **"The requirement changed":** update the story table first, then rules, cases and slices. Show old → new, and ask for approval again.
+- **"Test-first: <rule or class>"**, or "with TDD" for one small piece: [recipes/test-first.md](recipes/test-first.md).
 - **"Only the cases":** steps 1 and 2 up to the case list and the edge cases, then stop. Nothing is built.
 - **Read `### Our way`** in `AGENTS.md`: the team's changes to this flow win over these files, except for the three fixed rules below.
 - **Anything else is new work.** First time on this machine → ask about models once ([../_shared/references/agents.md](../_shared/references/agents.md)). No `## DevFlow` section in `AGENTS.md` → find the commands yourself this time and suggest `/setup-repo`.
@@ -41,7 +42,7 @@ Read a step's file when you reach it, not before. Between the stops, keep going:
 
 ## The user steps in
 
-"This is wrong", "why", "go back", "I'll do it myself", "do it differently", or **you are stuck** → [references/stepping-in.md](references/stepping-in.md). A question in the middle: answer it, then say where you were, and do not lose the place.
+The user may write anything at any moment, in their own words. **A message in the middle of a story is never "just continue".** First read it, and tell which it is: a question, a clarification, a correction, or a new wish. Then [references/stepping-in.md](references/stepping-in.md): it also covers "go back", "I'll do it myself", and being stuck. At the end always say where the work goes on.
 
 ## Rules
 

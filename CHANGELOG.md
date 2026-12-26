@@ -2,20 +2,19 @@
 
 ## 2.0.0 — 2026-12-26
 
-**DevFlow: eight commands instead of 21 skills, three to start with.** Rebuilt around two questions: do the tests really satisfy the story, and what else does my change affect?
+**DevFlow: six commands instead of 21 skills, two for every day.** Rebuilt around two questions: do the tests really satisfy the story, and what else does my change affect?
 
 | New | Replaces |
 | --- | --- |
-| `/story` | `feature`, `bug-fix`, `refactor`, `spike`, `incident`, `test-cases`, `requirement-changed`, `pause-safely` and the steps of `/feature` |
-| `/where-am-i` | `what-to-do`, plus what is being worked on right now |
-| `/devflow-help` | `orch-help`, plus questions about a running story from any chat |
-| `/tdd` | `red-tests`: test-first for one rule, without a story |
+| `/story` | `feature`, `bug-fix`, `refactor`, `spike`, `incident`, `test-cases`, `red-tests`, `requirement-changed`, `pause-safely` and the steps of `/feature` |
+| `/devflow-help` | `what-to-do` and `orch-help`, plus questions about a running story from any chat |
 | `/impact` | new: who uses this endpoint, field, topic, table or library |
 | `/prove` | `review-ticket`, `close-ticket`, and new checks |
 | `/review-pr` | the same, with the checks of `/prove`; a blocking comment needs a failing test or real output |
 | `/setup-repo` | the same, plus quality tools and checks learned from past mistakes |
 
 - Two approvals for a normal story instead of six. A small change has one. Between them, a report and a stop after every slice; `pace: approvals` removes those stops.
+- Step in at any time, in your own words. A clarification is first answered with what it changes: rules, cases, slices.
 - You can ask why a line exists, get the command to debug a case, go back to an earlier slice, take a slice over, or change the flow for your repo.
 - Going back uses hidden local save points. No commit, and your branch and staged files are not touched.
 - Two files per story instead of eight. An approval stores a fingerprint: change the contract afterwards and it asks again.

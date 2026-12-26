@@ -16,11 +16,11 @@ shows what would change. Then:
 ./install.sh
 ```
 
-Restart Cursor and type `/` in the Agent chat: `story`, `where-am-i`, `devflow-help`, `impact`, `prove`, `tdd`, `review-pr` and `setup-repo` are there.
+Restart Cursor and type `/` in the Agent chat: `story`, `devflow-help`, `impact`, `prove`, `review-pr` and `setup-repo` are there.
 
 | Puts | Where |
 | --- | --- |
-| 8 skills | `~/.cursor/skills/devflow/` |
+| 6 skills | `~/.cursor/skills/devflow/` |
 | 4 helpers | `~/.cursor/agents/devflow-*.md` |
 
 It replaces both on every run, removes version 1 (`ai-orchestrator`), and never touches a repo.

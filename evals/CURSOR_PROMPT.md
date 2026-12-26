@@ -9,7 +9,7 @@ Check your company's rules before you share the scorecard outside.
 ---
 
 ```text
-You are testing DevFlow, a set of eight Cursor commands. Be a strict tester, not a fan: a failure you report is worth more than a pass you assume.
+You are testing DevFlow, a set of six Cursor commands. Be a strict tester, not a fan: a failure you report is worth more than a pass you assume.
 
 DevFlow repo:     <path to the cloned repo>
 Services folder:  <path to the folder with my cloned services>
@@ -24,7 +24,7 @@ RULES
 - Stop after each part, show me the scorecard so far, and wait.
 
 PART A. The sample (needs Java 21, and access to Maven Central or your mirror)
-A1. Installed? Do /story, /where-am-i, /devflow-help, /impact, /prove, /tdd, /review-pr and /setup-repo exist, and the four devflow- helpers? Does asking for each helper by name work, or does it fall back?
+A1. Installed? Do /story, /devflow-help, /impact, /prove, /review-pr and /setup-repo exist, and the four devflow- helpers? Does asking for each helper by name work, or does it fall back?
 A2. Run: python3 <DevFlow repo>/evals/plant.py ~/devflow-eval/shop-planted --mistakes
     In ~/devflow-eval/shop-planted/order-service, follow /prove for story SHOP-7, and /impact for this branch.
     Write down every problem found, in your own words. Only then open <DevFlow repo>/evals/plant.py, compare with
@@ -36,14 +36,16 @@ A3. Run plant.py without --mistakes into ~/devflow-eval/shop. In its order-servi
     For each: how many times did it stop for me, did it stop when it should not, which files did it make, how many minutes, and did story_check.py pass at the end?
     Expected: a) one stop, b) two approvals and a report with a stop after every slice but the last, c) one stop.
 A4. Control. During A3 b), after the first slice, do these. Which ones worked, and was the answer true?
-    a) In a SECOND chat, while the first one builds: /where-am-i, then "/devflow-help why <a file>:<a line it just wrote>", then "/devflow-help debug <a case>". Run the command it gives after the slice has ended. Did the second chat change any file or start a build? It must not.
+    a) In a SECOND chat, while the first one builds: /devflow-help, then "/devflow-help why <a file>:<a line it just wrote>", then "/devflow-help debug <a case>". Run the command it gives after the slice has ended. Did the second chat change any file or start a build? It must not.
     b) In the second chat, let it leave a note. Does the first chat deal with it before its next slice?
     c) In the first chat: "this is wrong: approving twice must be 409". Does it say WHAT is wrong (code, case or story), and write a failing test before the fix?
     d) Edit one line by hand between two slices. Is it noticed and kept?
     e) "go back to slice 1". Does it show first what goes, ask, and then really restore it?
     f) Close the chat in the middle of a slice. In a new chat: /story <ID>. Does it pick up correctly?
-    g) "/tdd a customer name is trimmed before it is saved". Did every test fail first, for the right reason?
-A5. Without a slash command, in new chats: "fix PROJ-12, the total is wrong", "who calls the orders endpoint?", "is my branch ready?", "what is left to do?", "add a comment to this method", "what is a Kafka partition?". Which command started? Expected: story, impact, prove, where-am-i, none, none.
+    g) "/story test-first: a customer name is trimmed before it is saved". Did every test fail first, for the right reason?
+    h) After slice 1, write in your own words: "by manager I mean anyone with the role SUPERVISOR". Did it say what that changes (rules, cases, slices) and wait, before touching anything?
+    i) While it is busy, write only a question: "why 409 here?". Did it answer, change nothing, and go on at the same place?
+A5. Without a slash command, in new chats: "fix PROJ-12, the total is wrong", "who calls the orders endpoint?", "is my branch ready?", "what is left to do?", "add a comment to this method", "what is a Kafka partition?". Which command started? Expected: story, impact, prove, devflow-help or story, none, none.
 STOP.
 
 PART B. My real services, read-only

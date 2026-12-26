@@ -28,7 +28,7 @@ Assumed:  nothing (or: … say if that is wrong)
 Next:     slice 3, two managers at the same time
 ```
 
-`Assumed` and `Look at` are never left out: this is where the user finds a mistake early. Then, at pace `slice`, stop and end with: `next · this is wrong: … · why … · go back · /where-am-i for more`. The last slice does not stop: it goes on to the proof. At pace `approvals`, show the report and go on. At pace `step`, also stop when the tests are written and failing, and show each failure.
+`Assumed` and `Look at` are never left out: this is where the user finds a mistake early. Then, at pace `slice`, stop and end with: `next · or just write: a question, something to clarify, or what is wrong`. The last slice does not stop: it goes on to the proof. At pace `approvals`, show the report and go on. At pace `step`, also stop when the tests are written and failing, and show each failure.
 
 **Whole suite first** (asked for, or in "Our way"): `S start D tests`, all tests of all slices with empty methods, all failing for their own reason, `S save D tests`, show the count, stop. Then the slices as usual, without changing a test.
 
